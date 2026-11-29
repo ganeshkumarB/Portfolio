@@ -1,0 +1,48 @@
+/* From the live site styles.css: the hero perch (stand-ins, the perched companions, flight and dust), copied by tools/perchx.py; body.hero-lake reads body.m-home here. */
+.sunny.sunny--perch { z-index: 0; transition: none; }
+.sunny.sunny--perch.is-in .sunny__char { translate: 0 !important; transform: none; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; }
+.sunny.sunny--perch.is-in.is-duck .sunny__char { transform: translateY(90px); }
+.sunny.is-flying .sunny__char { transform-origin: 50% 55%; }
+.sunny.is-flying .sunny__svg { transition: none; }
+.sunny.is-flying .sunny__char::before { content: ""; position: absolute; left: 22%; top: 46%; width: 56%; height: 62%; background: linear-gradient(180deg, #ef4a62 0%, #c62b44 100%); clip-path: polygon(8% 0, 92% 0, 100% 100%, 50% 86%, 0 100%); transform-origin: 50% 0; z-index: -1; animation: sunny-cape-in 0.25s ease-out both, sunny-cape 0.28s ease-in-out 0.25s infinite alternate; }
+.sunny.is-flying .sunny__char::after { content: ""; position: absolute; left: 34%; top: 96%; width: 32%; height: 150px; border-radius: 40% 40% 50% 50% / 10% 10% 50% 50%; background: linear-gradient(180deg, rgba(255, 213, 74, 0.75), rgba(255, 213, 74, 0.25) 50%, transparent); filter: blur(1px); opacity: 0.9; z-index: -2; animation: sunny-streak 0.22s ease-in-out infinite alternate; }
+.sunny__dust { position: absolute; left: 50%; bottom: 10px; width: 0; height: 0; pointer-events: none; }
+.sunny__dust i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: rgba(154, 158, 168, 0.55); animation: sunny-dust 0.6s ease-out forwards; }
+.sunny__dust i:nth-child(1) { --dx: -46px; --dy: -8px; }
+.sunny__dust i:nth-child(2) { --dx: -22px; --dy: -22px; animation-delay: 0.04s; }
+.sunny__dust i:nth-child(3) { --dx: 24px; --dy: -20px; animation-delay: 0.02s; }
+.sunny__dust i:nth-child(4) { --dx: 48px; --dy: -6px; animation-delay: 0.06s; }
+@keyframes sunny-dust { from { transform: translate(0, 0) scale(0.6); opacity: 0.9; } to { transform: translate(var(--dx), var(--dy)) scale(1.6); opacity: 0; } }
+html.reduce-motion .sunny.is-flying .sunny__char::before, html.reduce-motion .sunny.is-flying .sunny__char::after, html.reduce-motion .sunny__dust { display: none; }
+.sunny.sunny--perch:not(.is-ask-hover) .sunny__ask { opacity: 0; pointer-events: none; }
+.sunny--perch .sunny__bubble { right: auto; left: 50%; transform: translate(-50%, 0) scale(1); }
+.sunny--perch .sunny__bubble::after { right: auto; left: 50%; margin-left: -6px; }
+.sunny--landing .sunny__char { transition: none; }
+.puppy.puppy--perch { z-index: 0; transition: none; translate: none !important; }
+.puppy.puppy--perch.is-in .puppy__char { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; }
+.puppy.puppy--perch.is-in.is-duck .puppy__char { transform: translateY(90px); }
+.puppy.puppy--landing { transition: none; translate: none !important; }
+.puppy.puppy--landing .puppy__char { transition: none; }
+.puppy.is-flying .puppy__char { isolation: isolate; transform-origin: 50% 60%; }
+.puppy.is-flying .puppy__bubble { opacity: 0; }
+.puppy.is-flying .puppy__char::before { content: ""; position: absolute; left: -30%; top: 37%; width: 93%; height: 40%; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 60%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f0566c%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c22a43%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M134 14C112 11 76 5 38 4C24 3.5 12 6 5 11C12 16 9 22 3 27C11 31 9 38 4 44C20 51 52 54 82 48C106 44 124 37 134 31Z%22 fill=%22url(%23g)%22 stroke=%22%23111%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M118 20C90 18 60 20 30 26M112 28C86 32 58 38 26 40%22 fill=%22none%22 stroke=%22%238f1d31%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%220.55%22/%3E%3Cpath d=%22M122 16C100 14 76 11 50 10%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 opacity=%220.35%22/%3E%3Ccircle cx=%22132%22 cy=%2222%22 r=%225%22 fill=%22%23ffc93c%22 stroke=%22%23111%22 stroke-width=%222%22/%3E%3C/svg%3E") no-repeat center / 100% 100%; transform-origin: 96% 37%; z-index: -1; animation: pup-cape-in 0.25s ease-out both, pup-cape 0.26s ease-in-out 0.25s infinite alternate; }
+.puppy.is-flying.is-flip .puppy__char::before { left: 37%; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 60%22%3E%3Cg transform=%22translate(140 0) scale(-1 1)%22%3E%3Cdefs%3E%3ClinearGradient id=%22h%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f0566c%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c22a43%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M134 14C112 11 76 5 38 4C24 3.5 12 6 5 11C12 16 9 22 3 27C11 31 9 38 4 44C20 51 52 54 82 48C106 44 124 37 134 31Z%22 fill=%22url(%23h)%22 stroke=%22%23111%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M118 20C90 18 60 20 30 26M112 28C86 32 58 38 26 40%22 fill=%22none%22 stroke=%22%238f1d31%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%220.55%22/%3E%3Cpath d=%22M122 16C100 14 76 11 50 10%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 opacity=%220.35%22/%3E%3Ccircle cx=%22132%22 cy=%2222%22 r=%225%22 fill=%22%23ffc93c%22 stroke=%22%23111%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E"); transform-origin: 4% 37%; }
+html.reduce-motion .puppy.is-flying .puppy__char::before { display: none; }
+.sunny.is-pup-perched .sunny__ask { opacity: 0 !important; pointer-events: none !important; }
+.hero__slot { position: absolute; width: var(--hs); height: var(--hs); }
+.hero__nap { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; z-index: auto !important; translate: none !important; visibility: visible; transition: opacity 0.3s ease; }
+.hero__nap .sunny__char, .hero__nap .puppy__char { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; transform: none; translate: none; transition: none; pointer-events: none; cursor: default; }
+.hero__nap .sunny__svg, .hero__nap .puppy__svg { display: block; width: 100%; height: 100%; }
+.hero__scene.live-sun .hero__slot--sun .hero__nap, .hero__scene.live-pup .hero__slot--pup .hero__nap { opacity: 0; visibility: hidden; }
+.hero__scene--lake .hero__slot--sun { left: calc(50% - 150 * var(--lu)); bottom: calc(50 * var(--lu)); }
+.hero__scene--lake .hero__slot--pup { left: calc(50% + 26 * var(--lu)); bottom: calc(46 * var(--lu)); width: calc(140 * var(--lu)); height: calc(140 * var(--lu)); }
+.hero__scene--lake .hero__nap { filter: url(#sil); }
+.hero__scene--lake .hero__nap :is(.s-fx, .p-fx, .s-shadow, .p-shadow) { display: none; }
+body.m-home > .sunny.sunny--perch:not(.is-flying) .sunny__svg, body.m-home > .puppy.puppy--perch:not(.is-flying) .puppy__svg { filter: url(#sil); }
+body.m-home > .sunny.sunny--perch:not(.is-flying) :is(.s-shadow, .s-fx), body.m-home > .puppy.puppy--perch:not(.is-flying) :is(.p-shadow, .p-fx) { visibility: hidden; }
+body.m-home > .puppy.puppy--perch { --pp: calc(140 * var(--lake-lu)); transition: none; }
+body.m-home > .sunny.sunny--perch .sunny__char { width: calc(192 * var(--lake-lu)); height: calc(192 * var(--lake-lu)); }
+:root[data-theme="dark"] .hero__scene--lake .hero__nap, :root[data-theme="dark"] body.m-home > .sunny.sunny--perch:not(.is-flying) .sunny__svg, :root[data-theme="dark"] body.m-home > .puppy.puppy--perch:not(.is-flying) .puppy__svg { filter: url(#silDark); }
+@keyframes lk-fly { 0% { transform: translate(0, 0); } 34% { transform: translate(-760px, -22px); } 68% { transform: translate(-1520px, 6px); } 68.01% { transform: translate(720px, 14px); } 100% { transform: translate(0, 0); } }
+.sunny.sunny--perch, .puppy.puppy--perch { position: absolute; z-index: 2; }
+.sunny.sunny--perch.is-in.is-duck .sunny__char, .puppy.puppy--perch.is-in.is-duck .puppy__char { transform: none; }

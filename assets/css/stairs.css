@@ -1,0 +1,22 @@
+/* From the live site styles.css: the Story staircase (career steps), copied unchanged (tools/stairsx.py). */
+.story__stairs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.story__step { display: flex; flex-direction: column; gap: 6px; min-height: var(--h); padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.story__step.is-now { border: 2px solid var(--sun); padding: 21px; box-shadow: 0 24px 50px -30px rgba(224, 174, 22, 0.65); }
+.story__n { margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.story__when { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.story__now { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; background: var(--sun); color: #15161a; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.story__now::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #15161a; }
+.story__name { margin: 0; font: 700 22px/1.15 var(--font-serif); letter-spacing: -0.03em; color: var(--ink); }
+.story__note, .story__role, .story__did { margin: 0; font-size: 14px; line-height: 1.5; }
+.story__note { color: var(--muted); }
+.story__role { font-weight: 500; color: var(--ink); }
+.story__did { line-height: 1.55; color: var(--body); }
+@media (min-width: 601px) and (max-width: 900px) {
+  .story__step { min-height: 0; }
+  .story__stairs { align-items: stretch; }
+  .story__name { font-size: 19px; }
+}
+@media (max-width: 600px) {
+  .story--stairs .story__intro, .story__climb, .story__stairs { grid-template-columns: 1fr; gap: 12px; }
+  .story__step { min-height: 0; }
+}

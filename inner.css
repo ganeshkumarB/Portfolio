@@ -1,0 +1,134 @@
+/* Portfolio Motion, inner pages: the live case and info content (assets/css/cs2.css) in the home page's frame.
+   The page is the same day as the home page: a sunrise sky over the hero, the light warming as you read, dusk at the end. */
+
+.m-inner { background: linear-gradient(180deg, var(--bg) 0, var(--bg) 900px, var(--gold-1) 70%, var(--gold-2) 100%); }
+.m-inner main { position: relative; }
+.m-inner .cs-content { position: relative; }
+
+/* ---------- the header sits over the sky, as on the home page ---------- */
+.m-inner .nav-slot { position: absolute; }
+
+/* ---------- sunrise hero ---------- */
+.ih { position: relative; isolation: isolate; padding-top: calc(var(--nav) + clamp(40px, 8vh, 96px)); }
+.ih__sky { position: absolute; left: 0; right: 0; top: 0; height: min(100vh, 980px); z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-1) 30%, var(--sky-2) 62%, var(--sky-3) 86%, var(--bg) 100%); }
+.ih__sky::after { content: ""; position: absolute; left: 50%; bottom: 8%; width: min(900px, 90vw); height: 420px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 210, 70, 0.34), rgba(255, 222, 120, 0.12) 55%, transparent); }
+:root[data-theme="dark"] .ih__sky::after { background: radial-gradient(closest-side, rgba(170, 195, 255, 0.18), rgba(150, 180, 250, 0.06) 55%, transparent); }
+.m-inner .cs-hero { padding-top: 0; }
+/* one column: the headline gets the full width, as on the home page, the lede sits under it */
+.m-inner .c2-hero__grid { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 3vh, 32px); }
+.m-inner .c2-hero__grid > * { max-width: none; }
+.m-inner .c2-hero__grid .c2-lede { max-width: 680px; margin: 0; }
+.m-inner .c2-h1 { max-width: 15ch; font-size: clamp(44px, 6.6vw, 104px); line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance; }
+.m-inner .c2-lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; }
+.m-inner .c2-meta { margin-top: clamp(36px, 5vh, 56px); }
+/* info pages: the side note becomes the lede under the headline, the label reads like the case pages' */
+.m-inner .c2-hero--info .c2-hero__side { min-height: 0; padding: 0; border: 0; max-width: 680px; }
+.m-inner .c2-hero--info .c2-hero__side p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; }
+.m-inner .c2-kicker--info, .m-inner .c2-kicker--info span { color: var(--ink); }
+.m-inner .c2-kicker--info { margin-top: 28px; }
+/* the hero visual: rises past a waterline (inner.js); a soft shadow seats it on the sky */
+.m-inner .cs-visual { position: relative; z-index: 1; }
+.m-inner .cs-visual .c2-visual, .m-inner .cs-visual .c2-frame { box-shadow: 0 50px 90px -60px rgba(104, 78, 20, 0.55); }
+:root[data-theme="dark"] .m-inner .cs-visual .c2-visual, :root[data-theme="dark"] .m-inner .cs-visual .c2-frame { box-shadow: 0 50px 90px -60px rgba(0, 0, 0, 0.8); }
+
+/* ---------- sections in the home page's rhythm and type ---------- */
+.m-inner .cs-content > .c2-sec, .m-inner .cs-content > section { padding-block: clamp(36px, 5.5vh, 64px); } /* the live sections carry their own spacing too */
+.m-inner .c2-h2 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+.m-inner .c2-sub { font-size: 18px; line-height: 1.65; text-wrap: pretty; }
+.m-inner .c2-outcome h2 { letter-spacing: -0.04em; }
+.split-w { display: inline-block; pointer-events: none; }
+
+/* ---------- the end of the day: the next page, then the dusk lake ---------- */
+.nx { position: relative; overflow: hidden; margin-top: clamp(40px, 8vh, 96px); padding-top: clamp(80px, 12vh, 128px);
+  background: linear-gradient(180deg, transparent 0%, var(--dusk-2) 40%, var(--dusk-3) 100%); }
+.nx .label { display: flex; margin-bottom: 22px; }
+.nx__title { display: inline-flex; align-items: flex-end; gap: 0.25em; max-width: 100%; color: var(--ink); text-decoration: none;
+  font: 700 clamp(44px, 7.4vw, 120px)/0.98 var(--font-serif); letter-spacing: -0.055em; }
+.nx__t { background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 92% / 0 0.12em; transition: background-size 0.5s var(--ease); text-wrap: balance; }
+.nx__title:hover .nx__t, .nx__title:focus-visible .nx__t { background-size: 100% 0.12em; }
+.nx__arr { width: 0.6em; height: 0.6em; margin-bottom: 0.12em; flex: none; transition: transform 0.35s var(--ease); }
+.nx__title:hover .nx__arr { transform: translateX(0.12em); }
+.nx__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vh, 40px); }
+.nx__side { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 72%, transparent); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color 0.2s, transform 0.25s var(--ease); }
+.nx__side .mono { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.nx__side:hover { border-color: var(--ink); transform: translateY(-2px); }
+.nx .lake--dusk { margin-top: clamp(48px, 8vh, 96px); }
+
+/* the section rail steps aside over the dusk lake, as it does over the footer */
+html.is-nx .nav--rail .nav__drawer { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+
+/* the live pages' own end (cs-next) and bar are replaced by the block above and the footer */
+.m-inner .cs-next, .m-inner .c2-bar { display: none; }
+
+@media (max-width: 760px) {
+  .ih { padding-top: calc(var(--nav) + 32px); }
+  .nx__title { font-size: clamp(38px, 11vw, 56px); }
+  .m-inner .ih .c2-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .m-inner .ih .c2-meta > div { border: 0; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .nx__t, .nx__arr, .nx__side { transition: none; } }
+
+/* ===== Colour and alignment fixes (2026-11-29) ===== */
+/* the live button reset, which the demos (theme and platform toggles) rely on */
+.m-inner button { border: 0; background: none; cursor: pointer; }
+/* cards, bands and the outcome panel: on this edition's warm golden-hour page the live pale fill disappears and the content
+   looked indented for no reason. They become the home page's cards: a solid card with a fine line. */
+.m-inner :is(.c2-card, .c2-band, .c2-outcome, .c2-outcome--tint) { background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 50px -44px rgba(104, 78, 20, 0.45); }
+.m-inner .c2-card--cream { background: #fff6d6; border-color: #f1df9e; }
+:root[data-theme="dark"] .m-inner .c2-card--cream { background: #2a2512; border-color: #4a3f17; }
+:root[data-theme="dark"] .m-inner :is(.c2-card, .c2-band, .c2-outcome, .c2-outcome--tint) { box-shadow: none; }
+.m-inner .c2-card .c2-card, .m-inner .c2-band .c2-card { background: var(--surface); box-shadow: none; }
+.m-inner :is(.c2-outcome, .c2-band) .c2-num { background: var(--card); }
+/* the dark card stays dark in both themes (the live lakeside rule paints it cream, so its white text vanished) */
+.m-inner .c2-card.c2-card--dark { background: #15161a; border-color: #15161a; }
+:root[data-theme="dark"] .m-inner .c2-card.c2-card--dark { background: #05080f; border-color: var(--line); }
+/* the design-system demo's library list: the selected row is light, so its text stays dark at night */
+:root[data-theme="dark"] .m-inner .dsy2-lib li.is-on { color: #15161a; }
+/* blue text accents become the home page's: ink text, gold underline on links, gold icons on a sun tint
+   (the recreated product screens keep their own blue) */
+.m-inner :is(.c2-year, .c2-rowno, .pl2-row__n, .bl2-timeline__d, .c2-decisions b.c2-big, .ai2-split__card:not(.ai2-split__card--dark) .ai2-split__h) { color: var(--ink); }
+.m-inner :is(.c2-link, .c2-meta dd a, .cs-content p > a:not([class]), .cs-content li > a:not([class])) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.m-inner :is(.c2-link, .c2-meta dd a):hover { text-decoration-color: var(--ink); }
+.m-inner :is(.c2-cols .c2-ico, .c2-icotile) { color: #b07d00; }
+:root[data-theme="dark"] .m-inner :is(.c2-cols .c2-ico, .c2-icotile) { color: var(--sun); }
+.m-inner .c2-icotile { background: color-mix(in srgb, var(--sun) 22%, var(--card)); }
+.m-inner .c2-pill { color: var(--ink); background: color-mix(in srgb, var(--sun) 26%, var(--card)); }
+/* product screens that stay light at night keep their dark text (on the live site their text turns light and disappears) */
+:root[data-theme="dark"] .m-inner :is(.rp-before, .br-settings, .ob2-steps, .fb2-main, .fb2-item, .fb2-rate) { --ink: #15161a; --body: #4b4f58; --muted: #61656e; color: #15161a; }
+
+/* the inner pages' column keeps its place at any page scale, like the home page's */
+.m-inner.c2-page { --c2-max: calc(1088px / var(--z, 1)); }
+@media (min-width: 1281px) { .m-inner.c2-page { --gutter: calc(176px / var(--z, 1)); } }
+@media (min-width: 1024px) and (max-width: 1280px) { .m-inner.c2-page { --gutter: calc(96px / var(--z, 1)); } }
+@media (max-width: 1023px) { .m-inner.c2-page { --gutter: calc(clamp(20px, 6vw, 96px) / var(--z, 1)); } }
+
+/* ===== Case studies: Before -> After, under the hero facts (sentences from ai/knowledge.js) ===== */
+.ih-ba { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(24px, 3.5vh, 36px); border: 1px solid var(--line); border-radius: 26px; background: var(--card); overflow: hidden; box-shadow: 0 30px 60px -48px rgba(104, 78, 20, 0.55); }
+.ih-ba__side { display: flex; flex-direction: column; gap: 16px; padding: 30px 40px 32px 34px; }
+.ih-ba__side--before { background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--line) 45%, transparent) 10px 11px); }
+.ih-ba__side--before p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); text-wrap: pretty; }
+.ih-ba__side--after { padding-left: 44px; background: color-mix(in srgb, var(--sun) 14%, var(--card)); border-left: 1px solid var(--line); }
+.ih-ba__lbl { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 600 11px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.ih-ba__lbl span { color: var(--muted); opacity: 0.75; letter-spacing: 0.1em; }
+.ih-ba__lbl--sun { color: var(--ink); }
+.ih-ba__lbl--sun::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(255, 213, 74, 0.3); }
+.ih-ba ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ih-ba li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.ih-ba__ok { width: 20px; height: 20px; flex: none; margin-top: 2px; color: #3e9a63; }
+:root[data-theme="dark"] .ih-ba__ok { color: #5cd69a; }
+.ih-ba__arrow { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #15161a; color: #fff; box-shadow: 0 0 0 6px var(--card); z-index: 1; }
+:root[data-theme="dark"] .ih-ba__arrow { background: var(--sun); color: #15161a; }
+.ih-ba__arr { width: 20px; height: 20px; }
+:root[data-theme="dark"] .ih-ba { box-shadow: none; }
+/* night: a lighter navy than the Before side, lit by a soft gold glow from the arrow's side (a yellow mix on navy turned muddy grey) */
+:root[data-theme="dark"] .ih-ba__side--after { background: radial-gradient(120% 140% at 0% 50%, rgba(255, 213, 74, 0.07), rgba(255, 213, 74, 0.015) 50%, transparent 75%), #18233d; border-color: rgba(255, 213, 74, 0.22); }
+@media (max-width: 760px) {
+  .ih-ba { display: flex; flex-direction: column; }
+  .ih-ba__side, .ih-ba__side--after { padding: 22px 22px 24px; }
+  .ih-ba__side--after { border-left: 0; border-top: 1px solid var(--line); padding-top: 34px; }
+  .ih-ba__arrow { position: relative; left: auto; top: auto; transform: rotate(90deg); align-self: center; margin: -26px 0; width: 46px; height: 46px; }
+  .ih-ba__side--before p, .ih-ba li { font-size: 16px; }
+}

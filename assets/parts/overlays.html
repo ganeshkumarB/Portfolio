@@ -1,0 +1,57 @@
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="keys" id="keys" role="dialog" aria-modal="true" aria-labelledby="keysTitle" hidden>
+    <div class="keys__card">
+      <div class="keys__head">
+        <span class="keys__title" id="keysTitle">Keyboard shortcuts</span>
+        <button type="button" class="keys__close" aria-label="Close shortcuts">×</button>
+      </div>
+      <dl class="keys__group">
+        <div class="keys__label">Anywhere</div>
+        <div class="keys__row"><dt><kbd>?</kbd></dt><dd>Show or hide this list</dd></div>
+        <div class="keys__row"><dt><kbd>I</kbd></dt><dd>Inspect components: names, tokens and their Figma counterpart</dd></div>
+        <div class="keys__row"><dt><kbd>G</kbd></dt><dd>Toggle the 12-column layout grid</dd></div>
+        <div class="keys__row"><dt><kbd>T</kbd></dt><dd>Switch light and dark mode</dd></div>
+        <div class="keys__row"><dt><kbd>A</kbd></dt><dd>Ask Sunny a question</dd></div>
+        <div class="keys__row"><dt><kbd>Esc</kbd></dt><dd>Close whatever is open</dd></div>
+      </dl>
+      <dl class="keys__group">
+        <div class="keys__label">While inspecting</div>
+        <div class="keys__row"><dt><kbd>click</kbd></dt><dd>Pin a component, click again to release</dd></div>
+        <div class="keys__row"><dt><kbd>C</kbd></dt><dd>Copy the CSS of the pinned or hovered layer</dd></div>
+      </dl>
+      <dl class="keys__group">
+        <div class="keys__label">Gallery</div>
+        <div class="keys__row"><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Previous or next piece</dd></div>
+      </dl>
+      <div class="keys__toggle">
+        <p class="keys__foot" style="margin:0 0 6px;padding:0;border:0">Motion, Sunny, sound and text size live in <button type="button" class="keys__link" onclick="window.Prefs &amp;&amp; window.Prefs.open()">Preferences</button>.</p>
+        <label class="keys__switch"><input type="checkbox" id="keysEnabled" checked /><span class="keys__switch-track" aria-hidden="true"></span><span>Single-key shortcuts</span></label>
+        <span class="keys__foot mono" id="keysState">on · pause while you type · <kbd>?</kbd> and <kbd>Esc</kbd> always work</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ins" id="inspect" hidden aria-hidden="true">
+    <div class="ins__parent"></div>
+    <div class="ins__m ins__m--t"></div><span class="ins__m-label ins__m-label--t"></span>
+    <div class="ins__m ins__m--b"></div><span class="ins__m-label ins__m-label--b"></span>
+    <div class="ins__m ins__m--l"></div><span class="ins__m-label ins__m-label--l"></span>
+    <div class="ins__m ins__m--r"></div><span class="ins__m-label ins__m-label--r"></span>
+    <div class="ins__box"></div>
+    <span class="ins__dim"></span>
+    <div class="ins__panel">
+      <div class="ins__name"><span id="insName">Hover a layer</span><span id="insSize"></span></div>
+      <div class="ins__comp" id="insComp" hidden>
+        <div class="ins__comp-head"><span id="insCompName"></span><span class="ins__comp-tag">component</span></div>
+        <div class="ins__row"><b>figma</b><i><a id="insCompFig" href="#" target="_blank" rel="noopener"></a></i></div>
+        <div class="ins__comp-path" id="insCompPath"></div>
+      </div>
+      <div id="insRows"></div>
+      <div class="ins__hint"><kbd>click</kbd> pin component · <kbd>C</kbd> copy css · <kbd>G</kbd> grid · <kbd>Esc</kbd> exit · <kbd>?</kbd> all shortcuts</div>
+    </div>
+  </div>
+  <div class="layout-grid" id="layoutGrid" hidden aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="token-diff mono" id="tokenDiff" hidden aria-hidden="true"></div>

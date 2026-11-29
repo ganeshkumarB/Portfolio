@@ -1,0 +1,125 @@
+/* From the live site styles.css (Ganeshkumar B portfolio), the lake scene rules, copied unchanged. */
+.hero__scene--lake { --lu: var(--lake-lu, 0.9375px); --hs: calc(192 * var(--lu)); --sd: clamp(calc(230 * var(--lu)), calc(40vh / var(--z, 1)), calc(360 * var(--lu))); z-index: -1; flex: 1 1 auto; min-height: calc(230 * var(--lu)); max-height: calc(330 * var(--lu)); margin-top: auto; }
+.lk { position: absolute; left: 50%; bottom: 0; display: block; max-width: none; }
+.lk-glow { width: calc(840 * var(--lu)); height: calc(600 * var(--lu)); margin-left: calc(-420 * var(--lu)); bottom: calc(-160 * var(--lu)); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 210, 70, 0.55), rgba(255, 222, 120, 0.28) 55%, rgba(255, 232, 160, 0)); }
+.lk-sun { width: var(--sd); height: var(--sd); margin-left: calc(var(--sd) / -2); bottom: calc(140 * var(--lu) - var(--sd) / 2); border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ffe38a 0%, #ffd240 46%, #fbc326 100%); box-shadow: 0 0 70px 14px rgba(255, 205, 60, 0.5); }
+.lk-water { width: calc(100vw / var(--z, 1)); height: calc(140 * var(--lu)); margin-left: -50vw; border-top: 1.5px solid rgba(226, 169, 42, 0.7); background: linear-gradient(180deg, #ffe59a 0%, #f1b52e 100%); box-sizing: border-box; }
+.lk-art { width: calc(2400 * var(--lu)); height: calc(330 * var(--lu)); margin-left: calc(-1200 * var(--lu)); overflow: visible; }
+.lk-cloud rect { fill: #ffe6a0; opacity: 0.9; }
+.lk-cloud .lk-cloud2 { opacity: 0.7; }
+.lk-birds path { stroke: #cf9f38; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lk-m1 { fill: #ffe6a0; }
+.lk-m2 { fill: #f6cc62; }
+.lk-bars rect { fill: #fff6d6; opacity: calc(0.95 - var(--d) * 0.075); }
+.lk-rip rect { fill: #fff3c4; opacity: 0.75; }
+.lk-rip2 rect { fill: #d9a328; opacity: 0.45; }
+.lk-hull { fill: #a8761a; }
+.lk-sail { fill: #fff6d6; stroke: #c98f1c; stroke-width: 1.6; stroke-linejoin: round; }
+.lk-sail2 { fill: #ffefb8; }
+.lk-wake { fill: #a8761a; opacity: 0.5; }
+.lk-post rect { fill: #3d2705; }
+.lk-dock { fill: #4a3007; }
+.lk-seam { stroke: #2f1e04; stroke-width: 1.4; opacity: 0.6; }
+.lk-edge { stroke: #c78a1c; stroke-width: 2; }
+.lk-reeds { width: calc(190 * var(--lu)); height: calc(219 * var(--lu)); bottom: -4px; }
+.lk-reeds--l { margin-left: calc(-50vw + 8px); }
+.lk-reeds--r { margin-left: calc(calc(50vw / var(--z, 1)) - 8px - 190 * var(--lu)); transform: scaleX(-1); }
+.lk-leaf path, .lk-stem { stroke: #3d2705; stroke-linecap: round; }
+.lk-stem { stroke-width: 3; }
+.lk-tail { fill: #5a3a09; }
+.lk-shore { width: calc(100vw / var(--z, 1)); height: 22px; margin-left: -50vw; bottom: -1px; }
+.lk-shore path { fill: var(--bg); }
+:root[data-theme="dark"] .lk-glow { opacity: 0.5; }
+:root[data-theme="dark"] .hero__scene--lake { --sd: clamp(calc(200 * var(--lu)), calc(34vh / var(--z, 1)), calc(300 * var(--lu))); }
+:root[data-theme="dark"] .lk-sun { bottom: calc(170 * var(--lu) - var(--sd) / 2); box-shadow: 0 0 60px 14px rgba(205, 220, 255, 0.28);
+  background: radial-gradient(circle at 31% 30%, rgba(150, 166, 200, 0.5) 0 6.5%, transparent 7.2%), radial-gradient(circle at 60% 20%, rgba(150, 166, 200, 0.42) 0 4%, transparent 4.7%),
+    radial-gradient(circle at 69% 41%, rgba(150, 166, 200, 0.46) 0 8.5%, transparent 9.2%), radial-gradient(circle at 43% 50%, rgba(150, 166, 200, 0.38) 0 4.6%, transparent 5.3%),
+    radial-gradient(circle at 20% 50%, rgba(150, 166, 200, 0.4) 0 3.2%, transparent 3.9%), radial-gradient(circle at 82% 28%, rgba(150, 166, 200, 0.36) 0 2.8%, transparent 3.5%),
+    radial-gradient(circle at 50% 40%, #ffffff 0%, #eef2fb 55%, #cbd6ee 100%); }
+:root[data-theme="dark"] .lk-glow { background: radial-gradient(closest-side, rgba(170, 195, 255, 0.4), rgba(150, 180, 250, 0.15) 55%, rgba(150, 180, 250, 0)); }
+.lk-stars { display: none; }
+:root[data-theme="dark"] .lk-stars { display: inline; }
+:root[data-theme="dark"] .lk-birds { display: none; }
+.lk-stars circle, .lk-stars g > path:not(.lk-shoot) { fill: #f4f7ff; opacity: var(--o, 0.7); }
+.lk-shoot { stroke-width: 2.4; stroke-linecap: round; opacity: 0; }
+:root[data-theme="dark"] .lk-water { border-top-color: rgba(170, 195, 245, 0.32); background: linear-gradient(180deg, #25385e 0%, #0f1a31 100%); }
+:root[data-theme="dark"] .lk-cloud rect { fill: #2c3d62; }
+:root[data-theme="dark"] .lk-birds path { stroke: #5d76a8; }
+:root[data-theme="dark"] .lk-m1 { fill: #1d2c4b; }
+:root[data-theme="dark"] .lk-m2 { fill: #15213a; }
+:root[data-theme="dark"] .lk-bars { opacity: 0.6; }
+:root[data-theme="dark"] .lk-bars rect { fill: #e9efff; }
+:root[data-theme="dark"] .lk-rip rect { fill: #cfdcff; opacity: 0.22; }
+:root[data-theme="dark"] .lk-rip2 rect { fill: #000; opacity: 0.28; }
+:root[data-theme="dark"] .lk-hull, :root[data-theme="dark"] .lk-wake { fill: #070b14; }
+:root[data-theme="dark"] .lk-sail { fill: #3a4d77; stroke: #0d1424; }
+:root[data-theme="dark"] .lk-sail2 { fill: #2c3d62; }
+:root[data-theme="dark"] .lk-post rect { fill: #05080f; }
+:root[data-theme="dark"] .lk-dock { fill: #080c16; }
+:root[data-theme="dark"] .lk-edge { stroke: #5d76a8; }
+:root[data-theme="dark"] .lk-leaf path, :root[data-theme="dark"] .lk-stem { stroke: #05080f; }
+:root[data-theme="dark"] .lk-tail { fill: #0c1322; }
+.lk-glints path { fill: #fffdf3; }
+:root[data-theme="dark"] .lk-glints path { fill: #f4f7ff; }
+.lk-glow { animation: lk-breathe 7s ease-in-out infinite; }
+@keyframes lk-breathe { 0%, 100% { transform: scale(1); opacity: 0.86; } 50% { transform: scale(1.07); opacity: 1; } }
+:root[data-theme="dark"] .lk-glow { animation-name: lk-breathe-dark; }
+@keyframes lk-breathe-dark { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.07); opacity: 0.56; } }
+.lk-water { overflow: hidden; }
+.lk-water::after { content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 45%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0) 100%); animation: lk-sheen 13s ease-in-out infinite; }
+@keyframes lk-sheen { 0% { transform: translateX(0); } 62%, 100% { transform: translateX(330%); } }
+:root[data-theme="dark"] .lk-water::after { opacity: 0.35; }
+.lk-bars rect, .lk-rip rect, .lk-rip2 rect, .lk-glints path, .lk-birds path, .lk-leaf path, .lk-cat, .lk-bob, .lk-stars circle, .lk-stars g > path:not(.lk-shoot) { transform-box: fill-box; transform-origin: 50% 50%; }
+.lk-stars circle, .lk-stars g > path:not(.lk-shoot) { animation: lk-twinkle 4.6s ease-in-out calc(var(--t, 0) * -1s) infinite; }
+@keyframes lk-twinkle { 0%, 100% { opacity: var(--o, 0.7); transform: scale(1); } 50% { opacity: calc(var(--o, 0.7) * 0.25); transform: scale(0.7); } }
+.lk-shoot { animation: lk-shoot 17s linear 4s infinite; }
+@keyframes lk-shoot { 0%, 91% { transform: translateX(0); opacity: 0; } 92% { transform: translateX(0); opacity: 1; } 99% { transform: translateX(-330px); opacity: 0.9; } 100% { transform: translateX(-360px); opacity: 0; } }
+.lk-bars rect { animation: lk-shimmer 4.5s ease-in-out calc(var(--d) * -0.6s) infinite; }
+@keyframes lk-shimmer { 0%, 100% { transform: scaleX(1) translateX(0); } 50% { transform: scaleX(0.86) translateX(3%); } }
+.lk-rip rect, .lk-rip2 rect { animation: lk-ripple 6s ease-in-out infinite; }
+.lk-rip rect:nth-child(3n + 1), .lk-rip2 rect:nth-child(3n + 1) { animation-delay: -2s; }
+.lk-rip rect:nth-child(3n + 2), .lk-rip2 rect:nth-child(3n + 2) { animation-delay: -4s; }
+.lk-rip rect:nth-child(2n), .lk-rip2 rect:nth-child(2n) { animation-duration: 7.5s; }
+@keyframes lk-ripple { 0%, 100% { transform: translateX(-7px) scaleX(0.8); } 50% { transform: translateX(7px) scaleX(1.18); } }
+.lk-glints path { animation: lk-glint 3.6s ease-in-out infinite; }
+.lk-glints g:nth-child(4n + 1) path { animation-delay: -0.9s; }
+.lk-glints g:nth-child(4n + 2) path { animation-delay: -1.8s; animation-duration: 4.4s; }
+.lk-glints g:nth-child(4n + 3) path { animation-delay: -2.7s; }
+@keyframes lk-glint { 0%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 0.95; } }
+.lk-cloud rect { animation: lk-cloud 22s ease-in-out infinite alternate; }
+.lk-cloud rect:nth-child(2n) { animation-duration: 29s; animation-delay: -9s; }
+@keyframes lk-cloud { 0% { transform: translateX(-26px); } 100% { transform: translateX(26px); } }
+.lk-flock { animation: lk-fly 52s linear infinite; }
+@keyframes lk-fly { 0% { transform: translate(0, 0); } 34% { transform: translate(-760px, -22px); } 68% { transform: translate(-1520px, 6px); } 68.01% { transform: translate(720px, 14px); } 100% { transform: translate(0, 0); } }
+.lk-birds path { transform-origin: 50% 100%; animation: lk-flap 0.9s ease-in-out infinite; }
+.lk-flock g:nth-child(2n) path { animation-duration: 0.78s; animation-delay: -0.3s; }
+.lk-flock g:nth-child(3n) path { animation-duration: 1.02s; animation-delay: -0.55s; }
+@keyframes lk-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.3); } }
+.lk-sailing { animation: lk-sail 46s ease-in-out infinite alternate; }
+@keyframes lk-sail { 0% { transform: translateX(-50px); } 100% { transform: translateX(70px); } }
+.lk-bob { transform-origin: 50% 100%; animation: lk-bob 4.2s ease-in-out infinite; }
+@keyframes lk-bob { 0%, 100% { transform: translateY(0) rotate(-2.2deg); } 50% { transform: translateY(1.6px) rotate(2.2deg); } }
+.lk-leaf path, .lk-cat { transform-origin: 50% 100%; animation: lk-sway 5.5s ease-in-out infinite; }
+.lk-leaf path:nth-child(2n) { animation-duration: 6.4s; animation-delay: -1.7s; }
+.lk-leaf path:nth-child(3n) { animation-delay: -3.1s; }
+.lk-cat { animation-duration: 7s; animation-delay: -2.2s; }
+.lk-cat:nth-of-type(2n) { animation-delay: -4.6s; }
+@keyframes lk-sway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__scene--lake .lk, .hero__scene--lake .lk *, .hero__scene--lake .lk::after { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-glints, .lk-water::after { display: none; }
+}
+@media (max-width: 720px) {
+  .lk-reeds { width: calc(133 * var(--lu)); height: calc(153 * var(--lu)); }
+  .lk-reeds--r { margin-left: calc(calc(50vw / var(--z, 1)) - 8px - 133 * var(--lu)); }
+  .lk-sun { box-shadow: 0 0 44px 8px rgba(255, 205, 60, 0.5); }
+  .lk-shore { height: 14px; }
+}
+.lk-wx { position: absolute; left: 50%; bottom: 0; width: calc(100vw / var(--z, 1)); margin-left: -50vw; display: block; pointer-events: none; }
+.lk-wx--back { top: calc(-220 * var(--lu)); overflow: hidden; z-index: 0; }
+.lk-wx--front { top: calc(-260 * var(--lu)); overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 34%); mask-image: linear-gradient(transparent 0, #000 34%); }
+.lk-veil { position: absolute; left: 50%; bottom: 0; width: calc(100vw / var(--z, 1)); margin-left: -50vw; top: calc(-200 * var(--lu)); display: block; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent 0%, var(--veil, transparent) 48%, var(--veil, transparent) 100%); }
+@keyframes lk-gust { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(11deg); } }
+@keyframes lk-toss { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(2.5px) rotate(7deg); } }
