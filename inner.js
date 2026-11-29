@@ -144,7 +144,16 @@
   /* ---------- sunrise: the hero settles; text is readable from the first frame ---------- */
   const h1 = $(".ih .c2-h1");
   const hw = split(h1), hmk = marker(h1);
-  gsap.timeline({ defaults: { ease: "power3.out" } })
+  /* while the loading film plays (html.sl-on) the intro waits, then runs as the film hands over */
+  const afterFilm = (tl) => {
+    if (!root.classList.contains("sl-on")) return;
+    tl.pause(0);
+    const mo = new MutationObserver(() => { if (!root.classList.contains("sl-on")) { mo.disconnect(); tl.play(0); } });
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+  };
+  const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+  afterFilm(intro);
+  intro
     .fromTo(".ih__sky", { opacity: 0.6 }, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 0)
     .fromTo(hw, { y: "0.16em", opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06 }, 0.15)
     .fromTo(hmk, { "--mk": 0 }, { "--mk": 1, duration: 0.6, ease: "power2.inOut" }, 0.7)

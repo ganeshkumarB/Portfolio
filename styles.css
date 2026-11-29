@@ -322,3 +322,7 @@ html body .to-top svg { width: calc(18px / var(--z, 1)); height: calc(18px / var
 /* the footer keeps its last line clear of Sunny and Puppy, who sit in the bottom-right corner */
 @media (min-width: 761px) { html.has-sunny .foot__base { padding-right: 250px; } }
 @media (max-width: 760px) { html.has-sunny .foot__base { padding-right: 0; padding-bottom: 120px; } }
+
+/* the loading film fills the window at its own size on the 85% page */
+html body > .sl { zoom: calc(1 / var(--z, 1)); }
+html body > .sl > * { --z: 1; }

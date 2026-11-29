@@ -257,6 +257,13 @@
   const heroWords = split($("#heroTitle"));
   const heroMk = $("#heroTitle .mk");
   if (heroMk) heroMk.classList.add("is-drawing");
+  /* while the loading film plays (html.sl-on) the intro waits, then runs as the film hands over */
+  const afterFilm = (tl) => {
+    if (!root.classList.contains("sl-on")) return;
+    tl.pause(0);
+    const mo = new MutationObserver(() => { if (!root.classList.contains("sl-on")) { mo.disconnect(); tl.play(0); } });
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+  };
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
   intro
     .fromTo(".hero__dawn", { opacity: 0.55 }, { opacity: 0, duration: 1.1, ease: "sine.inOut" }, 0)
@@ -265,6 +272,7 @@
     .fromTo(heroMk, { "--mk": 0 }, { "--mk": 1, duration: 0.6, ease: "power2.inOut" }, 1.05)
     .fromTo(".hero [data-in]", { y: 10, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, 0.7)
     .add(() => { if (water) water.show(); }, 1.2);
+  afterFilm(intro);
 
   const mm = gsap.matchMedia();
 

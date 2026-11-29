@@ -102,7 +102,7 @@
                 [["sunny", "Sunny", ART_SUN, "Answers your questions"], ["puppy", "Puppy", ART_PUP, "Plays, and still opens the chat"], ["together", "Together", ART_SUN + ART_PUP, "Puppy as Sunny’s sidekick"]].map(function (c) {
                   return '<button type="button" role="radio" aria-checked="false" tabindex="-1" data-val="' + c[0] + '"><span class="prefs__card-art" aria-hidden="true">' + c[2] + '</span><span class="prefs__card-name">' + c[1] + '</span><span class="prefs__card-note">' + c[3] + "</span></button>";
                 }).join("") + "</div></div>" +
-            /* Portfolio Motion edit: no loading film on this page, so no replay row */ '') +
+            '<div class="prefs__row prefs__row--btn"><a class="prefs__btn" data-act="story" href="?story">' + ICON.replay + '<span>See the loading screen again</span></a><p class="prefs__hint prefs__hint--story">Replays the short loading screen you saw when you arrived.</p></div>') +
         '</div>' +
         '<div class="prefs__foot"><button type="button" class="prefs__reset">Reset all</button><span class="mono prefs__stored">Stored in this browser</span><button type="button" class="prefs__done">Done</button></div>' +
       "</div>";
