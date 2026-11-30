@@ -14,7 +14,7 @@
     systemMotion: function () { return mq("(prefers-reduced-motion: reduce)"); },
     sunny: function () { return get("pref:sunny", "on") !== "off"; },
     companion: function () { var v = get("pref:companion", "together"); return ["sunny", "puppy", "together"].indexOf(v) > -1 ? v : "together"; /* Portfolio Motion edit: Together by default */ }, /* sunny | puppy | together */
-    text: function () { var v = get("pref:text", "normal"); return ["normal", "large", "larger"].indexOf(v) > -1 ? v : "normal"; },
+    text: function () { var v = get("pref:text", "large"); return ["normal", "large", "larger"].indexOf(v) > -1 ? v : "large"; /* Portfolio Motion edit: Large by default */ },
     links: function () { return get("pref:links", "auto") === "underline"; },
     theme: function () { var v = get("theme", "light"); return v === "dark" || v === "system" ? v : "light"; }, /* light | dark | system */
     sound: function () { return get("sunny:sound", "off") === "on" ? get("sunny:voice", "soft") : "off"; }
@@ -87,7 +87,7 @@
         '<div class="prefs__body">' +
           group("display", "Display",
             seg("theme", "Theme", [["light", "Light", ICON.light], ["dark", "Dark", ICON.dark], ["system", "System", ICON.system, "Follows your device"]]) +
-            seg("text", "Text size", [["normal", "Default", '<b class="prefs__aa" style="font-size:12px">A</b>'], ["large", "Large", '<b class="prefs__aa" style="font-size:14px">A</b>', "About an eighth bigger"], ["larger", "Larger", '<b class="prefs__aa" style="font-size:16px">A</b>', "About a quarter bigger"]]) +
+            seg("text", "Text size", [["normal", "Small", '<b class="prefs__aa" style="font-size:12px">A</b>', "A little smaller"], ["large", "Default", '<b class="prefs__aa" style="font-size:14px">A</b>'], ["larger", "Large", '<b class="prefs__aa" style="font-size:16px">A</b>', "A little bigger"]]) +
             toggle("links", "Underline links", "Marks every link with an underline, so none depend on colour alone.")) +
           group("motion", "Motion and sound",
             toggle("motion", "Reduce motion", "Stills the loading scene, and stops reveals, the companions’ acts and the looping drawings.") +

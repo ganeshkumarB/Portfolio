@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
 <script>
-  (function () { var r = document.documentElement, t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) r.dataset.theme = "dark"; else r.removeAttribute("data-theme"); r.classList.add("js"); })();
+  (function () { var r = document.documentElement, t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) r.dataset.theme = "dark"; else r.removeAttribute("data-theme"); r.classList.add("js"); var x; try { x = localStorage.getItem("pref:text"); } catch (e) {} r.classList.toggle("text-xl", x === "larger"); r.classList.toggle("text-lg", x !== "normal" && x !== "larger"); /* text size before first paint: Large unless chosen otherwise */  })();
 </script>
 <link rel="preload" href="assets/fonts/space-grotesk-300-700-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
