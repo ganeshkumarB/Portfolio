@@ -13,7 +13,7 @@
     name: "Ganeshkumar B",
     shortName: "Ganesh",
     pronoun: "he",
-    title: "Senior Product Designer (Visual & Systems) on Zoho SalesIQ",
+    title: "Senior Product Designer on Zoho SalesIQ", /* Portfolio Motion edit: one label; the Zoho titles stay in experience */
     oneLiner: "Ganesh works on complex SaaS products, turning workflows that feel overwhelming into experiences that make sense.",
     summary: "Senior product designer with 8+ years on one enterprise B2B SaaS product, Zoho SalesIQ: live chat, chatbots, messaging, mobile SDKs and WhatsApp. He leads end-to-end product design and owns the 26+ component design system underneath it, with a focus on the bridge between design and development: Figma variables, design tokens, Code Connect and AI-assisted workflows with Claude and Figma MCP.",
     experience: [

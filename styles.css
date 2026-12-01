@@ -290,6 +290,8 @@ html.has-sunny body { padding-bottom: 0; }
 .ab__note { font: 500 14px var(--font-sans); letter-spacing: 0; color: var(--muted); }
 .ab__role { margin: 0; font-size: 15px; font-weight: 500; }
 .ab__did { margin: 0; max-width: 600px; font-size: 15px; line-height: 1.6; color: var(--body); }
+.ab__titles { margin: -6px 0 0; max-width: 600px; font-size: 14px; line-height: 1.6; color: var(--muted); } /* the one line that names the title gap */
+.ab__titles .mono { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
 .ab__next { display: flex; flex-direction: column; gap: 6px; margin: 18px 0 0; padding: 20px 22px; border-radius: 20px; background: #15161a; color: #f2f4f9; border: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.5; }
 .ab__next .mono { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sun); }
 @media (max-width: 1023px) {
@@ -297,7 +299,7 @@ html.has-sunny body { padding-bottom: 0; }
   .ab { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
   .ab__main { display: contents; }
   .ab__main > .label { order: 1; align-self: flex-start; } .ab__main > .sec__title { order: 2; } .ab__lede { order: 3; }
-  .ab__side { order: 4; margin-top: 8px; } .ab__path { order: 5; margin-top: 18px; } .ab__next { order: 6; }
+  .ab__side { order: 4; margin-top: 8px; } .ab__path { order: 5; margin-top: 18px; } .ab__titles { order: 5; margin-top: 0; } .ab__next { order: 6; }
   .ab__side { position: static; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: end; }
 }
 @media (max-width: 600px) { .ab__side { grid-template-columns: 1fr; } .ab__side .about__photo { max-width: 360px; } .ab__name { font-size: 21px; } }
