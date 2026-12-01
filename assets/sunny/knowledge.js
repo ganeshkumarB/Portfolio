@@ -50,7 +50,32 @@
      `keys` are words a visitor might use; `tags` describe the kind of problem, for recommendations. */
   var projects = [
     {
-      id: "zobot", num: "01", name: "Zobot", path: "case-zobot.html",
+      id: "design-system", num: "01", name: "Design system", path: "case-design-system.html",
+      title: "One system. Multiple products. A connected workflow.",
+      summary: "A unified design system for Zoho SalesIQ that connects foundations, components and code: 147 variables, 26 components, 359 variants, three platforms and two themes, all from one source of truth.",
+      role: "Design systems lead. Scope: tokens, components, platforms, documentation and code. Built with Figma variables, Code Connect, Claude with Figma MCP, HTML and CSS.",
+      problem: "As SalesIQ grew the interface drifted: the same components looked and behaved differently across modules, which meant inconsistency, repeated effort and slower delivery. A design system fails quietly.",
+      approach: "One source, several outputs. Instead of separate definitions in design and code, a shared system drives both: the Figma library designers use and the components engineers ship come from the same definitions. The path runs from a semantic token (bg/brand resolving to a primitive, one answer per theme) to a component with every fill, radius, height and spacing bound to a token, to the interface.",
+      system: "Foundations: 57 colour primitives in six ramps, 40 semantic tokens with a Light and a Dark value each, text styles bound to platform variables, 11 spacing steps and 6 radius steps. Components: 26 share one anatomy (container, leading icon, label, trailing icon); the Button alone has 24 variants, four styles by six states. Adaptability: a Platform collection changes control heights, type and layout for desktop (40), tablet (44) and mobile (48), so nothing is redrawn. Design and code: tokens live as Figma variables, Code Connect maps every component to its production counterpart so the inspector shows real code, and the component library ships the same tokens as CSS custom properties, one class per component. Quality: build, validate (audit bindings, render every component in both themes), release, evolve with a changelog.",
+      decisions: ["One source of truth: requirements enter once and drive both the Figma library and the shipped components.", "Primitives underneath, meaning on top: semantic tokens give raw values a job, with one answer per theme.", "One component, three platforms: the Platform collection adapts height, type and layout; nothing is redrawn.", "Every component mapped to its code with Code Connect, so design and engineering stay in step."],
+      outcome: ["147 variables, 26 components, 359 variants, 3 platforms, 2 themes. Counts from the system build; no adoption, efficiency or business figures are claimed.", "The same parts power very different screens, from a focused live chat to a data-rich operator console.", "An AI-assisted workflow with Claude and Figma MCP generates the system twice, as a Figma library and as production components, always bound to the tokens."],
+      learned: "A system is infrastructure, not a collection. It is a connected foundation that keeps design and development aligned, consistent and ready to scale.",
+      sections: [
+        { id: "part-01", label: "The problem", title: "The gap between Figma and code.", summary: "Components were being defined and rebuilt in multiple places, leading to inconsistencies across design, code and product surfaces." },
+        { id: "part-02", label: "Context", title: "One button, every surface.", summary: "A single chat action, adapted for different contexts, but consistent in structure, behaviour and brand." },
+        { id: "part-03", label: "Foundations", title: "Tokens first.", summary: "A token system that brings order to colour, typography, spacing and more, with a clear hierarchy from primitives to semantic tokens to component tokens." },
+        { id: "part-04", label: "Architecture", title: "Figma to code without the gap.", summary: "A connected workflow that takes design decisions from tokens to production, with AI-assisted implementation." },
+        { id: "part-05", label: "The solution", title: "26+ components on top.", summary: "A reusable component library built on a consistent anatomy, interaction patterns and token-driven styling." },
+        { id: "part-06", label: "Implementation", title: "Designed once, generated twice.", summary: "The same component definition produces both a Figma library for design and a production-ready component for engineering." },
+        { id: "part-07", label: "Impact", title: "Shipped on three surfaces, from one source.", summary: "A single system now powers multiple product surfaces with greater consistency, faster delivery and easier maintenance." },
+        { id: "part-08", label: "Reflection", title: "One source of truth.Zero drift.", summary: "The system is only as good as the gap between Figma and code. My job is to keep that gap at zero." }
+      ],
+      questions: ["How is the system structured?", "How does Figma connect to code?", "How does the system scale across platforms?", "Where does AI fit in the system?"],
+      keys: ["design system", "components", "tokens", "variables", "code connect", "mcp", "figma mcp", "26", "system", "foundations", "primitives", "semantic"],
+      tags: ["design system", "tokens", "design to code", "ai workflow", "consistency", "scale", "infrastructure"]
+    },
+    {
+      id: "zobot", num: "02", name: "Zobot", path: "case-zobot.html",
       title: "From a basic bot flow to a complete chatbot builder",
       summary: "Zobot is the no-code chatbot builder in Zoho SalesIQ. Ganesh redesigned it from a short linear sequence of steps into a visual builder for contextual, multi-path conversations, without writing code.",
       role: "Sole designer of the original builder: Ganesh designed the canvas, the block system and the configuration panel in 2018. Engineering shipped it on website chat in 2020 (SalesIQ 2.0), and he refined the design from live customer feedback through 2024. Templates, import and export, more block types, integrations, seven channels, 30 languages and Bring Your Own AI were designed and built by the SalesIQ team from 2022. Web app.",
@@ -76,31 +101,6 @@
       questions: ["What was the main problem?", "Why was the canvas chosen?", "What was Ganesh’s role?", "What changed after the redesign?"],
       keys: ["zobot", "chatbot", "bot builder", "bot", "no-code", "no code", "canvas", "flowchart", "blocks"],
       tags: ["complex ux", "complexity to simplicity", "no-code", "builder", "logic", "canvas", "workflow"]
-    },
-    {
-      id: "design-system", num: "02", name: "Design system", path: "case-design-system.html",
-      title: "One system. Multiple products. A connected workflow.",
-      summary: "A unified design system for Zoho SalesIQ that connects foundations, components and code: 147 variables, 26 components, 359 variants, three platforms and two themes, all from one source of truth.",
-      role: "Design systems lead. Scope: tokens, components, platforms, documentation and code. Built with Figma variables, Code Connect, Claude with Figma MCP, HTML and CSS.",
-      problem: "As SalesIQ grew the interface drifted: the same components looked and behaved differently across modules, which meant inconsistency, repeated effort and slower delivery. A design system fails quietly.",
-      approach: "One source, several outputs. Instead of separate definitions in design and code, a shared system drives both: the Figma library designers use and the components engineers ship come from the same definitions. The path runs from a semantic token (bg/brand resolving to a primitive, one answer per theme) to a component with every fill, radius, height and spacing bound to a token, to the interface.",
-      system: "Foundations: 57 colour primitives in six ramps, 40 semantic tokens with a Light and a Dark value each, text styles bound to platform variables, 11 spacing steps and 6 radius steps. Components: 26 share one anatomy (container, leading icon, label, trailing icon); the Button alone has 24 variants, four styles by six states. Adaptability: a Platform collection changes control heights, type and layout for desktop (40), tablet (44) and mobile (48), so nothing is redrawn. Design and code: tokens live as Figma variables, Code Connect maps every component to its production counterpart so the inspector shows real code, and the component library ships the same tokens as CSS custom properties, one class per component. Quality: build, validate (audit bindings, render every component in both themes), release, evolve with a changelog.",
-      decisions: ["One source of truth: requirements enter once and drive both the Figma library and the shipped components.", "Primitives underneath, meaning on top: semantic tokens give raw values a job, with one answer per theme.", "One component, three platforms: the Platform collection adapts height, type and layout; nothing is redrawn.", "Every component mapped to its code with Code Connect, so design and engineering stay in step."],
-      outcome: ["147 variables, 26 components, 359 variants, 3 platforms, 2 themes. Counts from the system build; no adoption, efficiency or business figures are claimed.", "The same parts power very different screens, from a focused live chat to a data-rich operator console.", "An AI-assisted workflow with Claude and Figma MCP generates the system twice, as a Figma library and as production components, always bound to the tokens."],
-      learned: "A system is infrastructure, not a collection. It is a connected foundation that keeps design and development aligned, consistent and ready to scale.",
-      sections: [
-        { id: "part-01", label: "The problem", title: "The gap between Figma and code.", summary: "Components were being defined and rebuilt in multiple places, leading to inconsistencies across design, code and product surfaces." },
-        { id: "part-02", label: "Context", title: "One button, every surface.", summary: "A single chat action, adapted for different contexts, but consistent in structure, behaviour and brand." },
-        { id: "part-03", label: "Foundations", title: "Tokens first.", summary: "A token system that brings order to colour, typography, spacing and more, with a clear hierarchy from primitives to semantic tokens to component tokens." },
-        { id: "part-04", label: "Architecture", title: "Figma to code without the gap.", summary: "A connected workflow that takes design decisions from tokens to production, with AI-assisted implementation." },
-        { id: "part-05", label: "The solution", title: "26+ components on top.", summary: "A reusable component library built on a consistent anatomy, interaction patterns and token-driven styling." },
-        { id: "part-06", label: "Implementation", title: "Designed once, generated twice.", summary: "The same component definition produces both a Figma library for design and a production-ready component for engineering." },
-        { id: "part-07", label: "Impact", title: "Shipped on three surfaces, from one source.", summary: "A single system now powers multiple product surfaces with greater consistency, faster delivery and easier maintenance." },
-        { id: "part-08", label: "Reflection", title: "One source of truth.Zero drift.", summary: "The system is only as good as the gap between Figma and code. My job is to keep that gap at zero." }
-      ],
-      questions: ["How is the system structured?", "How does Figma connect to code?", "How does the system scale across platforms?", "Where does AI fit in the system?"],
-      keys: ["design system", "components", "tokens", "variables", "code connect", "mcp", "figma mcp", "26", "system", "foundations", "primitives", "semantic"],
-      tags: ["design system", "tokens", "design to code", "ai workflow", "consistency", "scale", "infrastructure"]
     },
     {
       id: "operator-console", num: "03", name: "Operator Console", path: "case-operator-console.html",

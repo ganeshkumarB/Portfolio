@@ -121,7 +121,7 @@ def before_flow():
 
 # ---------------------------------------------------------------- page
 HERO = f'''  <section class="cs-hero" data-layer="Hero">
-    {kicker("Zobot · Product design", "Case study 01 / 07")}
+    {kicker("Zobot · Product design", "Case study 02 / 07")}
     <div class="c2-hero__grid">
       <h1 class="c2-h1">From a basic bot flow to a complete chatbot builder.</h1>
       <p class="c2-lede">The story of Zobot: a chatbot-building experience that evolved from a simple, linear flow to a visual, structured builder for real-world conversations.</p>
@@ -193,10 +193,10 @@ SECTIONS = [
 
 PAGE = dict(
     file="case-zobot.html",
-    title="From a basic bot flow to a complete chatbot builder · Zobot · Case study 01 · Ganeshkumar B",
+    title="From a basic bot flow to a complete chatbot builder · Zobot · Case study 02 · Ganeshkumar B",
     description="Redesigning Zobot, the no-code chatbot builder in Zoho SalesIQ, from a linear flow into a visual, structured builder for real conversations.",
     og="assets/og/case-zobot.png",
-    nav=nav_case(1, 7, "index.html#work", "All work", "case-design-system.html", "Design system"),
+    nav=nav_case(2, 7, "case-design-system.html", "Design system", "case-operator-console.html", "Operator Console"),
     hero=HERO, sections=SECTIONS,
-    next=dict(label="Next case study", title="Design system", href="case-design-system.html"),
+    next=dict(label="Next case study", title="Operator Console", href="case-operator-console.html"),
 )

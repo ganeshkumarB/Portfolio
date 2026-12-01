@@ -90,7 +90,7 @@ def impact():
 hero_vis = (SNIP / "dsx_hero.html").read_text()
 
 HERO = f'''  <section class="cs-hero" data-layer="Hero">
-    {kicker("Design infrastructure · Zoho SalesIQ", "Case study 02 / 07")}
+    {kicker("Design infrastructure · Zoho SalesIQ", "Case study 01 / 07")}
     <div class="c2-hero__grid">
       <h1 class="c2-h1">One system. Multiple products. A connected workflow.</h1>
       <p class="c2-lede">Building a unified design system for Zoho SalesIQ, from tokens to components and from Figma to code. A single source that powers web, mobile SDK and WhatsApp surfaces in light and dark modes.</p>
@@ -138,11 +138,11 @@ SECTIONS = [
 
 PAGE = dict(
     file="case-design-system.html",
-    title="Design system · One system. Multiple products. A connected workflow. · Case study 02 · Ganeshkumar B",
+    title="Design system · One system. Multiple products. A connected workflow. · Case study 01 · Ganeshkumar B",
     description="Building a unified design system that connects foundations, components, and code across Zoho SalesIQ, bringing consistency, speed, and collaboration to product design and development.",
     og="assets/og/case-design-system.png",
     extra_css=f'<link rel="stylesheet" href="ds-system.css?v={VER}" />',
-    nav=nav_case(2, 7, "case-zobot.html", "Zobot", "case-operator-console.html", "Operator Console"),
+    nav=nav_case(1, 7, "index.html#work", "All work", "case-zobot.html", "Zobot"),
     hero=HERO, sections=SECTIONS,
-    next=dict(label="Next case study", title="Operator Console", href="case-operator-console.html"),
+    next=dict(label="Next case study", title="Zobot", href="case-zobot.html"),
 )

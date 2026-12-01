@@ -113,7 +113,7 @@ PAGE = dict(
     title="From a crowded console to a focused workspace · Operator Console · Case study 03 · Ganeshkumar B",
     description="The operator console had everything operators needed. But finding, understanding and acting on information took more effort than it should.",
     og="assets/og/case-operator-console.png",
-    nav=nav_case(3, 7, "case-design-system.html", "Design system", "case-reports.html", "Reports"),
+    nav=nav_case(3, 7, "case-zobot.html", "Zobot", "case-reports.html", "Reports"),
     hero=HERO, sections=SECTIONS,
     next=dict(label="Next case study", title="Reports and analytics revamp", href="case-reports.html"),
 )
