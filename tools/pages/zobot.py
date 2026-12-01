@@ -126,7 +126,11 @@ HERO = f'''  <section class="cs-hero" data-layer="Hero">
       <h1 class="c2-h1">From a basic bot flow to a complete chatbot builder.</h1>
       <p class="c2-lede">The story of Zobot: a chatbot-building experience that evolved from a simple, linear flow to a visual, structured builder for real-world conversations.</p>
     </div>
-    {meta([("Product", "Zoho SalesIQ"), ("Role", "Product Designer"), ("Timeline", "2018 – 2024"), ("Scope", "Builder, interaction, system")])}
+    {meta([("Product", "Zoho SalesIQ"), ("Role", "Sole designer of the builder"), ("Timeline", "2018 – 2024"), ("Scope", "Builder, interaction, system")])}
+  </section>
+
+  <section class="cs-note" data-layer="Who did what">
+    <div class="cs-note__box"><span class="lbl">My part</span><p>I designed the canvas, the block system and the configuration panel in 2018. Engineering shipped it on website chat in 2020, and I refined it from live customer feedback through 2024. Templates, more block types, integrations, seven channels, 30 languages and Bring Your Own AI were designed and built by the SalesIQ team from 2022.</p></div>
   </section>
 
   <section class="cs-visual" data-layer="Hero visual" aria-label="The Zobot builder canvas, redrawn">
@@ -152,6 +156,10 @@ SECTIONS = [
         grid([card("Linear flow", "Easy to follow, but limited for complex logic.", "Model 01", model_linear()),
               card("Freeform canvas", "Flexible and powerful, but can feel unstructured.", "Model 02", model_free()),
               card("Structured flow", "A directional canvas that keeps the conversation readable and scalable.", "Chosen direction", model_structured(), mod="c2-card--cream", chosen=True)], 3)
+        + '<h3 class="zb2-why">What decided it</h3>'
+        + cols([("Evidence", "What customers were building", "The bots customers set up were mostly a sequence with a few branches: greet, ask, route on the answer, hand off. The order carried the meaning, the layout did not."),
+                ("Ruled out", "Why not the freeform canvas", "Freeform asks people to arrange the layout themselves, and as branches grew a bot’s order got harder to read. A flow that always runs left to right keeps the order visible."),
+                ("The cost", "What we gave up", "Blocks can’t sit anywhere. Connections keep one direction, so a bot can’t be drawn as a free diagram, and loops back have to be routed on purpose.")])
         + principle("The design principle", "The conversation should read like a list, but behave like a flowchart.")),
     sec("04 / Experience", "From individual steps to a connected conversation.",
         "A visual builder to see, build and configure the entire conversation in one place.",
@@ -164,20 +172,21 @@ SECTIONS = [
         '<div class="zb2-system">' + anatomy() + '<div><h3 class="zb2-system__h">Block families</h3>'
         + grid([card("Response", "Communicate with visitors.", "01"), card("Action", "Control the conversation (routing, handoffs).", "02"),
                 card("Data", "Collect and use information.", "03"), card("Integration", "Connect with CRM and other tools.", "04")], 2) + '</div></div>'),
-    sec("06 / Design decisions", "Three key decisions shaped the builder.", None,
-        decisions([("A flowchart, not a script.", "Make conversation logic visible and easier to understand."),
-                   ("Start simple. Customize when needed.", "Sensible defaults, without limiting advanced control."),
-                   ("Built to expand.", "New blocks and integrations fit into the same system.")])),
+    sec("06 / Design decisions", "Three decisions, and what each one cost.", None,
+        decisions([("Draw the logic on the canvas.", "<b>Over</b> a linear list with branching set up somewhere else, as before. <b>Cost</b> every branch takes canvas space, so large bots grow wide and need panning and zoom."),
+                   ("Configure beside the canvas.", "<b>Over</b> a separate settings screen for each step, which split the flow from its details. <b>Cost</b> the panel takes width from the canvas, so fewer blocks fit on screen while you edit."),
+                   ("Defaults first, advanced on request.", "<b>Over</b> showing every option on every block. <b>Cost</b> people who need advanced control take one more step to reach it.")])),
     sec("07 / In action", "A conversation, built visually.",
         "A simple callback flow that brings the key pieces together, from the first question to the final outcome.",
         f'<div class="c2-frame">{callback_flow()}</div>'),
-    sec("08 / Shipped, then it grew", "From a focused builder to a broader platform.", None,
-        timeline([("2018", "Original design", "A simple, linear bot builder for basic use cases."),
-                  ("2020", "Team implementation", "Shipped, stabilised and adopted by customers."),
-                  ("2022 – 2024", "Product evolution", "Expanded block types, more capabilities, integrations, channels and AI.")],
-                 "Later capabilities belong to the product and the team who kept building it. Sources: help.zoho.com, blog.zoho.com/salesiq.")),
-    outcome("09 / Outcome", "Complex conversations became easier to build, understand and extend.",
-            [("▷", "Visual control", "over conversation logic."), ("◇", "More flexibility", "without writing code."), ("∞", "A foundation", "for more complex chatbot experiences.")]),
+    sec("08 / Who did what", "What I designed, and what the team built.", None,
+        timeline([("2018", "I designed it", "The canvas, the block system and the configuration panel, as the sole designer."),
+                  ("2020 – 2024", "Shipped, then I refined it", "Engineering built and launched it on website chat. I kept refining the design from live customer feedback through 2024."),
+                  ("2022 – 2024", "The team grew it", "The SalesIQ team designed and built templates, import and export, more block types, integrations, seven channels, 30 languages and Bring Your Own AI.")],
+                 "Everything in the 2022 – 2024 row belongs to the product team, not to me. Sources: help.zoho.com, blog.zoho.com/salesiq.")),
+    outcome("09 / Outcome", "The canvas held as the product grew.",
+            [("▷", "7 card families", "in the public help docs today: the four in the original design, plus Input, End and AI."), ("◇", "11 input cards", "from buttons and sliders to files and carousels, all placed and connected on the same canvas."), ("∞", "1 canvas", "still. Templates, import and export, seven channels and AI cards were added by the team without replacing it.")]).replace(
+            '</div></div></section>', '</div><p class="c2-foot zb2-src">From public Zoho SalesIQ help docs (help.zoho.com, Codeless bot builder guide). Internal metrics stay under the NDA, so the proof here is what the shipped system scaled to.</p></div></section>', 1),
     sec("10 / Reflection", None, None, reflect("“Defaults matter as much as features.”",
         ["A flexible builder is only useful when people know where to start. The experience needs structure, sensible defaults and the freedom to customise as complexity grows."])),
 ]

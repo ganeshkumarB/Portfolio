@@ -132,3 +132,8 @@ html.is-nx .nav--rail .nav__drawer { opacity: 0; visibility: hidden; transition:
   .ih-ba__arrow { position: relative; left: auto; top: auto; transform: rotate(90deg); align-self: center; margin: -26px 0; width: 46px; height: 46px; }
   .ih-ba__side--before p, .ih-ba li { font-size: 16px; }
 }
+
+/* Zobot case: what decided the structured flow, and the outcome's source line */
+.m-inner .zb2-why { margin: clamp(40px, 5vw, 64px) 0 18px; font-size: 20px; font-weight: 600; color: var(--ink); }
+.m-inner .c2-outcome .zb2-src { grid-column: 1 / -1; margin: 28px 0 0; }
+.m-inner .c2-decisions .c2-p b { color: var(--ink); font-weight: 600; }
