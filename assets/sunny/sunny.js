@@ -333,6 +333,7 @@
   function speak(text, ms, force) {
     var now = Date.now();
     if (!root || asleep || ctx.askOpen) return false;
+    if (!workSeen) return false; /* quiet until the work has been seen */
     if (!force && ctx.reading) return false;
     if (!force && now < (state.hushUntil || 0)) return false; /* a shared moment or the puppy's story has the floor */
     if (now - state.lastBubble < (force ? 2500 : CONFIG.bubbleGap * quietFactor())) return false;
@@ -638,7 +639,7 @@
     asleep = false; stopAct(); cue("pop"); emit("wake");
     if (mode === "puppy" && global.Puppy && global.Puppy.wake) global.Puppy.wake();
     setMood("happy", 12000);
-    emote("surprised"); say(pick(["Huh? I'm awake!", "Was I snoring?", "Oh! Hi."]));
+    emote("surprised"); if (workSeen) say(pick(["Huh? I'm awake!", "Was I snoring?", "Oh! Hi."])); /* edit: the wake-up line waits for the work too */
   }
 
   /* ---------- Welcome: the full hello once per session, a wave after that ---------- */
@@ -658,7 +659,25 @@
     return tod + (isCase ? caseLine() : "I'm Sunny. I'll keep you company.");
   }
   var welcomed = false, welcomedAt = 0, welcomeWaiting = false;
+  /* Portfolio Motion edit: the companions stay quiet (no hello, no lines, no ambient acts) until the visitor has seen
+     the work: the first work card on the home page, the first section of a case or info page. Clicking them still answers. */
+  var workSeen = false, greetWaiting = false;
+  try { workSeen = sessionStorage.getItem("sunny:seen") === "1"; } catch (e) { /* ignore */ }
+  function openGate() {
+    if (workSeen) return;
+    workSeen = true; try { sessionStorage.setItem("sunny:seen", "1"); } catch (e) { /* ignore */ }
+    state.nextAmbient = Date.now() + 8000; /* a breath before the first ambient act */
+    if (greetWaiting) { greetWaiting = false; state.lastBubble = Date.now(); greet(); } /* the hello goes first; the gap keeps other lines off it */
+  }
+  function watchWork() {
+    if (workSeen) return;
+    var t = document.querySelector(".wpiece, .cs-section, .c2-sec");
+    if (!t || !global.IntersectionObserver) { openGate(); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); openGate(); } }, { threshold: 0.35 });
+    io.observe(t);
+  }
   function greet() {
+    if (!workSeen) { greetWaiting = true; return; } /* the hello waits until the work has been seen */
     if (document.documentElement.classList.contains("sl-on")) { setTimeout(greet, 400); return; } /* the loader is still on stage */
     if (Date.now() < (state.hushUntil || 0)) { setTimeout(greet, state.hushUntil - Date.now() + 400); return; }
     if (asleep) { helloOnWake = true; return; } /* napping on the hero perch: the hello waits for the wake-up */
@@ -810,6 +829,7 @@
     var now = Date.now();
     moodTick(now); senseTick(now);
     if (now < (state.hushUntil || 0)) return; /* hushed: the sidekick is running a scene */
+    if (!workSeen) return; /* quiet until the work has been seen */
     if (reduced || document.hidden || drag || root.classList.contains("is-carried")) return;
     var idleFor = now - lastInput;
     if (asleep) return;
@@ -993,7 +1013,7 @@
   };
   var lastReact = 0;
   function react(r) {
-    if (reduced || asleep || ctx.askOpen || Date.now() - lastReact < 2500) return;
+    if (reduced || asleep || ctx.askOpen || !workSeen || Date.now() - lastReact < 2500) return; /* edit: no section reactions before the work */
     lastReact = Date.now();
     if (r.mood) setMood(r.mood, 25000);
     var ok = true;
@@ -1062,6 +1082,7 @@
     var typed = "";
     global.addEventListener("keydown", function (e) {
       if (ctx.askOpen || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || e.key.length !== 1) return;
+      try { if (localStorage.getItem("keys:shortcuts") === "off") return; } catch (err) { /* ignore */ } /* letter keys obey the shortcuts switch */
       typed = (typed + e.key.toLowerCase()).slice(-5);
       if (typed === "sunny") { typed = ""; noticed(); stopAct(); setMood("excited", 15000); act("dance", PRI.direct); say("You found me! ☀", 2400); if (!reduced) sunRain(); }
     });
@@ -1092,6 +1113,7 @@
     document.documentElement.classList.add("has-sunny");
     state.lastScroll = Date.now(); /* the page opens on its first section: reading until proven idle */
     watchSections(enterSection);
+    watchWork();
     if (!reduced) {
       wireInput();
       setTimeout(function () { root.classList.add("is-in"); }, 300);
@@ -1109,6 +1131,8 @@
   /* API is available immediately; calls before the DOM is ready are ignored */
   var api = global.Sunny = {
     art: art, /* the character's SVG markup, for the loader's stand-in */
+    quiet: function () { return !workSeen; }, /* true until the visitor has seen the work */
+    seen: function () { openGate(); },
     act: function (n, pri) { return !!root && act(n, typeof pri === "string" ? (PRI[pri] != null ? PRI[pri] : PRI.direct) : (pri == null ? PRI.direct : pri)); },
     /* a sound cue that respects the visitor's sound setting (unlike sfx, which is for previews) */
     cue: function (n) { if (SFX[n]) cue(n); },

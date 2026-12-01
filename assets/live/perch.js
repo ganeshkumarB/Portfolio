@@ -119,7 +119,7 @@
       else root.classList.remove("is-flip");
       dust();
       if (kind === "puppy" && P && P.pant) P.pant(2400);
-      if (S && lead) {
+      if (S && lead && !(S.quiet && S.quiet()) && !(S.sense && S.sense().talking)) { /* and never over a line already showing */ /* Portfolio Motion edit: silent until the work has been seen */
         if (S.sounds && S.sounds.indexOf("land") > -1) S.sfx("land");
         if (going) { S.emote("proud", 1800); S.say(kind === "puppy" ? "Up, up and… paws down." : "Up, up and… down here.", 2600); }
         else { S.emote("relaxed", 1800); S.say("Back on the " + SPOT + (kind === "puppy" ? "." : B ? ", both of us." : ". Comfy."), 2000); }

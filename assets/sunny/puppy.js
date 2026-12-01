@@ -138,6 +138,7 @@
   /* rationed, and never over Sunny's bubble */
   function speak(text, ms, force) {
     var now = Date.now(), s = sense();
+    if (global.Sunny && Sunny.quiet && Sunny.quiet()) return false; /* Portfolio Motion edit: quiet until the work has been seen */
     if (s.askOpen || s.talking || homing) return false;
     if (!force && driven()) return false; /* Sunny's lines come through instead */
     if (!force && (s.reading || proactive >= CONFIG.maxProactive)) return false;
@@ -323,6 +324,7 @@
   }
   function tick() {
     if (!root || off() || document.hidden || reduced || storyOn || homing) return;
+    if (global.Sunny && Sunny.quiet && Sunny.quiet()) return; /* Portfolio Motion edit: no ambient acts until the work has been seen */
     var now = Date.now(), s = sense();
     if (asleep) {
       if (!dreaming && Math.random() < 0.06) dream();
