@@ -379,3 +379,9 @@ html body > .sl > * { --z: 1; }
 :root[data-theme="dark"] .wpiece[class*="wpiece--"] .wpiece__frame { background: color-mix(in srgb, var(--acc) 22%, var(--surface)); }
 /* the shorter headline can stand larger again */
 .hero__title { font-size: clamp(46px, 6.6vw, 112px); }
+/* AI and Playground: the heading and its line each sit on one line on desktop */
+@media (min-width: 900px) {
+  .ai .sec__head, .playground .sec__head, .process .sec__head { max-width: none; }
+  .ai .sec__title, .playground .sec__title, .process .sec__title { white-space: nowrap; text-wrap: nowrap; }
+  .ai .sec__intro, .playground .sec__intro, .process .sec__intro { max-width: none; white-space: nowrap; }
+}
