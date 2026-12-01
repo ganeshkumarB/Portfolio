@@ -1056,3 +1056,12 @@ html:not(.has-sunny) .puppy { display: none !important; }
 .puppy.is-panting .p-tongue, .puppy.is-panting .p-m-patch { opacity: 1; }
 .puppy.is-panting .p-tongue { transform-box: fill-box; transform-origin: 50% 0; animation: pp-pant 0.28s ease-in-out infinite alternate; }
 @keyframes pp-pant { from { transform: scaleY(0.8); } to { transform: scaleY(1.15); } }
+
+/* ---------- Portfolio Motion edit: the dock, a safe zone outside the content column (sizes set by sunny.js fitDock) ---------- */
+.sunny:not(.sunny--perch) { width: var(--dock, 110px); height: calc(var(--dock, 110px) + 24px); right: var(--dock-edge, 12px); }
+.sunny:not(.sunny--perch) .sunny__char { width: var(--dock, 110px); height: var(--dock, 110px); }
+.puppy.is-duo:not(.puppy--perch) { --pp: var(--dock-pup, 72px); right: var(--dock-pup-right, 128px); bottom: var(--dock-pup-bottom, 3px); }
+.puppy:not(.is-duo):not(.puppy--perch) { --pp: var(--dock, 110px); right: var(--dock-edge, 12px); }
+/* bubbles open upward from the dock, as narrow as the free space allows */
+.sunny:not(.sunny--perch) .sunny__bubble { right: 0; max-width: max(170px, min(230px, var(--dock-room, 230px))); }
+html.dock-stack .sunny:not(.sunny--perch) .sunny__bubble { bottom: calc(100% + var(--dock-pup, 60px)); }

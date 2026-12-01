@@ -155,17 +155,17 @@
   afterFilm(intro);
   intro
     .fromTo(".ih__sky", { opacity: 0.6 }, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 0)
-    .fromTo(hw, { y: "0.16em", opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06 }, 0.15)
+    .fromTo(hw, { y: "0.1em", opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.03 }, 0.05) /* edit: readable at once */
     .fromTo(hmk, { "--mk": 0 }, { "--mk": 1, duration: 0.6, ease: "power2.inOut" }, 0.7)
-    .fromTo($$(".ih .c2-kicker, .ih .c2-lede, .ih .c2-meta > div"), { y: 10, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, 0.35)
+    .fromTo($$(".ih .c2-kicker, .ih .c2-lede, .ih .c2-meta > div"), { y: 6, opacity: 0.75 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.03 }, 0.15)
     .fromTo($$(".ih-ba__side"), { y: 18, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12 }, 0.6)
     .fromTo(".ih-ba__arrow", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)", clearProps: "transform" }, 0.95)
 
   /* hero and section visuals rise past a waterline, the way the work covers do on the home page */
   $$(".ih .c2-visual, .ih .c2-frame, .cs-content .c2-frame, .cs-content .c2-visual, .cs-content figure img").forEach((el) => {
     if (el.closest(".c2-card")) return;
-    gsap.fromTo(el, { clipPath: "inset(100% 0% 0% 0% round 22px)", y: 40 }, { clipPath: "inset(0% 0% 0% 0% round 22px)", y: 0, duration: 1.1, ease: "power3.out", clearProps: "clipPath,transform",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    gsap.fromTo(el, { clipPath: "inset(100% 0% 0% 0% round 22px)", y: 12 }, { clipPath: "inset(0% 0% 0% 0% round 22px)", y: 0, duration: 0.7, ease: "power3.out", clearProps: "clipPath,transform",
+      scrollTrigger: { trigger: el, start: "top 98%", once: true } });
   });
 
   /* each section: its label, the heading word by word, then its parts in turn */
@@ -173,23 +173,23 @@
     if (sec.dataset.mv) return; sec.dataset.mv = "1";
     const h2 = $(".c2-h2, .c2-outcome h2, .c2-reflect > p:first-child, .c2-quote > p:first-child", sec);
     const words = split(h2), mk = h2 ? marker(h2) : null;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 80%", once: true }, defaults: { ease: "power3.out" } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 98%", once: true }, defaults: { ease: "power3.out" } });
     const num = $(".c2-num", sec);
-    if (num) tl.from(num, { y: 12, opacity: 0, duration: 0.5 }, 0);
-    if (words.length) tl.from(words, { y: "0.5em", opacity: 0, duration: 0.8, stagger: 0.05 }, 0.08);
+    if (num) tl.from(num, { y: 8, opacity: 0, duration: 0.45 }, 0);
+    if (words.length) tl.from(words, { y: "0.18em", opacity: 0, duration: 0.45, stagger: 0.03 }, 0.08);
     if (mk) tl.fromTo(mk, { "--mk": 0 }, { "--mk": 1, duration: 0.55, ease: "power2.inOut" }, ">-0.35");
     const sub = $(".c2-sec__head .c2-sub", sec);
-    if (sub) tl.from(sub, { y: 14, opacity: 0, duration: 0.7 }, 0.3);
+    if (sub) tl.from(sub, { y: 8, opacity: 0, duration: 0.45 }, 0.3);
   });
   ScrollTrigger.batch($$(".cs-content :is(.c2-card, .c2-cols > div, .c2-decisions > div, .c2-steps > li, .c2-row-steps > div, .c2-timeline > div, .c2-outcome__cols > div, .c2-principle, .c2-list > li, .c2-meta > div, .c2-quote > p + p, .c2-reflect > div)"),
-    { start: "top 90%", once: true, onEnter: (els) => gsap.from(els, { y: 26, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.07 }) });
+    { start: "top 98%", once: true, onEnter: (els) => gsap.from(els, { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03 }) });
 
   /* the end of the day: the next title rises, the sun sets into the lake */
   const nt = $(".nx__t"); const nw = split(nt);
-  gsap.from(nw, { y: "0.5em", opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.05, scrollTrigger: { trigger: ".nx", start: "top 80%", once: true } });
+  gsap.from(nw, { y: "0.18em", opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".nx", start: "top 98%", once: true } });
   gsap.fromTo("#duskLake .lk-sun", { yPercent: -24 }, { yPercent: 36, ease: "none", scrollTrigger: { trigger: ".nx", start: "top 70%", end: "bottom bottom", scrub: true } });
   gsap.to("#duskLake .hero__pup", { scaleY: 0.965, transformOrigin: "50% 100%", duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-  gsap.from(".foot__grid > *", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".foot", start: "top 95%", once: true } });
+  gsap.from(".foot__grid > *", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".foot", start: "top 98%", once: true } });
 
   const refresh = () => ScrollTrigger.refresh();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);

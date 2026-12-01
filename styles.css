@@ -328,3 +328,54 @@ html body .to-top svg { width: calc(18px / var(--z, 1)); height: calc(18px / var
 /* the loading film fills the window at its own size on the 85% page */
 html body > .sl { zoom: calc(1 / var(--z, 1)); }
 html body > .sl > * { --z: 1; }
+
+/* ===== Portfolio Motion edit: layout pass (hero peek, one spacing token, process grid, case accents, markers, gallery) ===== */
+:root { --head-gap: clamp(32px, 4.5vh, 48px); } /* section heading -> its content, everywhere */
+.sec__head, .playground .sec__head, .ai .sec__head { margin-bottom: var(--head-gap); }
+.more { margin-top: calc(var(--head-gap) * 2); }
+.wpieces { gap: clamp(56px, 8vh, 96px); }
+
+/* the hero is shorter and the work starts right under it, so the first case peeks above the fold */
+.hero { min-height: calc(74vh / var(--z, 1)); min-height: calc(74svh / var(--z, 1)); }
+.hero__scene--lake { min-height: calc(150 * var(--lu)); max-height: calc(210 * var(--lu)); }
+.sec.work { padding-top: clamp(28px, 4vh, 48px); }
+
+/* the highlighter stays on the hero and on Contact; the other headings go plain so the two read as emphasis */
+.sec__title:not(#contactTitle) .mk::after { display: none; }
+
+/* each featured case gets its own accent: frame tint and the cover's highlight colour */
+.wpiece--design-system { --acc: #8d86f0; }
+.wpiece--zobot { --acc: #3fb383; }
+.wpiece--operator-console { --acc: #f08a5d; }
+.wpiece[class*="wpiece--"] .wpiece__frame { --sun: var(--acc); background: color-mix(in srgb, var(--acc) 14%, var(--surface)); border-color: color-mix(in srgb, var(--acc) 32%, var(--line)); }
+.wpiece[class*="wpiece--"] .wpiece__meta .pill::before { background: var(--acc); }
+:root[data-theme="dark"] .wpiece[class*="wpiece--"] .wpiece__frame { background: color-mix(in srgb, var(--acc) 16%, var(--surface)); }
+
+/* the four process steps: a static grid (4 across on wide screens, 2 by 2 below, 1 on phones) */
+.process .pbento.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; transform: none !important; width: auto; }
+.process .pbento.track .pbento__tile { grid-template-columns: 1fr; align-content: start; gap: 18px; padding: 24px 22px 34px; min-height: 0; width: auto; }
+.process .pbento.track .pbento__t { font-size: 20px; }
+.process .pbento.track .pbento__d { font-size: 14.5px; }
+@media (max-width: 1180px) { .process .pbento.track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .process .pbento.track { grid-template-columns: 1fr; } }
+
+/* the Playground: an even grid of six, the rest behind View all */
+.playground .pg__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; }
+.playground .piece { grid-column: auto !important; aspect-ratio: 4 / 3 !important; margin-top: 0 !important; }
+@media (max-width: 900px) { .playground .pg__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .playground .pg__grid { grid-template-columns: 1fr; } }
+/* hero sized for the longer headline: two lines on wide screens, lede and buttons side by side, a lower lake */
+.hero__title { font-size: clamp(44px, 5.4vw, 92px); line-height: 0.98; }
+@media (min-width: 1024px) { .hero__row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; } }
+.hero__scene--lake { min-height: calc(130 * var(--lu)); max-height: calc(180 * var(--lu)); }
+@media (max-width: 720px) { .hero__title { font-size: clamp(38px, 10.5vw, 56px); } }
+.hero { min-height: calc(54vh / var(--z, 1)); min-height: calc(54svh / var(--z, 1)); } /* the first case peeks above the fold */
+.hero { padding-top: calc(var(--nav) + clamp(12px, 2.5vh, 32px)); }
+.hero__copy { padding-bottom: clamp(10px, 2vh, 20px); }
+.work .sec__head { gap: 12px; }
+/* accents carry into the cover itself: its highlight shapes take the case colour, and the tint is a little stronger */
+.wpiece[class*="wpiece--"] .wpiece__frame .cv-sun { fill: var(--acc); }
+.wpiece[class*="wpiece--"] .wpiece__frame { background: color-mix(in srgb, var(--acc) 20%, var(--surface)); }
+:root[data-theme="dark"] .wpiece[class*="wpiece--"] .wpiece__frame { background: color-mix(in srgb, var(--acc) 22%, var(--surface)); }
+/* the shorter headline can stand larger again */
+.hero__title { font-size: clamp(46px, 6.6vw, 112px); }

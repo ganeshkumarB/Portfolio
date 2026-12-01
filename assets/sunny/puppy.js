@@ -139,6 +139,7 @@
   function speak(text, ms, force) {
     var now = Date.now(), s = sense();
     if (global.Sunny && Sunny.quiet && Sunny.quiet()) return false; /* Portfolio Motion edit: quiet until the work has been seen */
+    return false; /* Portfolio Motion edit: Puppy answers clicks (say) but has no lines of its own */
     if (s.askOpen || s.talking || homing) return false;
     if (!force && driven()) return false; /* Sunny's lines come through instead */
     if (!force && (s.reading || proactive >= CONFIG.maxProactive)) return false;
@@ -324,7 +325,7 @@
   }
   function tick() {
     if (!root || off() || document.hidden || reduced || storyOn || homing) return;
-    if (global.Sunny && Sunny.quiet && Sunny.quiet()) return; /* Portfolio Motion edit: no ambient acts until the work has been seen */
+    return; /* Portfolio Motion edit: no ambient acts or duo scenes; they ran across the content. Clicks, petting and blinks still work */
     var now = Date.now(), s = sense();
     if (asleep) {
       if (!dreaming && Math.random() < 0.06) dream();

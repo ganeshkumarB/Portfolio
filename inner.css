@@ -137,3 +137,6 @@ html.is-nx .nav--rail .nav__drawer { opacity: 0; visibility: hidden; transition:
 .m-inner .zb2-why { margin: clamp(40px, 5vw, 64px) 0 18px; font-size: 20px; font-weight: 600; color: var(--ink); }
 .m-inner .c2-outcome .zb2-src { grid-column: 1 / -1; margin: 28px 0 0; }
 .m-inner .c2-decisions .c2-p b { color: var(--ink); font-weight: 600; }
+
+/* Portfolio Motion edit: markers stay on the page title only; section headings go plain */
+.m-inner .c2-sec .mk::after, .m-inner .c2-outcome .mk::after, .m-inner .nx__t .mk::after { display: none; }

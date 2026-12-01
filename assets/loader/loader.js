@@ -15,10 +15,15 @@
   function pref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   if (!qs.has("story") && sess("sunny:loader") === "1") return;
+  /* deep links (#work, a case study, any inner page) go straight to the content; the session counts as greeted */
+  var onHome = /\/(index\.html)?$/.test(location.pathname);
+  if (!qs.has("story") && (!onHome || location.hash.length > 1)) { sess("sunny:loader", "1"); return; }
+  /* a tab opened in the background (a recruiter opening many at once) shows the page itself when it is first looked at */
+  if (!qs.has("story") && doc.visibilityState === "hidden") { sess("sunny:loader", "1"); return; }
   if (!doc.body) return;
   var reduced = (win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches) || pref("pref:motion") === "reduce";
   var hold = qs.has("hold"), withSunny = pref("pref:sunny") !== "off";
-  var MIN_MS = reduced ? 900 : 2600, MAX_MS = 9000, T0 = Date.now();
+  var MIN_MS = reduced ? 250 : 450, MAX_MS = 700, T0 = Date.now(); /* under a second, however slow the network */
   var STEPS = ["Filling the lake", "Raising the sun", "Waking Sunny", "Calling Puppy", "Setting the type", "Opening the work"];
   var SUNNY = "<svg viewBox=\"0 0 220 220\" aria-hidden=\"true\" focusable=\"false\" overflow=\"visible\" class=\"pl__art\"><defs><radialGradient id=\"pl-s-grad\" cx=\"0.36\" cy=\"0.3\" r=\"0.78\"><stop offset=\"0\" stop-color=\"#FFE48A\"></stop><stop offset=\"1\" stop-color=\"#F2AE2E\"></stop></radialGradient><linearGradient id=\"pl-s-water\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6aa3ff\"></stop><stop offset=\"1\" stop-color=\"#3f7ff0\"></stop></linearGradient></defs><ellipse class=\"s-shadow\" cx=\"110\" cy=\"207\" rx=\"46\" ry=\"6\" fill=\"#111111\" fill-opacity=\"0.09\"></ellipse><g class=\"s-char\"><g class=\"s-feet\"><ellipse class=\"s-foot s-foot--l\" cx=\"92\" cy=\"191\" rx=\"12\" ry=\"7\" fill=\"#F2AE2E\" stroke=\"#111111\" stroke-width=\"2.5\"></ellipse><ellipse class=\"s-foot s-foot--r\" cx=\"128\" cy=\"191\" rx=\"12\" ry=\"7\" fill=\"#F2AE2E\" stroke=\"#111111\" stroke-width=\"2.5\"></ellipse></g><g class=\"s-body\"><circle class=\"s-ball\" cx=\"110\" cy=\"125\" r=\"66\" fill=\"url(#pl-s-grad)\" stroke=\"#111111\" stroke-width=\"3\"></circle><ellipse class=\"s-highlight\" cx=\"80\" cy=\"90\" rx=\"14\" ry=\"8\" transform=\"rotate(-35 80 90)\" fill=\"#fff\" opacity=\"0.85\"></ellipse><g class=\"s-face\"><g class=\"s-look\"><g class=\"s-eyes\"><g class=\"s-eye s-eye--l\"><ellipse cx=\"93\" cy=\"120\" rx=\"8.5\" ry=\"10.5\" fill=\"#111111\"></ellipse><circle cx=\"96\" cy=\"115\" r=\"3.2\" fill=\"#fff\"></circle><circle cx=\"90\" cy=\"124\" r=\"1.6\" fill=\"#fff\"></circle></g><g class=\"s-eye s-eye--r\"><ellipse cx=\"127\" cy=\"120\" rx=\"8.5\" ry=\"10.5\" fill=\"#111111\"></ellipse><circle cx=\"130\" cy=\"115\" r=\"3.2\" fill=\"#fff\"></circle><circle cx=\"124\" cy=\"124\" r=\"1.6\" fill=\"#fff\"></circle></g></g></g><g class=\"s-blush\"><ellipse cx=\"72\" cy=\"140\" rx=\"8\" ry=\"4.5\" fill=\"#F6A3A3\" opacity=\"0.85\"></ellipse><ellipse cx=\"148\" cy=\"140\" rx=\"8\" ry=\"4.5\" fill=\"#F6A3A3\" opacity=\"0.85\"></ellipse></g><g class=\"s-mouth\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"s-m s-m--smile\" d=\"M102 141 Q110 150 118 141\"></path></g></g><g class=\"s-sprout\" fill=\"#FFC93C\" stroke=\"#111111\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M110 59 C113 50 105 45 108 35\" fill=\"none\"></path><ellipse cx=\"97\" cy=\"36\" rx=\"10\" ry=\"5.5\" transform=\"rotate(-22 97 36)\"></ellipse><ellipse cx=\"119\" cy=\"31\" rx=\"10\" ry=\"5.5\" transform=\"rotate(24 119 31)\"></ellipse></g></g><g class=\"s-arm s-arm--l\"><ellipse cx=\"48\" cy=\"132\" rx=\"10\" ry=\"15\" transform=\"rotate(-15 48 132)\" fill=\"#FFC93C\" stroke=\"#111111\" stroke-width=\"2.5\"></ellipse></g><g class=\"s-arm s-arm--r\"><ellipse cx=\"172\" cy=\"132\" rx=\"10\" ry=\"15\" transform=\"rotate(15 172 132)\" fill=\"#FFC93C\" stroke=\"#111111\" stroke-width=\"2.5\"></ellipse></g></g></svg>";
 
@@ -38,11 +43,11 @@ html.sl-on body > .sunny, html.sl-on body > .puppy, html.sl-on .to-top { visibil
 .pl__art { display: block; width: 100%; height: auto; overflow: visible; }
 .pl__n { position: absolute; right: clamp(20px, 5vw, 72px); bottom: clamp(16px, 4vh, 40px); margin: 0; font: 700 clamp(90px, 18vw, 280px)/.8 "Space Grotesk", Inter, system-ui, sans-serif; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; animation: pl-in .8s cubic-bezier(.22, 1, .36, 1) both; transition: transform .9s cubic-bezier(.87, 0, .13, 1) .3s; }
 @keyframes pl-in { from { transform: translateY(40%); opacity: 0; } }
-.pl__skip { position: absolute; left: clamp(20px, 5vw, 72px); bottom: clamp(16px, 4vh, 40px); padding: 10px 0; border: 0; background: none; color: var(--muted, #696352); font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: opacity .3s ease; }
+.pl__skip { position: absolute; left: clamp(20px, 5vw, 72px); bottom: clamp(16px, 4vh, 40px); min-height: 44px; padding: 12px 20px; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: var(--ink, #15161a); font: 600 13px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: opacity .3s ease; }
 .pl__skip:hover { color: inherit; }
 .pl__skip:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 .pl__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pl.is-out { clip-path: inset(0 0 100% 0); transition: clip-path .9s cubic-bezier(.87, 0, .13, 1) .3s; pointer-events: none; }
+.pl.is-out { clip-path: inset(0 0 100% 0); transition: clip-path .38s cubic-bezier(.65, 0, .35, 1); pointer-events: none; }
 .pl.is-out .pl__log li { opacity: 0 !important; transform: translateX(-30px); }
 .pl.is-out .pl__sunny { opacity: 0; transform: translateY(-30px); }
 .pl.is-out .pl__top, .pl.is-out .pl__skip { opacity: 0; }
@@ -60,7 +65,7 @@ html.sl-on body > .sunny, html.sl-on body > .puppy, html.sl-on .to-top { visibil
     '<ul class="pl__pad pl__log" aria-hidden="true">' + STEPS.map(function (s, i) { return '<li style="transition-delay:' + (i * 0.04) + 's,' + (i * 0.04) + 's"><span>' + s + '</span><span class="pl__dots"></span><span class="pl__st">waiting</span></li>'; }).join("") + "</ul>" +
     '<p class="pl__n" aria-hidden="true">0</p>' +
     '<div class="pl__sr" role="progressbar" aria-label="Loading the site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>' +
-    '<button class="pl__skip" type="button">Skip</button>';
+    '<button class="pl__skip" type="button">Skip intro <span aria-hidden="true">→</span></button>';
   var log = root.querySelector(".pl__log"), li = log.querySelectorAll("li"), num = root.querySelector(".pl__n"), bar = root.querySelector('[role="progressbar"]');
   var sun = null;
   if (withSunny) { sun = doc.createElement("div"); sun.className = "pl__sunny"; sun.setAttribute("aria-hidden", "true"); sun.innerHTML = SUNNY; log.appendChild(sun); }
@@ -98,10 +103,10 @@ html.sl-on body > .sunny, html.sl-on body > .puppy, html.sl-on .to-top { visibil
   }
   function frame() {
     var cap = Math.min(1, (Date.now() - T0) / MIN_MS), goal = Math.min(target(), cap);
-    if (goal > shown) shown += Math.max(0.004, (goal - shown) * 0.14);
+    if (goal > shown) shown += Math.max(0.01, (goal - shown) * 0.3);
     if (shown > goal) shown = goal;
     paint();
-    if (shown >= 1 && !endT && !hold) endT = setTimeout(function () { finish(); }, reduced ? 150 : 450);
+    if (shown >= 1 && !endT && !hold) endT = setTimeout(function () { finish(); }, reduced ? 40 : 60);
     if (!done) raf = requestAnimationFrame(frame);
   }
 
@@ -111,13 +116,14 @@ html.sl-on body > .sunny, html.sl-on body > .puppy, html.sl-on .to-top { visibil
     win.removeEventListener("keydown", onKey);
     root.classList.add(reduced ? "is-fade" : "is-out");
     /* the page's intro starts as the screen lifts, so the two overlap */
-    setTimeout(function () { html.classList.remove("sl-on"); }, reduced ? 0 : 320);
-    setTimeout(function () { if (root.parentNode) root.parentNode.removeChild(root); if (style.parentNode) style.parentNode.removeChild(style); }, reduced ? 400 : 1300);
+    setTimeout(function () { html.classList.remove("sl-on"); }, reduced ? 0 : 60);
+    setTimeout(function () { if (root.parentNode) root.parentNode.removeChild(root); if (style.parentNode) style.parentNode.removeChild(style); }, reduced ? 400 : 420);
   }
   function onKey(e) { if (e.key === "Escape") { e.preventDefault(); finish(); } }
   root.querySelector(".pl__skip").addEventListener("click", finish);
   win.addEventListener("keydown", onKey);
   paint();
   raf = requestAnimationFrame(frame);
+  if (!hold) setTimeout(function () { finish(); }, MAX_MS + 50); /* a hard stop, even if animation frames stall */
   win.PlLoader = { state: function () { return { shown: +shown.toFixed(3), target: +target().toFixed(3), loading: L, done: done }; }, finish: finish };
 })();

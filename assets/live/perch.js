@@ -106,7 +106,11 @@
     else { root.classList.remove(E.perch); clearPos(root); }
     if (kind === "puppy" && next === "hero") root.classList.remove("is-flip"); /* on the grass the pup faces Sunny */
     var to = chr.getBoundingClientRect();
-    if (reduced) { root.classList.remove(E.landing); if (kind === "puppy" && next === "dock") root.classList.add("is-flip"); return; } /* no flight: just be there */
+    /* Portfolio Motion edit: no flight across the content and no landing line: a short fade between the jetty and the dock */
+    root.classList.remove(E.landing); if (kind === "puppy" && next === "dock") root.classList.add("is-flip");
+    if (!reduced && chr.animate) chr.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    if (window.Sunny && window.Sunny.dock) window.Sunny.dock();
+    return;
     var dx = (from.left - to.left) / zoom(), dy = (from.top - to.top) / zoom(); /* edit: page scale */
     /* Superman: crouch, launch, a curved flight facing the direction of travel, level off, touch down, dust */
     var S = window.Sunny, P = window.Puppy, going = next === "dock", left = dx > 0; /* dx is old minus new: positive means we travel left */

@@ -122,7 +122,7 @@
   /* ---------- Playground: nine pieces first, then View all (live extras.js) ---------- */
   const galleryAll = $("#galleryAll"), gallery = $("#gallery");
   if (galleryAll && gallery) {
-    $$(".piece", gallery).forEach((el, i) => { if (i >= 10) el.classList.add("is-more"); });
+    $$(".piece", gallery).forEach((el, i) => { if (i >= 6) el.classList.add("is-more"); }); /* edit: six first, the rest behind View all */
     galleryAll.addEventListener("click", () => {
       gallery.classList.add("show-all"); galleryAll.setAttribute("aria-expanded", "true");
       $$(".piece", gallery).forEach((el) => { el.classList.add("is-in"); el.style.opacity = ""; el.style.transform = ""; });
@@ -268,9 +268,9 @@
   intro
     .fromTo(".hero__dawn", { opacity: 0.55 }, { opacity: 0, duration: 1.1, ease: "sine.inOut" }, 0)
     .fromTo("#heroLake .lk-sun", { yPercent: 42 }, { yPercent: 0, duration: 1.35 }, 0.15)
-    .fromTo(heroWords, { y: "0.16em", opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 }, 0.45)
-    .fromTo(heroMk, { "--mk": 0 }, { "--mk": 1, duration: 0.6, ease: "power2.inOut" }, 1.05)
-    .fromTo(".hero [data-in]", { y: 10, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, 0.7)
+    .fromTo(heroWords, { y: "0.1em", opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.03 }, 0.05) /* edit: readable at once */
+    .fromTo(heroMk, { "--mk": 0 }, { "--mk": 1, duration: 0.5, ease: "power2.inOut" }, 0.35)
+    .fromTo(".hero [data-in]", { y: 6, opacity: 0.75 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.05 }, 0.15)
     .add(() => { if (water) water.show(); }, 1.2);
   afterFilm(intro);
 
@@ -281,15 +281,15 @@
 
     /* the hero holds for half a screen: the sun climbs, the headline lifts away */
     if (wide) {
-      gsap.timeline({ scrollTrigger: { trigger: "#top", start: "top top", end: "+=50%", pin: true, scrub: 0.6, anticipatePin: 1 } })
-        .to("#heroLake .lk-sun", { yPercent: -22, ease: "none" }, 0)
-        .to(".hero__copy", { y: -60, opacity: 0.25, ease: "none" }, 0);
+      /* edit: no pin; the work follows the hero directly */
+      gsap.to("#heroLake .lk-sun", { yPercent: -22, ease: "none", scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true } });
     } else {
       gsap.to("#heroLake .lk-sun", { yPercent: -16, ease: "none", scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true } });
     }
 
     /* 03 · Midday: the process strip slides sideways on wide screens, one drawing playing at a time */
-    if (wide && bento) {
+    const RAIL = false; /* edit: the four steps read as a static grid now; the sideways pinned strip is off */
+    if (RAIL && wide && bento) {
       root.classList.add("is-rail");
       const pin = $("#processPin");
       /* the section's heading rides in the pinned screen with the tiles, so the screen is the whole section, not tiles and empty space */
@@ -339,58 +339,57 @@
     const words = split(h);
     const mk = $(".mk", h);
     if (mk) mk.classList.add("is-drawing");
-    gsap.timeline({ scrollTrigger: { trigger: h, start: "top 86%", once: true } })
-      .from(words, { y: "0.55em", opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.06 })
+    gsap.timeline({ scrollTrigger: { trigger: h, start: "top 98%", once: true } })
+      .from(words, { y: "0.18em", opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03 })
       .fromTo(mk, { "--mk": 0 }, { "--mk": 1, duration: 0.55, ease: "power2.inOut" }, "-=0.35");
   });
   /* supporting copy follows its heading */
   $$(".sec__head").forEach((head) => {
-    gsap.from($$(".label, .sec__intro", head), { y: 16, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: head, start: "top 88%", once: true } });
+    gsap.from($$(".label, .sec__intro", head), { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: head, start: "top 98%", once: true } });
   });
 
   /* 02 · Morning: covers rise past a waterline */
   $$(".wpiece").forEach((p) => {
     const frame = $(".wpiece__frame", p), cv = $(".wpiece__art", p), txt = $$(".wpiece__txt > *", p);
-    gsap.timeline({ scrollTrigger: { trigger: p, start: "top 82%", once: true }, defaults: { ease: "power3.out" } })
-      .fromTo(frame, { clipPath: "inset(100% 0% 0% 0% round 26px)" }, { clipPath: "inset(0% 0% 0% 0% round 26px)", duration: 1.1, clearProps: "clipPath" })
-      .from(cv, { y: 60, duration: 1.2 }, 0.1)
-      .from(txt, { y: 18, opacity: 0, duration: 0.7, stagger: 0.07 }, 0.25);
+    gsap.timeline({ scrollTrigger: { trigger: p, start: "top 98%", once: true }, defaults: { ease: "power3.out" } })
+      .fromTo(frame, { clipPath: "inset(100% 0% 0% 0% round 26px)" }, { clipPath: "inset(0% 0% 0% 0% round 26px)", duration: 0.7, clearProps: "clipPath" })
+      .from(cv, { y: 20, duration: 0.7 }, 0.05)
+      .from(txt, { y: 8, opacity: 0, duration: 0.45, stagger: 0.03 }, 0.1);
   });
-  gsap.from(".rows li", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".rows", start: "top 88%", once: true } });
-  gsap.from(".prin", { y: 18, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".prin", start: "top 90%", once: true } });
+  gsap.from(".rows li", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".rows", start: "top 98%", once: true } });
+  gsap.from(".prin", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", scrollTrigger: { trigger: ".prin", start: "top 98%", once: true } });
 
   /* 04 · Playground: the kinds, then the pieces rise in turn (the hidden ones are left alone until View all) */
-  gsap.from(".pg__kinds li", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".pg__kinds", start: "top 88%", once: true } });
-  ScrollTrigger.batch("#gallery .piece:not(.is-more)", { start: "top 92%", once: true, onEnter: (els) => gsap.from(els, { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }) });
+  gsap.from(".pg__kinds li", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".pg__kinds", start: "top 98%", once: true } });
+  ScrollTrigger.batch("#gallery .piece:not(.is-more)", { start: "top 98%", once: true, onEnter: (els) => gsap.from(els, { y: 12, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03 }) });
 
   /* 05 · AI: the rows, then the Sunny card */
-  gsap.from(".ai__row", { y: 18, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: ".ai__list", start: "top 88%", once: true } });
-  gsap.from(".sunny-can", { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".sunny-can", start: "top 90%", once: true } });
+  gsap.from(".ai__row", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".ai__list", start: "top 98%", once: true } });
+  gsap.from(".sunny-can", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", scrollTrigger: { trigger: ".sunny-can", start: "top 98%", once: true } });
 
   /* 04 · Golden hour: the portrait warms as it comes up, the numbers count once */
   gsap.fromTo(".about__glow", { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: ".ab", start: "top 80%", end: "center 50%", scrub: true } });
   gsap.fromTo(".about__photo img", { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".ab", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.from([".ab__lede", ".ab__nums > div"], { y: 18, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".ab__main", start: "top 80%", once: true } });
+  gsap.from([".ab__lede", ".ab__nums > div"], { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".ab__main", start: "top 98%", once: true } });
   /* the line climbs as you read: each stop lights when the yellow reaches it */
   const path = $(".ab__path"), stops = $$(".ab__stop");
   if (path) {
     gsap.fromTo(path, { "--fill": 0 }, { "--fill": 1, ease: "none", scrollTrigger: { trigger: path, start: "top 70%", end: "bottom 60%", scrub: true,
       onUpdate: (self) => stops.forEach((s, i) => s.classList.toggle("is-lit", self.progress >= i / Math.max(1, stops.length - 1) - 0.02)) } });
-    stops.forEach((s) => gsap.from(s, { x: 18, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 85%", once: true } }));
+    stops.forEach((s) => gsap.from(s, { x: 8, opacity: 0, duration: 0.45, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 98%", once: true } }));
   }
-  gsap.from(".ab__next", { y: 18, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".ab__next", start: "top 92%", once: true } });
+  gsap.from(".ab__next", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", scrollTrigger: { trigger: ".ab__next", start: "top 98%", once: true } });
   $$(".stat").forEach((el) => {
     const n = parseFloat(el.dataset.count), suffix = el.dataset.suffix || "";
     const sr = document.createElement("span"); sr.className = "sr"; sr.textContent = el.textContent;
     el.after(sr); el.setAttribute("aria-hidden", "true");
-    const o = { v: 0 };
-    gsap.to(o, { v: n, duration: 1.4, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%", once: true }, onStart: () => { el.textContent = "0" + suffix; }, onUpdate: () => { el.textContent = Math.round(o.v) + suffix; } });
+    void n; void suffix; /* edit: the final value shows from the start; no count-up a screenshot could catch mid-way */
   });
 
   /* 05 · Dusk: the sun (or the moon) sets into the lake as the page ends */
   gsap.fromTo("#duskLake .lk-sun", { yPercent: -24 }, { yPercent: 36, ease: "none", scrollTrigger: { trigger: "#contact", start: "top 60%", end: "bottom bottom", scrub: true } });
-  gsap.from([".mail", ".contact__act > *", ".facts > div"], { y: 18, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.06, scrollTrigger: { trigger: ".mail", start: "top 88%", once: true } });
-  gsap.from(".foot__grid > *", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".foot", start: "top 95%", once: true } });
+  gsap.from([".mail", ".contact__act > *", ".facts > div"], { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".mail", start: "top 98%", once: true } });
+  gsap.from(".foot__grid > *", { y: 8, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: ".foot", start: "top 98%", once: true } });
   gsap.to("#duskLake .hero__pup", { scaleY: 0.965, transformOrigin: "50% 100%", duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
 
   /* ---------- The water: Three.js, one canvas, one job ---------- */

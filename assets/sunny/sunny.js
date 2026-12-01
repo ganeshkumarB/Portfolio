@@ -272,7 +272,7 @@
     state.lastAct[name] = now;
     state.recent.push(name); if (state.recent.length > 4) state.recent.shift();
     var lines = m[1] || ACT_LINES[name];
-    if (lines && Math.random() < 0.8) { if (pri <= PRI.ambient) speak(pick(lines)); else say(pick(lines)); }
+    if (lines && pri >= PRI.drag && Math.random() < 0.8) say(pick(lines)); /* edit: act lines only for acts the visitor started */
     if (name === "sleep") { asleep = true; state.cur = { name: name, pri: PRI.sleep, until: Infinity }; emit("act", { name: name, pri: pri, ms: 0 }); return true; }
     state.cur = { name: name, pri: pri, until: now + m[2] };
     emit("act", { name: name, pri: pri, ms: m[2] });
@@ -334,6 +334,7 @@
     var now = Date.now();
     if (!root || asleep || ctx.askOpen) return false;
     if (!workSeen) return false; /* quiet until the work has been seen */
+    return false; /* Portfolio Motion edit: no lines of Sunny's own. It speaks at three moments only: one hello, the end of the page, and replies when clicked or asked */
     if (!force && ctx.reading) return false;
     if (!force && now < (state.hushUntil || 0)) return false; /* a shared moment or the puppy's story has the floor */
     if (now - state.lastBubble < (force ? 2500 : CONFIG.bubbleGap * quietFactor())) return false;
@@ -608,7 +609,7 @@
     if (a.run) { var r = a.run(); if (r) ms = r; }
     state.lastAct[name] = now;
     state.recent.push(name); if (state.recent.length > 4) state.recent.shift();
-    if (ACT_LINES[name] && Math.random() < 0.8) { if (pri <= PRI.ambient) speak(pick(ACT_LINES[name])); else say(pick(ACT_LINES[name])); }
+    if (ACT_LINES[name] && pri >= PRI.drag && Math.random() < 0.8) say(pick(ACT_LINES[name])); /* edit: act lines only for acts the visitor started */
     if (name === "sleep") {
       asleep = true; state.cur = { name: name, pri: PRI.sleep, until: Infinity };
       var sn = setInterval(function () { if (!asleep) { clearInterval(sn); return; } cue("snore"); }, 3400);
@@ -669,6 +670,25 @@
     state.nextAmbient = Date.now() + 8000; /* a breath before the first ambient act */
     if (greetWaiting) { greetWaiting = false; state.lastBubble = Date.now(); greet(); } /* the hello goes first; the gap keeps other lines off it */
   }
+  /* Portfolio Motion edit: the dock sits in the free space right of the content column, sized to fit it.
+     Sunny gets up to 96px on screen; Puppy sits beside it when there is room, above it when there is not. */
+  function fitDock() {
+    var html = document.documentElement, k = parseFloat(getComputedStyle(document.body).zoom) || 1;
+    var col = null, cands = document.querySelectorAll(".wrap, .cs-content > section, .c2-sec, main");
+    for (var i = 0; i < cands.length; i++) { var r0 = cands[i].getBoundingClientRect(); if (r0.width > 200 && r0.width < global.innerWidth - 8) { col = r0; break; } }
+    var room = col ? global.innerWidth - col.right : 0;
+    var edge = 12, size = Math.max(52, Math.min(96, room - edge - 10)), pup = Math.round(size * 0.66);
+    var beside = room >= edge + size + pup + 14;
+    html.style.setProperty("--dock", (size / k).toFixed(1) + "px");
+    html.style.setProperty("--dock-edge", (edge / k).toFixed(1) + "px");
+    html.style.setProperty("--dock-pup", (pup / k).toFixed(1) + "px");
+    html.style.setProperty("--dock-pup-right", ((beside ? edge + size + 6 : edge + (size - pup) / 2) / k).toFixed(1) + "px");
+    html.style.setProperty("--dock-pup-bottom", ((beside ? 3 : size + 4) / k).toFixed(1) + "px");
+    html.style.setProperty("--dock-room", (Math.max(0, room - edge) / k).toFixed(1) + "px");
+    html.classList.toggle("dock-stack", !beside);
+  }
+  global.addEventListener("resize", function () { fitDock(); });
+  global.addEventListener("prefs:change", function () { setTimeout(fitDock, 60); });
   function watchWork() {
     if (workSeen) return;
     var t = document.querySelector(".wpiece, .cs-section, .c2-sec");
@@ -684,6 +704,7 @@
     var first = true;
     if (CONFIG.welcomeOncePerSession) { try { first = !sessionStorage.getItem("sunny:hello"); sessionStorage.setItem("sunny:hello", "1"); } catch (e) { /* ignore */ } }
     act("wave", PRI.event);
+    if (isCase) return; /* edit: no hello on a case study; the case has the floor */
     if (first) { say(helloLine()); return; }
     if (isCase) { /* a case gets its one line the first time it is opened in this session */
       var key = "sunny:case:" + ctx.project, said = false;
@@ -1114,6 +1135,7 @@
     state.lastScroll = Date.now(); /* the page opens on its first section: reading until proven idle */
     watchSections(enterSection);
     watchWork();
+    fitDock(); setTimeout(fitDock, 800);
     if (!reduced) {
       wireInput();
       setTimeout(function () { root.classList.add("is-in"); }, 300);
@@ -1133,6 +1155,7 @@
     art: art, /* the character's SVG markup, for the loader's stand-in */
     quiet: function () { return !workSeen; }, /* true until the visitor has seen the work */
     seen: function () { openGate(); },
+    dock: function () { fitDock(); },
     act: function (n, pri) { return !!root && act(n, typeof pri === "string" ? (PRI[pri] != null ? PRI[pri] : PRI.direct) : (pri == null ? PRI.direct : pri)); },
     /* a sound cue that respects the visitor's sound setting (unlike sfx, which is for previews) */
     cue: function (n) { if (SFX[n]) cue(n); },
