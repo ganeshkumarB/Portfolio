@@ -1065,10 +1065,3 @@ html:not(.has-sunny) .puppy { display: none !important; }
 /* bubbles open upward from the dock, as narrow as the free space allows */
 .sunny:not(.sunny--perch) .sunny__bubble { right: 0; max-width: max(170px, min(230px, var(--dock-room, 230px))); }
 html.dock-stack .sunny:not(.sunny--perch) .sunny__bubble { bottom: calc(100% + var(--dock-pup, 60px)); }
-
-/* ---------- Portfolio Motion edit: the edge tab below 768px. Sunny peeks in from the right edge; tapping opens the chat.
-   No bubbles, no Puppy, no Ask tag: the content has the whole width ---------- */
-html.dock-tab .sunny:not(.sunny--perch) { right: calc(var(--dock, 44px) * -0.28); width: var(--dock, 44px); height: var(--dock, 44px); bottom: calc(76px / var(--z, 1)); }
-html.dock-tab .sunny__bubble, html.dock-tab .puppy__bubble, html.dock-tab .sunny__ask { display: none !important; }
-html.dock-tab .puppy:not(.puppy--perch) { display: none !important; }
-html.dock-tab .sunny:not(.sunny--perch) .sunny__char { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)); }

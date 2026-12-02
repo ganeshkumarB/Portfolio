@@ -677,9 +677,6 @@
     var col = null, cands = document.querySelectorAll(".wrap, .cs-content > section, .c2-sec, main");
     for (var i = 0; i < cands.length; i++) { var r0 = cands[i].getBoundingClientRect(); if (r0.width > 200 && r0.width < global.innerWidth - 8) { col = r0; break; } }
     var room = col ? global.innerWidth - col.right : 0;
-    var tab = global.innerWidth < 768; /* edit: phones and small tablets: Sunny folds into a small tab at the edge */
-    html.classList.toggle("dock-tab", tab);
-    if (tab) { html.style.setProperty("--dock", (44 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "0px"); return; }
     var edge = 12, size = Math.max(52, Math.min(96, room - edge - 10)), pup = Math.round(size * 0.66);
     var beside = room >= edge + size + pup + 14;
     html.style.setProperty("--dock", (size / k).toFixed(1) + "px");
@@ -707,7 +704,7 @@
     var first = true;
     if (CONFIG.welcomeOncePerSession) { try { first = !sessionStorage.getItem("sunny:hello"); sessionStorage.setItem("sunny:hello", "1"); } catch (e) { /* ignore */ } }
     act("wave", PRI.event);
-    if (isCase || global.innerWidth < 768) return; /* edit: no hello on a case study, nor on a phone */
+    if (isCase) return; /* edit: no hello on a case study; the case has the floor */
     if (first) { say(helloLine()); return; }
     if (isCase) { /* a case gets its one line the first time it is opened in this session */
       var key = "sunny:case:" + ctx.project, said = false;
@@ -970,7 +967,7 @@
       ctx.atBottom = y + global.innerHeight >= document.documentElement.scrollHeight - 40;
       if (ctx.atBottom && !bottomSaid) {
         bottomSaid = true; setMood("proud", 20000); emit("end");
-        if (act("dance", PRI.event)) { cue("ding"); if (global.innerWidth >= 768) say(isCase ? "End of the case! Next one's right there →" : "You made it to the end! Say hi to Ganesh."); } /* edit: no bubble on phones */
+        if (act("dance", PRI.event)) { cue("ding"); say(isCase ? "End of the case! Next one's right there →" : "You made it to the end! Say hi to Ganesh."); }
       }
       if (!ctx.atBottom && ctx.atTop) bottomSaid = false;
     }, { passive: true });

@@ -385,15 +385,3 @@ html body > .sl > * { --z: 1; }
   .ai .sec__title, .playground .sec__title, .process .sec__title { white-space: nowrap; text-wrap: nowrap; }
   .ai .sec__intro, .playground .sec__intro, .process .sec__intro { max-width: none; white-space: nowrap; }
 }
-
-/* ===== Portfolio Motion edit: mobile rhythm and readable meta ===== */
-@media (max-width: 767px) {
-  .wpieces { gap: 40px; }
-  .wpiece { gap: 18px; }
-  .wpiece__role, .facts dt, .ab__when, .more__lbl { font-size: 13px; color: var(--body); }
-  .kicker { font-size: 12.5px; color: var(--body); }
-}
-
-/* ===== dark mode: the back-to-top button sits on a raised surface with an edge ===== */
-:root[data-theme="dark"] body .to-top { background: #243049; color: #f2f4f9; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 10px 24px -10px rgba(0, 0, 0, 0.7); }
-:root[data-theme="dark"] body .to-top:hover { background: #2d3a57; }

@@ -55,7 +55,7 @@ html.sl-on body > .sunny, html.sl-on body > .puppy, html.sl-on .to-top { visibil
 .pl.is-fade { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .pl.is-still, .pl.is-still * { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
 .pl.is-still.is-fade { transition: opacity .35s ease !important; }
-@media (max-width: 700px) { .pl__log { left: 66px; top: 40%; } .pl__sunny { left: -44px; } .pl__n { font-size: clamp(56px, 17vw, 96px); } .pl__skip { font-size: 12px; padding: 10px 16px; } } /* edit: on phones the counter sits small, below the list, never over the "done" labels */
+@media (max-width: 700px) { .pl__log { left: 66px; } .pl__sunny { left: -44px; } }
 `;
   var style = doc.createElement("style"); style.textContent = CSS; (doc.head || html).appendChild(style);
 
