@@ -539,14 +539,3 @@ body.prefs-open { overscroll-behavior: none; }
 @media (max-width: 380px) {
   .prefs__stored { display: none; }
 }
-
-/* Portfolio Motion edit: inline nav on laptops (1081-1399px) on the home page; the menu button is only for narrower screens */
-@media (min-width: 1081px) and (max-width: 1399px) {
-  .nav--rail:has(.nav__pill:not(.nav__pill--case)) { grid-template-columns: auto 1fr auto; }
-  .nav--rail:has(.nav__pill:not(.nav__pill--case)) .nav__menu { display: none; }
-  .nav--rail .nav__drawer:has(.nav__pill:not(.nav__pill--case)) { display: flex; grid-column: auto; flex-direction: row; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-  .nav--rail .nav__drawer .nav__pill:not(.nav__pill--case) { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
-  .nav--rail .nav__drawer .nav__pill:not(.nav__pill--case) .nav__link { padding: 8px 11px; border-radius: 999px; font-size: 13.5px; }
-  .nav--rail .nav__drawer .nav__pill:not(.nav__pill--case) .nav__ico { display: none; }
-  .nav--rail .nav__drawer:has(.nav__pill:not(.nav__pill--case)) .nav__utils { padding: 0 0 0 6px; border-top: 0; }
-}
