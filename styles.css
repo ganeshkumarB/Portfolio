@@ -383,3 +383,5 @@ html body > .sl > * { --z: 1; }
 /* ===== dark mode: the back-to-top button sits on a raised surface with an edge ===== */
 :root[data-theme="dark"] body .to-top { background: #243049; color: #f2f4f9; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 10px 24px -10px rgba(0, 0, 0, 0.7); }
 :root[data-theme="dark"] body .to-top:hover { background: #2d3a57; }
+/* tall, wide windows: the lake drawing scales up to fill the sky below the intro, instead of leaving an empty band */
+@media (min-width: 1600px) and (min-height: 1000px) { :root { --lake-lu: clamp(0.62px, min(0.074vw, 0.135vh), 1.6px); } }
