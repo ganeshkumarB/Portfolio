@@ -201,3 +201,11 @@ body.inspecting .hero__hint { color: var(--blue); }
 [data-theme="dark"] .sunny-can__list kbd { border-color: var(--line); background: var(--surface); }
 .prefs__hint kbd { padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; font: 500 11px/1.6 var(--font-mono); }
 .prefs__btn kbd { margin-left: 4px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
+
+/* Portfolio Motion edit: the rows of the theme token panel fade in (the keyframes were missing, so the panel showed empty) */
+@keyframes rowIn { to { opacity: 1; transform: none; } }
+.token-diff { left: calc(80px / var(--z, 1)); }
+.token-diff .a { color: #a4aab5; }
+:root[data-theme="dark"] .token-diff { background: #1b2438; color: #e8ecf5; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+@media (prefers-reduced-motion: reduce) { .token-diff div { animation: none; opacity: 1; transform: none; } }
+@media (max-width: 767px) { .token-diff { display: none !important; } } /* on phones it would cover the work */
