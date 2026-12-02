@@ -335,10 +335,6 @@ html body > .sl > * { --z: 1; }
 .more { margin-top: calc(var(--head-gap) * 2); }
 .wpieces { gap: clamp(56px, 8vh, 96px); }
 
-/* the hero is shorter and the work starts right under it, so the first case peeks above the fold */
-.hero { min-height: calc(74vh / var(--z, 1)); min-height: calc(74svh / var(--z, 1)); }
-.hero__scene--lake { min-height: calc(150 * var(--lu)); max-height: calc(210 * var(--lu)); }
-.sec.work { padding-top: clamp(28px, 4vh, 48px); }
 
 /* the highlighter stays on the hero and on Contact; the other headings go plain so the two read as emphasis */
 .sec__title:not(#contactTitle) .mk::after { display: none; }
@@ -364,21 +360,11 @@ html body > .sl > * { --z: 1; }
 .playground .piece { grid-column: auto !important; aspect-ratio: 4 / 3 !important; margin-top: 0 !important; }
 @media (max-width: 900px) { .playground .pg__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .playground .pg__grid { grid-template-columns: 1fr; } }
-/* hero sized for the longer headline: two lines on wide screens, lede and buttons side by side, a lower lake */
-.hero__title { font-size: clamp(44px, 5.4vw, 92px); line-height: 0.98; }
-@media (min-width: 1024px) { .hero__row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; } }
-.hero__scene--lake { min-height: calc(130 * var(--lu)); max-height: calc(180 * var(--lu)); }
-@media (max-width: 720px) { .hero__title { font-size: clamp(38px, 10.5vw, 56px); } }
-.hero { min-height: calc(54vh / var(--z, 1)); min-height: calc(54svh / var(--z, 1)); } /* the first case peeks above the fold */
-.hero { padding-top: calc(var(--nav) + clamp(12px, 2.5vh, 32px)); }
-.hero__copy { padding-bottom: clamp(10px, 2vh, 20px); }
 .work .sec__head { gap: 12px; }
 /* accents carry into the cover itself: its highlight shapes take the case colour, and the tint is a little stronger */
 .wpiece[class*="wpiece--"] .wpiece__frame .cv-sun { fill: var(--acc); }
 .wpiece[class*="wpiece--"] .wpiece__frame { background: color-mix(in srgb, var(--acc) 20%, var(--surface)); }
 :root[data-theme="dark"] .wpiece[class*="wpiece--"] .wpiece__frame { background: color-mix(in srgb, var(--acc) 22%, var(--surface)); }
-/* the shorter headline can stand larger again */
-.hero__title { font-size: clamp(46px, 6.6vw, 112px); }
 /* AI and Playground: the heading and its line each sit on one line on desktop */
 @media (min-width: 900px) {
   .ai .sec__head, .playground .sec__head, .process .sec__head { max-width: none; }
