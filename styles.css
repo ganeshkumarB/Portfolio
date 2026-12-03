@@ -385,3 +385,6 @@ html body > .sl > * { --z: 1; }
 :root[data-theme="dark"] body .to-top:hover { background: #2d3a57; }
 /* tall, wide windows: the lake drawing scales up to fill the sky below the intro, instead of leaving an empty band */
 @media (min-width: 1600px) and (min-height: 1000px) { :root { --lake-lu: clamp(0.62px, min(0.074vw, 0.135vh), 1.6px); } }
+/* Puppy stood half off the end of the jetty (the planks stop 132 units right of centre); the pair moves left so both sit on the planks */
+.hero__scene--lake .hero__slot--sun { left: calc(50% - 190 * var(--lu)); }
+.hero__scene--lake .hero__slot--pup { left: calc(50% - 14 * var(--lu)); }
