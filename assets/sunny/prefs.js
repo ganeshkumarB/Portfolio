@@ -25,9 +25,12 @@
     root.classList.toggle("no-sunny", !P.sunny());
     root.classList.toggle("text-lg", P.text() === "large");
     root.classList.toggle("text-xl", P.text() === "larger");
+    root.classList.toggle("text-sm", P.text() === "normal");
     root.classList.toggle("u-links", P.links());
     if (P.theme() === "system" || root.hasAttribute("data-theme") !== themeDark()) {
+      var was = root.hasAttribute("data-theme");
       if (themeDark()) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      if (was !== themeDark()) doc.dispatchEvent(new CustomEvent("pm:theme")); /* Studio pages recolour their canvases on this */
     }
     var tb = doc.getElementById("themeToggle"), ic = tb && tb.querySelector(".nav__theme-icon");
     if (tb) tb.setAttribute("aria-pressed", String(themeDark()));
@@ -54,19 +57,20 @@
   function build() {
     var nav = doc.querySelector(".nav"); if (!nav || doc.getElementById("prefs")) return;
     var resume = nav.querySelector(".nav__resume");
-    var btn = doc.createElement("button");
-    btn.type = "button"; btn.className = "nav__prefs"; btn.id = "prefsToggle";
+    var own = doc.getElementById("prefsToggle"), btn = own || doc.createElement("button");
+    if (!own) { btn.type = "button"; btn.className = "nav__prefs"; btn.id = "prefsToggle"; }
     btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("data-tip", "Accessibility & preferences"); btn.setAttribute("aria-label", "Accessibility and preferences");
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.3" r="1.3" fill="currentColor" stroke="none"/><path d="M7 10.2c3.3.9 6.7.9 10 0"/><path d="M12 10.8v3.4l-2.1 4.2M12 14.2l2.1 4.2"/></svg>';
+    if (!own) btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.3" r="1.3" fill="currentColor" stroke="none"/><path d="M7 10.2c3.3.9 6.7.9 10 0"/><path d="M12 10.8v3.4l-2.1 4.2M12 14.2l2.1 4.2"/></svg>';
     var utils = nav.querySelector(".nav__utils"), pill = nav.querySelector(".nav__pill"), inspect = nav.querySelector("#inspectToggle");
-    if (utils) utils.appendChild(btn);
+    if (own) { /* already in place */ }
+    else if (utils) utils.appendChild(btn);
     else if (inspect && inspect.parentNode) inspect.parentNode.insertBefore(btn, inspect.nextSibling);
     else if (pill) pill.appendChild(btn);
     else if (resume) nav.insertBefore(btn, resume);
     else nav.appendChild(btn);
 
-    var hasKeys = !!doc.getElementById("keys");
+    var hasKeys = !!doc.getElementById("keys"), skip = " " + (root.getAttribute("data-prefs-skip") || "") + " ";
     function seg(key, label, opts, hint) { /* a radio group of pills */
       return '<div class="prefs__row prefs__row--stack"><div class="prefs__text"><span class="prefs__label" id="pl-' + key + '">' + label + '</span>' + (hint ? '<span class="prefs__hint" id="ph-' + key + '">' + hint + '</span>' : "") + '</div>' +
         '<div class="prefs__seg" role="radiogroup" aria-labelledby="pl-' + key + '"' + (hint ? ' aria-describedby="ph-' + key + '"' : "") + ' data-seg="' + key + '">' +
@@ -92,9 +96,9 @@
           group("motion", "Motion and sound",
             toggle("motion", "Reduce motion", "Stills the loading scene, and stops reveals, the companions’ acts and the looping drawings.") +
             seg("sound", "Companion sound", [["off", "Off"], ["soft", "Soft"], ["bubbly", "Bubbly"], ["retro", "Retro"], ["bell", "Bell"]], "Short synthesized cues when Sunny or Puppy reacts. Off until you choose.")) +
-          group("keys", "Keyboard",
+          (skip.indexOf(" keys ") > -1 ? "" : group("keys", "Keyboard",
             toggle("shortcuts", "Single-key shortcuts", "I, G, T, A and C. <kbd>?</kbd> and <kbd>Esc</kbd> always work. Turn off if you use a screen reader or voice control.") +
-            (hasKeys ? '<div class="prefs__row prefs__row--btn"><button type="button" class="prefs__btn" data-act="keys">' + ICON.keys + '<span>See all shortcuts</span><kbd>?</kbd></button></div>' : "")) +
+            (hasKeys ? '<div class="prefs__row prefs__row--btn"><button type="button" class="prefs__btn" data-act="keys">' + ICON.keys + '<span>See all shortcuts</span><kbd>?</kbd></button></div>' : ""))) +
           group("comp", "Companions",
             toggle("sunny", "Show companions", "Sunny and Puppy in the corner, their speech bubbles and the Ask me tag.") +
             '<div class="prefs__row prefs__row--stack prefs__row--comp"><div class="prefs__text"><span class="prefs__label" id="pl-comp">Who keeps you company</span></div>' +
@@ -102,7 +106,7 @@
                 [["sunny", "Sunny", ART_SUN, "Answers your questions"], ["puppy", "Puppy", ART_PUP, "Plays, and still opens the chat"], ["together", "Together", ART_SUN + ART_PUP, "Puppy as Sunny’s sidekick"]].map(function (c) {
                   return '<button type="button" role="radio" aria-checked="false" tabindex="-1" data-val="' + c[0] + '"><span class="prefs__card-art" aria-hidden="true">' + c[2] + '</span><span class="prefs__card-name">' + c[1] + '</span><span class="prefs__card-note">' + c[3] + "</span></button>";
                 }).join("") + "</div></div>" +
-            '<div class="prefs__row prefs__row--btn"><a class="prefs__btn" data-act="story" href="?story">' + ICON.replay + '<span>See the loading screen again</span></a><p class="prefs__hint prefs__hint--story">Replays the short loading screen you saw when you arrived.</p></div>') +
+            (skip.indexOf(" story ") > -1 ? "" : '<div class="prefs__row prefs__row--btn"><a class="prefs__btn" data-act="story" href="?story">' + ICON.replay + '<span>See the loading screen again</span></a><p class="prefs__hint prefs__hint--story">Replays the short loading screen you saw when you arrived.</p></div>')) +
         '</div>' +
         '<div class="prefs__foot"><button type="button" class="prefs__reset">Reset all</button><span class="mono prefs__stored">Stored in this browser</span><button type="button" class="prefs__done">Done</button></div>' +
       "</div>";
@@ -115,7 +119,7 @@
       Array.prototype.forEach.call(g.querySelectorAll("[data-val]"), function (b) { var on = b.getAttribute("data-val") === val; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", String(on)); b.setAttribute("tabindex", on ? "0" : "-1"); });
     }
     function render() {
-      panel.querySelector('[data-pref="shortcuts"]').checked = P.shortcuts();
+      var sc = panel.querySelector('[data-pref="shortcuts"]'); if (sc) sc.checked = P.shortcuts();
       var sysMotion = P.systemMotion(), mot = panel.querySelector('[data-pref="motion"]');
       mot.checked = sysMotion || P.motion() === "reduce"; mot.disabled = sysMotion;
       panel.querySelector("#ph-motion").textContent = sysMotion ? "On, because your device asks for less motion. Change it in your system settings." : "Stills the loading scene, and stops reveals, the companions’ acts and the looping drawings.";
@@ -191,7 +195,7 @@
     global.addEventListener("prefs:change", function () { if (open) render(); });
     global.addEventListener("prefs:open", function () { setOpen(true); });
     /* the nav's theme button writes light or dark; keep the panel in step */
-    var tb = doc.getElementById("themeToggle"); if (tb) tb.addEventListener("click", function () { setTimeout(function () { if (open) render(); }, 0); });
+    var tb = doc.getElementById("themeToggle") || doc.getElementById("themeBtn"); if (tb) tb.addEventListener("click", function () { setTimeout(function () { if (open) render(); }, 0); });
     render();
   }
 

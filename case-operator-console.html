@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-prefs-skip="keys story">
 <head>
 <meta charset="utf-8">
 <script>try { if (sessionStorage.getItem("design") === "classic") location.replace("/classic" + location.pathname + location.search + location.hash); } catch (e) {}</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html.is-dsw::view-transition-old(root) { animation: none; } html.is-dsw::view-transition-new(root) { animation: dsw-paint .75s cubic-bezier(.7, 0, .25, 1) both; } @keyframes dsw-paint { from { clip-path: circle(0 at var(--dsx) var(--dsy)); } to { clip-path: circle(var(--dsr) at var(--dsx) var(--dsy)); } }</style>
-<script>(function () { var K = "dsw:from"; addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-design]"); if (!a) return; try { var r = a.getBoundingClientRect(); sessionStorage.setItem(K, JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now() })); sessionStorage.setItem("sunny:loader", "1"); } catch (x) {} }, true); addEventListener("pageswap", function (e) { var v = e.viewTransition; if (!v) return; v.ready.catch(function () {}); var s = null; try { s = sessionStorage.getItem(K); } catch (x) {} if (!s) v.skipTransition(); }); addEventListener("pagereveal", function (e) { var d = null; try { d = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (x) {} var v = e.viewTransition; if (!v) return; v.ready.catch(function () {}); if (!d || Date.now() - d.t > 4000) { v.skipTransition(); return; } var h = document.documentElement, W = innerWidth, H = innerHeight; h.style.setProperty("--dsx", d.x + "px"); h.style.setProperty("--dsy", d.y + "px"); h.style.setProperty("--dsr", Math.ceil(Math.hypot(Math.max(d.x, W - d.x), Math.max(d.y, H - d.y))) + "px"); h.classList.add("is-dsw"); v.finished.finally(function () { h.classList.remove("is-dsw"); }); }); })();</script>
+<script>(function () { var K = "dsw:from"; function rm() { try { return localStorage.getItem("pref:motion") === "reduce"; } catch (x) { return false; } } addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-design]"); if (!a) return; try { var r = a.getBoundingClientRect(); sessionStorage.setItem(K, JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now() })); sessionStorage.setItem("sunny:loader", "1"); } catch (x) {} }, true); addEventListener("pageswap", function (e) { var v = e.viewTransition; if (!v) return; v.ready.catch(function () {}); var s = null; try { s = sessionStorage.getItem(K); } catch (x) {} if (!s || rm()) v.skipTransition(); }); addEventListener("pagereveal", function (e) { var d = null; try { d = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (x) {} var v = e.viewTransition; if (!v) return; v.ready.catch(function () {}); if (!d || rm() || Date.now() - d.t > 4000) { v.skipTransition(); return; } var h = document.documentElement, W = innerWidth, H = innerHeight; h.style.setProperty("--dsx", d.x + "px"); h.style.setProperty("--dsy", d.y + "px"); h.style.setProperty("--dsr", Math.ceil(Math.hypot(Math.max(d.x, W - d.x), Math.max(d.y, H - d.y))) + "px"); h.classList.add("is-dsw"); v.finished.finally(function () { h.classList.remove("is-dsw"); }); }); })();</script>
 <title>From a crowded console to a focused workspace · Operator Console · Case study 03 · Ganeshkumar B</title>
 <meta name="description" content="The operator console had everything operators needed. But finding, understanding and acting on information took more effort than it should." />
 <meta name="color-scheme" content="light dark" />
@@ -30,12 +30,13 @@
 <script>
   (function () { var r = document.documentElement, t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) r.dataset.theme = "dark"; r.classList.add("js"); })();
 </script>
+<script src="/assets/sunny/prefs.js?v=1796639103"></script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/case.css">
 <link rel="stylesheet" href="/assets/css/cs2.css">
 
 <link rel="stylesheet" href="/assets/sunny/sunny.css">
-<link rel="stylesheet" href="s-shell.css?v=1796638575">
+<link rel="stylesheet" href="s-shell.css?v=1796639413">
 <link rel="stylesheet" href="s-inner.css?v=1796637585">
 </head>
 <body class="c2-page s-inner s-case">
@@ -45,7 +46,8 @@
   <a class="l" href="/#work">Work</a><a class="l" href="/#process">Process</a><a class="l" href="/#about">About</a><a class="l x" href="/#ai">AI</a><a class="l x" href="/#gallery">Playground</a>
   <span class="ucl">
     <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="ico sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></button>
-    <a class="dsi" href="/classic/case-operator-console.html" data-design="classic" aria-label="See this page in the classic design"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9a6.1 6.1 0 1 0 0 12.2c.9 0 1.4-.6 1.4-1.3 0-1-.9-1.3-.9-2.1 0-.8.6-1.3 1.4-1.3h1.6a2.6 2.6 0 0 0 2.6-2.6A6.1 6.1 0 0 0 8 1.9Z"/><circle cx="5" cy="7.2" r=".5"/><circle cx="7.4" cy="4.9" r=".5"/><circle cx="10.5" cy="5.4" r=".5"/></svg><span class="tip" aria-hidden="true">Classic design</span></a>
+    <a class="dsi" href="/classic/case-operator-console.html" data-design="classic" aria-label="See this page in the classic design" data-tip="Classic design"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9a6.1 6.1 0 1 0 0 12.2c.9 0 1.4-.6 1.4-1.3 0-1-.9-1.3-.9-2.1 0-.8.6-1.3 1.4-1.3h1.6a2.6 2.6 0 0 0 2.6-2.6A6.1 6.1 0 0 0 8 1.9Z"/><circle cx="5" cy="7.2" r=".5"/><circle cx="7.4" cy="4.9" r=".5"/><circle cx="10.5" cy="5.4" r=".5"/></svg></a>
+    <button class="theme" id="prefsToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility and preferences" data-tip="Accessibility &amp; preferences"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.3"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.3" r="1.4" fill="currentColor" stroke="none"/><path d="M7 10.2c3.3.9 6.7.9 10 0"/><path d="M12 10.8v3.4l-2.1 4.2M12 14.2l2.1 4.2"/></svg></button>
   </span>
   <a class="pill nav__cv" href="/assets/Ganeshkumar-B-Resume.pdf" download="Ganeshkumar-B-Resume.pdf"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span><span class="nav__cvl">Download </span>Resume</span></a>
 </nav>
@@ -256,7 +258,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="s-inner.js?v=1796622531"></script>
+<script src="s-inner.js?v=1796639155"></script>
 <script src="/assets/sunny/sunny.js"></script>
 <script src="/assets/sunny/sunny-config.js"></script>
 <script src="/assets/sunny/knowledge.js"></script>

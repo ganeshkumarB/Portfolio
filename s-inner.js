@@ -5,12 +5,14 @@
   var root = document.documentElement;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || root.classList.contains("reduce-motion");   /* device setting or the preferences panel */
 
   /* theme */
   var tb = $("#themeBtn");
   function label() { if (tb) tb.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
-  label();
+  label(); document.addEventListener("pm:theme", label);
+  var rm0 = root.classList.contains("reduce-motion");
+  addEventListener("prefs:change", function () { if (root.classList.contains("reduce-motion") !== rm0) location.reload(); });
   if (tb) tb.addEventListener("click", function () {
     var dark = root.dataset.theme !== "dark";
     if (dark) root.dataset.theme = "dark"; else root.removeAttribute("data-theme");
@@ -20,7 +22,7 @@
 
   /* smooth scroll, kept off Sunny's chat and any scrolling panel */
   if (!reduce && window.Lenis) {
-    var lenis = new Lenis({ lerp: 0.12, prevent: function (n) { return !!(n.closest && n.closest(".ask, .sunny, dialog, [data-lenis-prevent]")); } });
+    var lenis = new Lenis({ lerp: 0.12, prevent: function (n) { return !!(n.closest && n.closest(".prefs, .ask, .sunny, dialog, [data-lenis-prevent]")); } });
     window.lenis = lenis;
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     $$('a[href^="#"]').forEach(function (a) {
