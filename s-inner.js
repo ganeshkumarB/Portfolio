@@ -23,6 +23,7 @@
   /* smooth scroll, kept off Sunny's chat and any scrolling panel */
   if (!reduce && window.Lenis) {
     var lenis = new Lenis({ lerp: 0.12, prevent: function (n) { return !!(n.closest && n.closest(".prefs, .ask, .sunny, dialog, [data-lenis-prevent]")); } });
+    window.pmLenis = lenis;   /* the footer's Back to top uses it */
     window.lenis = lenis;
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     $$('a[href^="#"]').forEach(function (a) {
