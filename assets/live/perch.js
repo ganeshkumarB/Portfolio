@@ -17,7 +17,7 @@
   function needPuppy() {
     if (window.Puppy || document.querySelector("script[data-puppy]")) return;
     var sc = document.createElement("script");
-    sc.src = "assets/sunny/puppy.js";
+    sc.src = "/assets/sunny/puppy.js";
     sc.async = true; sc.setAttribute("data-puppy", "");
     document.head.appendChild(sc);
   }

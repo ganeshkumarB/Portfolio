@@ -110,7 +110,7 @@
       dusk.appendChild(c);
     });
     dusk.classList.add("hero__scene--lake");
-    dusk.insertAdjacentHTML("beforeend", '<div class="hero__slot hero__slot--pup"><img class="hero__pup" src="assets/img/puppy.svg" alt="" width="140" height="154" /></div>');
+    dusk.insertAdjacentHTML("beforeend", '<div class="hero__slot hero__slot--pup"><img class="hero__pup" src="/assets/img/puppy.svg" alt="" width="140" height="154" /></div>');
   }
 
   /* ---------- The lake's own CSS loops rest while the lake is off screen ---------- */

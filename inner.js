@@ -91,6 +91,18 @@
   const nxs = $(".nx");
   if (nxs) new IntersectionObserver(([en]) => root.classList.toggle("is-nx", en.isIntersecting), { rootMargin: "0px 0px -40% 0px" }).observe(nxs);
 
+  /* ---------- design-system demo: Light/Dark and Desktop/Tablet/Mobile set the demo's data-theme / data-platform,
+     which ds-system.css already responds to ---------- */
+  $$(".dsy-seg[data-dsx-for]").forEach((seg) => {
+    const target = document.getElementById(seg.getAttribute("data-dsx-for")), kind = seg.getAttribute("data-kind");
+    if (!target || !kind) return;
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-v]"); if (!b) return;
+      $$("button[data-v]", seg).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      target.setAttribute("data-" + kind, b.getAttribute("data-v"));
+    });
+  });
+
   if (!motion) { root.classList.add("is-static"); return; }
 
   /* ========================================================== Motion ========================================================== */
