@@ -10,7 +10,7 @@
     --acc: #86a9ff; --acc-soft: rgba(134, 169, 255, .14); --on-ink: #0b101c; --glass: rgba(19, 26, 43, .78); --glass-2: rgba(19, 26, 43, .92); --plate: #0f1626; --dotc: rgba(182, 190, 208, .12); --glow: #131c31;
     --sh: 0 0 0 1px rgba(182, 190, 208, .09), 0 1px 2px rgba(0, 0, 0, .3), 0 24px 48px -24px rgba(0, 0, 0, .7);
     --now: #f2f4f9; --now-ink: #0b101c; --now-body: #3f4759; --now-mute: #5d6880; --now-acc: #2f62e8; color-scheme: dark; }
-  :root  { --sec-y: 104px; --head-gap: 48px; --group: 56px; } @media (max-width: 900px)  { :root { --sec-y: 88px; --head-gap: 40px; --group: 48px; } } @media (max-width: 560px)  { :root { --sec-y: 72px; --head-gap: 32px; --group: 40px; } }
+  :root  { --sec-y: calc(32px + clamp(0px, (100vw - 640px) / 8, 16px) + clamp(0px, (100vw - 1024px) * .1334, 32px)); --head-gap: calc(24px + clamp(0px, (100vw - 640px) / 8, 16px)); --group: calc(40px + clamp(0px, (100vw - 640px) / 8, 16px)); }
   *  { box-sizing: border-box; }
   html  { scroll-behavior: smooth; } html.lenis, html.lenis body  { height: auto; } .lenis.lenis-smooth  { scroll-behavior: auto !important; }
   body  { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }

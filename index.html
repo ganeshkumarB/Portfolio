@@ -50,7 +50,10 @@
     --sh: 0 0 0 1px rgba(182, 190, 208, .09), 0 1px 2px rgba(0, 0, 0, .3), 0 24px 48px -24px rgba(0, 0, 0, .7);
     --now: #f2f4f9; --now-ink: #0b101c; --now-body: #3f4759; --now-mute: #5d6880; --now-acc: #2f62e8; color-scheme: dark; }
   /* spacing scale: section padding (each side), section head to its content, gap between groups inside a section */
-  :root { --sec-y: 104px; --head-gap: 48px; --group: 56px; } @media (max-width: 900px) { :root { --sec-y: 88px; --head-gap: 40px; --group: 48px; } } @media (max-width: 560px) { :root { --sec-y: 72px; --head-gap: 32px; --group: 40px; } }
+  /* spacing rhythm, fluid instead of stepped: each section is padded by half the gap between sections.
+     phone (<=640) 32px a side (64 between sections) · tablet (768-1024) 48 (96) · desktop (>=1264) 80 (160).
+     heading to content 24 -> 40, blocks inside a section 40 -> 56. */
+  :root { --sec-y: calc(32px + clamp(0px, (100vw - 640px) / 8, 16px) + clamp(0px, (100vw - 1024px) * .1334, 32px)); --head-gap: calc(24px + clamp(0px, (100vw - 640px) / 8, 16px)); --group: calc(40px + clamp(0px, (100vw - 640px) / 8, 16px)); }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; } html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
