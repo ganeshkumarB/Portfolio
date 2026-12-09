@@ -24,12 +24,12 @@
   .ico  { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .skip  { position: fixed; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--on-ink); text-decoration: none; }
   .skip:focus  { top: 12px; }
- :where(.nav, .nxs, .s404__act, .askcard) .pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font: 500 16px/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .25s var(--ease), box-shadow .25s, background-color .2s; }
- :where(.nav, .nxs, .s404__act, .askcard) .pill:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(15, 16, 19, .55); }
- :where(.nav, .nxs, .s404__act, .askcard) .pill:active { transform: translateY(0) scale(.98); }
- :where(.nav, .nxs, .s404__act, .askcard) .pill--light { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
- :where(.nav, .nxs, .s404__act, .askcard) .pill--light:hover { box-shadow: inset 0 0 0 1px var(--dim), 0 14px 30px -16px rgba(15, 16, 19, .35); }
- :where(.nav, .nxs, .s404__act, .askcard) .pill .ico { transition: transform .25s var(--ease); } :where(.nav, .nxs, .s404__act, .askcard) .pill:hover .ico { transform: translateX(3px); }
+ :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font: 500 16px/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .25s var(--ease), box-shadow .25s, background-color .2s; }
+ :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(15, 16, 19, .55); }
+ :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill:active { transform: translateY(0) scale(.98); }
+ :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill--light { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+ :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill--light:hover { box-shadow: inset 0 0 0 1px var(--dim), 0 14px 30px -16px rgba(15, 16, 19, .35); }
+ :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill .ico { transition: transform .25s var(--ease); } :where(.nav, .nxs, .s404__act, .askcard, .dg-site) .pill:hover .ico { transform: translateX(3px); }
   .nav  { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; z-index: 30; display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 8px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); box-shadow: 0 0 0 1px rgba(15, 16, 19, .07), 0 12px 32px -16px rgba(15, 16, 19, .28); transform: translateX(-50%); white-space: nowrap; }
   .brand  { display: flex; align-items: center; gap: 9px; padding: 0 6px 0 4px; font-weight: 600; font-size: 14px; text-decoration: none; }
   .brand .pendant  { display: block; flex: none; width: 28px; height: 32px; margin: -4px 0 -2px; } .brand .pendant__ink  { fill: var(--ink); } .brand .pendant__cord  { stroke: var(--ink); } .brand .pendant__g.pendant__ink  { fill: #15161a; }
@@ -43,6 +43,13 @@
   .theme  { display: grid; place-items: center; width: 38px; height: 38px; margin-left: 4px; border: 0; border-radius: 50%; background: transparent; color: var(--body); cursor: pointer; transition: background-color .2s, color .2s; }
   .theme:hover  { background: var(--soft); color: var(--ink); }
   .theme .moon  { display: none; } :root[data-theme="dark"] .theme .moon  { display: block; } :root[data-theme="dark"] .theme .sun  { display: none; }
+  .eyebrow  { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); }
+  .eyebrow b  { color: var(--ink); font-weight: 600; white-space: nowrap; } .eyebrow b + span::before  { content: "·"; margin-right: 10px; }
+  .eyebrow::before  { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22a861; box-shadow: 0 0 0 4px rgba(34, 168, 97, .16); }
+  .tog  { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--line), 0 8px 24px -14px rgba(15, 16, 19, .35); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .2s, color .2s, box-shadow .2s; }
+  .tog:hover  { box-shadow: inset 0 0 0 1px var(--dim), 0 10px 26px -14px rgba(15, 16, 19, .45); }
+  .tog[aria-pressed="true"]  { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+  .tog .ico  { transition: transform .35s var(--ease); } .tog[aria-pressed="true"] .ico  { transform: rotate(180deg); }
   :root[data-theme="dark"] .askcard  { background: linear-gradient(180deg, #2a2412, #161b2a); box-shadow: inset 0 0 0 1px #4a3f1c; }
   :root[data-theme="dark"] .askcard .mono  { color: #f0c94a; }
  footer.foot { --f: var(--now); --f-ink: var(--now-ink); --f-body: var(--now-body); --f-mute: var(--now-mute); --f-acc: var(--now-acc); --f-line: rgba(255, 255, 255, .12); padding: clamp(56px, 8vw, 96px) 0 calc(28px + env(safe-area-inset-bottom)); background: var(--f); color: var(--f-body); }

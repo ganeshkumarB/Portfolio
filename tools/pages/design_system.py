@@ -125,7 +125,8 @@ SECTIONS = [
         architecture()),
     sec("05 / The solution", "26+ components on top.",
         "A reusable component library built on a consistent anatomy, interaction patterns and token-driven styling.",
-        anatomy_block()),
+        anatomy_block() + '<div class="c2-cta dsy2-cta"><div><h3>See every component, live.</h3><p>Tokens and all the components, rendered from the system’s own CSS in light and dark, from desktop to mobile.</p></div>'
+        '<a class="c2-cta__btn" href="design-system.html">Open the gallery <span class="c2-cta__ico" aria-hidden="true">' + ICON["arrow"] + '</span></a></div>'),
     sec("06 / Implementation", "Designed once, generated twice.",
         "The same component definition produces both a Figma library for design and a production-ready component for engineering.",
         implementation()),

@@ -246,6 +246,7 @@
       { path: "how-i-use-ai.html", name: "How I use AI", what: "What AI does, what he decides, where it sits in the workflow, and six times it got it wrong." },
       { path: "prompts.html", name: "Prompt library", what: "Seven prompts for tokens, components, Code Connect and critique, free to copy or download as Markdown." },
       { path: "how-this-site-was-built.html", name: "How this site was built", what: "The setup, the timeline, and AI drafts beside the finals." },
+      { path: "design-system.html", name: "Design system & components", what: "The SalesIQ system’s tokens and every component rendered live from its own CSS, in light and dark, from desktop to mobile, plus the smaller system this site runs on." },
       { path: "meet-sunny.html", name: "Meet Sunny, the mascot", what: "Why the mascot exists, every emotion and act drawn live, what it notices, Puppy, the synthesised sounds and the design decisions." }
     ],
     home: [
@@ -279,7 +280,7 @@
   };
 
   /* every path Sunny may link to; anything else is dropped */
-  var routes = ["index.html", "hire.html", "assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "prompts.html", "how-this-site-was-built.html", "meet-sunny.html"].concat(projects.map(function (p) { return p.path; }));
+  var routes = ["index.html", "hire.html", "assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "prompts.html", "how-this-site-was-built.html", "meet-sunny.html", "design-system.html"].concat(projects.map(function (p) { return p.path; }));
 
   g.SUNNY_KNOWLEDGE = { mail: MAIL, profile: profile, projects: projects, practice: practice, portfolio: portfolio, sunny: sunny, recruiter: recruiter, routes: routes };
 })(typeof globalThis !== "undefined" ? globalThis : window);
