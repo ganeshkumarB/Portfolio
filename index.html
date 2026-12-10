@@ -31,7 +31,7 @@
   /* the live site's stored theme ("theme": light | dark | system), applied before first paint, so the choice carries across the site */
   (function () { var r = document.documentElement, t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) r.dataset.theme = "dark"; r.classList.add("js"); })();
 </script>
-<script src="/assets/sunny/prefs.js?v=1796639103"></script>
+<script src="/assets/sunny/prefs.js?v=1796920893"></script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/sunny/sunny.css">
 <style>
@@ -222,6 +222,7 @@
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: var(--group); }
   .principles li { display: flex; align-items: baseline; gap: 16px; padding: 22px 0 0; border-top: 1px solid var(--line); font: 600 clamp(20px, 1.8vw, 24px)/1.2 var(--sans); letter-spacing: -.03em; }
   .principles .mono { color: var(--acc); font-size: 12px; }
+  @media (pointer: coarse) { .theme, .nav .dsi { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }   /* touch: Apple's 44pt default control size */
 
   /* about */
   .about__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
@@ -253,9 +254,9 @@
   /* ai */
   .ai__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--gap); }
   .ai__list li + li { border-top: 1px solid var(--line); }
-  .ai__list a { display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 4px 16px; padding: 22px 0; text-decoration: none; }
-  .ai__list .num { grid-row: span 2; color: var(--acc); } .ai__list b { font-size: 20px; letter-spacing: -.02em; } .ai__list span:not(.num) { grid-column: 2; color: var(--body); }
-  .ai__list i { grid-row: 1 / span 2; grid-column: 3; align-self: center; font-style: normal; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
+  .ai__list a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; padding: 22px 0; text-decoration: none; }
+  .ai__list .num { grid-row: span 2; color: var(--acc); } .ai__list b { font-size: 20px; letter-spacing: -.02em; } .ai__list span { grid-column: 1; color: var(--body); }
+  .ai__list i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
   .ai__list a:hover i { transform: translateX(4px); color: var(--ink); } .ai__list a:hover b { color: var(--acc); }
   .askcard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 26px; border-radius: 28px; background: linear-gradient(180deg, #fff6d6, #fffdf6); box-shadow: inset 0 0 0 1px #f3e3a6; text-decoration: none; overflow: hidden; }
   .askcard__sun { position: absolute; right: 26px; top: 26px; width: 92px; height: 92px; border-radius: 50%; background: var(--sun); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .07), 0 0 0 14px rgba(255, 213, 74, .25), 0 0 0 30px rgba(255, 213, 74, .12); animation: bob 6s ease-in-out infinite; }
@@ -331,7 +332,7 @@
     .fr { font-size: 12px !important; } .fr.d3 { font-size: 11px !important; }
     .hero__cta .pill { flex: 1 1 auto; }
     .hint { display: none; } .hero__ctrl { margin-top: 20px; }
-    .eyebrow { height: auto; flex-wrap: wrap; justify-content: center; row-gap: 4px; padding: 8px 14px; font-size: 10px; letter-spacing: .01em; } .eyebrow b + span { flex-basis: 100%; } .eyebrow b + span::before { content: none; }
+    .eyebrow { height: auto; flex-wrap: wrap; justify-content: center; row-gap: 4px; padding: 8px 14px; font-size: 11px; letter-spacing: .01em; } .eyebrow b + span { flex-basis: 100%; } .eyebrow b + span::before { content: none; }
     .mores, .steps { grid-template-columns: 1fr; }
     .stats b { font-size: 36px; }
   }
@@ -395,7 +396,7 @@
 .prefs__done:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .prefs__group { padding: 14px 0 6px; }
 .prefs__group + .prefs__group { border-top: 1px solid var(--line); }
-.prefs__h { margin: 0 0 2px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.prefs__h { margin: 0 0 2px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .prefs__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; cursor: pointer; }
 .prefs__row--stack { flex-direction: column; align-items: stretch; gap: 10px; cursor: default; }
 .prefs__row--btn { padding: 4px 0 10px; cursor: default; }
@@ -431,7 +432,7 @@
 .prefs__btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--ink); font: 500 13px/1.2 var(--font-sans); text-decoration: none; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
 .prefs__btn:hover { border-color: var(--muted); background: var(--surface); }
 .prefs__btn kbd { margin-left: 4px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
-.prefs__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.prefs__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .prefs__reset { padding: 8px 12px; margin-left: -12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 13px/1 var(--font-sans); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .prefs__reset:hover { background: var(--surface); }
 body.prefs-open { overflow: hidden; }
@@ -526,7 +527,7 @@ html.no-sunny .sunny { display: none !important; }
       <div class="feats">
     <article class="feat" aria-labelledby="ft01">
       <div class="feat__txt">
-        <span class="num mono">01 <i></i> Design system</span>
+        <span class="num mono"><i></i> Design system</span>
         <h3 id="ft01" class="h3">One system. Every product.</h3>
         <p>A shared design foundation connecting components, tokens, and code.</p>
         <p class="meta mono">Design systems lead · Figma · Code Connect</p>
@@ -536,7 +537,7 @@ html.no-sunny .sunny { display: none !important; }
     </article>
     <article class="feat" aria-labelledby="ft02">
       <div class="feat__txt">
-        <span class="num mono">02 <i></i> Zobot</span>
+        <span class="num mono"><i></i> Zobot</span>
         <h3 id="ft02" class="h3">Building conversations, visually.</h3>
         <p>A visual canvas for creating complex chatbot experiences.</p>
         <p class="meta mono">Sole designer, 2018 · Refined to 2024 · Web app</p>
@@ -546,7 +547,7 @@ html.no-sunny .sunny { display: none !important; }
     </article>
     <article class="feat" aria-labelledby="ft03">
       <div class="feat__txt">
-        <span class="num mono">03 <i></i> Operator Console</span>
+        <span class="num mono"><i></i> Operator Console</span>
         <h3 id="ft03" class="h3">From chaos to clarity.</h3>
         <p>Conversations, queues, and visitor context in one focused workspace.</p>
         <p class="meta mono">Product designer · Experience redesign · Web</p>
@@ -557,10 +558,10 @@ html.no-sunny .sunny { display: none !important; }
       </div>
       <div class="more-head"><span class="mono">More case studies</span></div>
       <div class="mores">
-      <a class="more tilt" href="case-reports.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--chart"><div class="pc card" style="left:7%;top:12%;width:56%;height:76%"><span class="lbl"><i class="sk" style="width:5.5em"></i></span><b class="big">12K</b><span class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:46%"></i><i class="on" style="height:88%"></i><i style="height:64%"></i></span></div><div class="pc card" style="left:68%;top:20%;width:26%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="big">86%</b></div></span></span><span class="num mono">04</span><b>Reports and analytics</b><span>Seven report groups in one place, each answering one question.</span><span class="go" aria-hidden="true">→</span></a>
-      <a class="more tilt" href="case-brand-configuration.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--brand"><div class="pc card ch" style="left:8%;top:12%;width:60%"><b class="hd">Website</b><span class="tg on"></span></div><div class="pc card ch" style="left:24%;top:40%;width:60%"><b class="hd">Mobile SDK</b><span class="tg on"></span></div><div class="pc card ch" style="left:8%;top:68%;width:60%"><b class="hd">WhatsApp</b><span class="tg"></span></div></span></span><span class="num mono">05</span><b>Brand configuration</b><span>Admins set up web, SDK and WhatsApp themselves, no developer needed.</span><span class="go" aria-hidden="true">→</span></a>
-      <a class="more tilt" href="case-outbound.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--send"><div class="pc card" style="left:7%;top:12%;width:54%"><span class="lbl"><i class="sk" style="width:4.5em"></i></span><b class="hd">Festival offer</b><span class="mut"><i class="sk" style="width:9.0em"></i></span></div><div class="pc bare" style="left:34%;top:62%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span><span class="num mono">06</span><b>Outbound campaigns</b><span>Campaigns on WhatsApp, web and mobile, with results in one dashboard.</span><span class="go" aria-hidden="true">→</span></a>
-      <a class="more tilt" href="case-feedback.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--rate"><div class="pc card" style="left:7%;top:10%;width:70%"><b class="hd">How was the chat?</b><span class="stars">★★★★<span class="stars off">★</span></span></div><div class="pc bare" style="left:34%;top:68%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span><span class="num mono">07</span><b>Rating and Feedback</b><span>Rating, follow-up replies and surveys in one loop, inside the chat.</span><span class="go" aria-hidden="true">→</span></a>
+      <a class="more tilt" href="case-reports.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--chart"><div class="pc card" style="left:7%;top:12%;width:56%;height:76%"><span class="lbl"><i class="sk" style="width:5.5em"></i></span><b class="big">12K</b><span class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:46%"></i><i class="on" style="height:88%"></i><i style="height:64%"></i></span></div><div class="pc card" style="left:68%;top:20%;width:26%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="big">86%</b></div></span></span><b>Reports and analytics</b><span>Seven report groups in one place, each answering one question.</span><span class="go" aria-hidden="true">→</span></a>
+      <a class="more tilt" href="case-brand-configuration.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--brand"><div class="pc card ch" style="left:8%;top:12%;width:60%"><b class="hd">Website</b><span class="tg on"></span></div><div class="pc card ch" style="left:24%;top:40%;width:60%"><b class="hd">Mobile SDK</b><span class="tg on"></span></div><div class="pc card ch" style="left:8%;top:68%;width:60%"><b class="hd">WhatsApp</b><span class="tg"></span></div></span></span><b>Brand configuration</b><span>Admins set up web, SDK and WhatsApp themselves, no developer needed.</span><span class="go" aria-hidden="true">→</span></a>
+      <a class="more tilt" href="case-outbound.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--send"><div class="pc card" style="left:7%;top:12%;width:54%"><span class="lbl"><i class="sk" style="width:4.5em"></i></span><b class="hd">Festival offer</b><span class="mut"><i class="sk" style="width:9.0em"></i></span></div><div class="pc bare" style="left:34%;top:62%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span><b>Outbound campaigns</b><span>Campaigns on WhatsApp, web and mobile, with results in one dashboard.</span><span class="go" aria-hidden="true">→</span></a>
+      <a class="more tilt" href="case-feedback.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--rate"><div class="pc card" style="left:7%;top:10%;width:70%"><b class="hd">How was the chat?</b><span class="stars">★★★★<span class="stars off">★</span></span></div><div class="pc bare" style="left:34%;top:68%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span><b>Rating and Feedback</b><span>Rating, follow-up replies and surveys in one loop, inside the chat.</span><span class="go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -579,7 +580,7 @@ html.no-sunny .sunny { display: none !important; }
       <li class="step"><div class="step__art" aria-hidden="true"><span class="card dl"><b>Delete chat?</b><span class="acts"><i class="del">Delete</i></span></span><code class="file">Dialog.tsx</code></div><span class="num mono">04</span><b>Build</b><p>Bring design and engineering together to make the experience real: a prompt goes in, Figma MCP builds the component, Code Connect returns the code.</p></li>
       </ol>
       <ul class="principles">
-        <li><span class="mono">01</span>Clarity over complexity</li><li><span class="mono">02</span>Systems over screens</li><li><span class="mono">03</span>Design with engineering</li>
+        <li>Clarity over complexity</li><li>Systems over screens</li><li>Design with engineering</li>
       </ul>
     </div>
   </section>
@@ -622,10 +623,10 @@ html.no-sunny .sunny { display: none !important; }
       </div>
       <div class="ai__grid">
         <ul class="ai__list">
-      <li><a href="how-i-use-ai.html"><span class="num mono">01</span><b>How I work with AI</b><span>Where AI helps, where I take over, and how I make the decisions.</span><i aria-hidden="true">→</i></a></li>
-      <li><a href="prompts.html"><span class="num mono">02</span><b>My prompt library</b><span>Prompts I actually use for design exploration, systems, and critique.</span><i aria-hidden="true">→</i></a></li>
-      <li><a href="how-this-site-was-built.html"><span class="num mono">03</span><b>How I built this portfolio</b><span>From Figma to AI-assisted code, and everything I changed along the way.</span><i aria-hidden="true">→</i></a></li>
-      <li><a href="meet-sunny.html"><span class="num mono">04</span><b>Meet Sunny, the mascot</b><span>How a little sun with a sprout got 20 emotions, 21 acts and a dog.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="how-i-use-ai.html"><b>How I work with AI</b><span>Where AI helps, where I take over, and how I make the decisions.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="prompts.html"><b>My prompt library</b><span>Prompts I actually use for design exploration, systems, and critique.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="how-this-site-was-built.html"><b>How I built this portfolio</b><span>From Figma to AI-assisted code, and everything I changed along the way.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="meet-sunny.html"><b>Meet Sunny, the mascot</b><span>How a little sun with a sprout got 20 emotions, 21 acts and a dog.</span><i aria-hidden="true">→</i></a></li>
         </ul>
         <div class="askcard">
           <span class="askcard__sun" aria-hidden="true"></span>

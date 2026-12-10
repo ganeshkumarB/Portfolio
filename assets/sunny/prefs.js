@@ -7,6 +7,17 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   function mq(q) { return !!(global.matchMedia && global.matchMedia(q).matches); }
 
+  /* The device's own text size (iOS Text Size / Dynamic Type) sets the default until the visitor picks one:
+     WebKit sizes -apple-system-body at 17px for the standard setting, more or less as the setting changes. */
+  function sysText() {
+    try {
+      if (!(global.CSS && CSS.supports("font", "-apple-system-body")) || !mq("(pointer: coarse)")) return "large";   /* phones and tablets only: macOS reports a fixed 13px */
+      var s = document.createElement("span"); s.style.font = "-apple-system-body"; s.style.position = "absolute"; s.style.visibility = "hidden";
+      document.documentElement.appendChild(s); var px = parseFloat(getComputedStyle(s).fontSize); s.remove();
+      return px >= 19 ? "larger" : px >= 14 && px <= 15 ? "normal" : "large";
+    } catch (e) { return "large"; }
+  }
+
   /* ---------- state ---------- */
   var P = {
     shortcuts: function () { return get("keys:shortcuts", "on") !== "off"; },
@@ -14,7 +25,7 @@
     systemMotion: function () { return mq("(prefers-reduced-motion: reduce)"); },
     sunny: function () { return get("pref:sunny", "on") !== "off"; },
     companion: function () { var v = get("pref:companion", "together"); return ["sunny", "puppy", "together"].indexOf(v) > -1 ? v : "together"; /* Portfolio Motion edit: Together by default */ }, /* sunny | puppy | together */
-    text: function () { var v = get("pref:text", "large"); return ["normal", "large", "larger"].indexOf(v) > -1 ? v : "large"; /* Portfolio Motion edit: Large by default */ },
+    text: function () { var v = get("pref:text", sysText()); return ["normal", "large", "larger"].indexOf(v) > -1 ? v : "large"; /* Portfolio Motion edit: Large by default */ },
     links: function () { return get("pref:links", "auto") === "underline"; },
     theme: function () { var v = get("theme", "light"); return v === "dark" || v === "system" ? v : "light"; }, /* light | dark | system */
     sound: function () { return get("sunny:sound", "off") === "on" ? get("sunny:voice", "soft") : "off"; }

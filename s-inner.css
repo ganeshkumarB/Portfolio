@@ -320,3 +320,6 @@ html:not(.js) .mv__t { display: none; }
 .dsy-docs[data-platform="mobile"] .dsy-docs__links { display: none; }
 /* design switch: the palette tilts on hover */
 @media (prefers-reduced-motion: no-preference) { .nav .dsi .ico { transition: transform .35s var(--ease); } .nav .dsi:hover .ico, .nav .dsi:focus-visible .ico { transform: rotate(-20deg); } }
+
+/* touch: Apple's 44pt default control size for the nav controls (same as the home page) */
+@media (pointer: coarse) { .theme, .nav .dsi { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }
