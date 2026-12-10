@@ -5,7 +5,7 @@
 .sunny {
   position: fixed;
   right: 12px;
-  bottom: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
   width: min(360px, calc(calc(100vw / var(--z, 1)) - 24px));
   height: 180px;
   z-index: 70;
@@ -61,15 +61,15 @@
 /* nap button: appears when hovering the character */
 .sunny__nap {
   position: absolute;
-  top: 10px;
-  left: 2px;
-  width: 24px;
-  height: 24px;
+  top: 8px;
+  left: 0;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   border: 1px solid rgba(21, 22, 26, 0.2);
   background: #fff;
   color: #6b6f78;
-  font: 500 10px "JetBrains Mono", ui-monospace, monospace;
+  font: 500 11px "JetBrains Mono", ui-monospace, monospace;
   cursor: pointer;
   opacity: 0;
   transform: scale(0.7);
@@ -449,7 +449,7 @@
 @keyframes su-land { 0% { transform: translateY(-10px) scale(1); } 40% { transform: translateY(0) scale(1.15, 0.8); } 100% { transform: none; } }
 
 /* room at the end of every page so Sunny never sits on the footer */
-html.has-sunny body { padding-bottom: 150px; transition: padding-bottom 0.4s ease; }
+html.has-sunny body { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); transition: padding-bottom 0.4s ease; }
 
 /* ---------- responsive / reduced motion ---------- */
 @media (max-width: 720px) {
@@ -732,7 +732,7 @@ html.no-sunny .puppy { display: none !important; }
 [data-theme="dark"] .puppy__bubble { background: #f3f4f6; color: #15161a; }
 
 /* going home: the doghouse rises at the bottom left, the pup trots over and slips through the doorway */
-.puppy-home { position: fixed; left: 14px; bottom: 0; width: 150px; height: 128px; z-index: 68; pointer-events: none; transform: translateY(110%); opacity: 0; transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.35s ease; }
+.puppy-home { position: fixed; left: 14px; bottom: env(safe-area-inset-bottom, 0px); width: 150px; height: 128px; z-index: 68; pointer-events: none; transform: translateY(110%); opacity: 0; transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.35s ease; }
 .puppy-home svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .puppy-home.is-on { transform: none; opacity: 1; }
 .puppy-home.is-out { transform: translateY(110%); opacity: 0; transition: transform 0.6s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.5s ease 0.1s; }
@@ -969,7 +969,7 @@ html:not(.has-sunny) .puppy { display: none !important; }
 .puppy.is-stars .p-fx--stars { opacity: 1; }
 .puppy.is-stars .p-star { animation: pp-twinkle 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 /* the ball */
-.duo-ball { position: fixed; bottom: 12px; left: 0; width: 18px; height: 18px; z-index: 68; pointer-events: none; opacity: 0; transition: translate var(--ms, 0ms) cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.25s ease; }
+.duo-ball { position: fixed; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 0; width: 18px; height: 18px; z-index: 68; pointer-events: none; opacity: 0; transition: translate var(--ms, 0ms) cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.25s ease; }
 .duo-ball i { display: block; width: 100%; height: 100%; border-radius: 50%; background: #FFC93C; border: 1.5px solid #111; box-sizing: border-box; }
 .duo-ball.is-on { opacity: 1; }
 .duo-ball.is-fly i { animation: pp-arc var(--ms, 900ms) ease-out 1; }
