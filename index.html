@@ -51,9 +51,9 @@
     --now: #f2f4f9; --now-ink: #0b101c; --now-body: #3f4759; --now-mute: #5d6880; --now-acc: #2f62e8; color-scheme: dark; }
   /* spacing scale: section padding (each side), section head to its content, gap between groups inside a section */
   /* spacing rhythm, fluid instead of stepped: each section is padded by half the gap between sections.
-     phone (<=640) 32px a side (64 between sections) · tablet (768-1024) 48 (96) · desktop (>=1264) 80 (160).
-     heading to content 24 -> 40, blocks inside a section 40 -> 56. */
-  :root { --sec-y: calc(32px + clamp(0px, (100vw - 640px) / 8, 16px) + clamp(0px, (100vw - 1024px) * .1334, 32px)); --head-gap: calc(24px + clamp(0px, (100vw - 640px) / 8, 16px)); --group: calc(40px + clamp(0px, (100vw - 640px) / 8, 16px)); }
+     phone (<=640) 56px a side (112 between sections) · tablet (768) 80 (160) · desktop (>=1264) 112 (224).
+     heading to content 32 -> 48 -> 56, blocks inside a section 48 -> 64 -> 72. The big headings need more room than a 40px-heading site. */
+  :root { --sec-y: calc(56px + clamp(0px, (100vw - 640px) * .1875, 24px) + clamp(0px, (100vw - 1024px) * .1334, 32px)); --head-gap: calc(32px + clamp(0px, (100vw - 640px) / 8, 16px) + clamp(0px, (100vw - 1024px) / 30, 8px)); --group: calc(48px + clamp(0px, (100vw - 640px) / 8, 16px) + clamp(0px, (100vw - 1024px) / 30, 8px)); }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; } html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
