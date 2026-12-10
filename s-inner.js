@@ -24,6 +24,8 @@
   if (!reduce && window.Lenis) {
     var lenis = new Lenis({ lerp: 0.12, prevent: function (n) { return !!(n.closest && n.closest(".prefs, .ask, .sunny, dialog, [data-lenis-prevent]")); } });
     window.pmLenis = lenis;   /* the footer's Back to top uses it */
+    /* keyboard: Lenis swallows the browser's own focus scroll, so bring a Tab stop into view ourselves */
+    document.addEventListener("focusin", function (e) { var t = e.target; if (!t || !t.getBoundingClientRect || t.closest(".nav, .prefs, dialog, .sunny, .ask")) return; var r = t.getBoundingClientRect(); if (r.bottom > innerHeight - 24 || r.top < 88) lenis.scrollTo(t, { offset: -Math.round(innerHeight / 3), duration: .6 }); });
     window.lenis = lenis;
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     $$('a[href^="#"]').forEach(function (a) {
