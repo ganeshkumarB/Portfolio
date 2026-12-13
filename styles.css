@@ -388,3 +388,10 @@ html body > .sl > * { --z: 1; }
 /* Puppy stood half off the end of the jetty (the planks stop 132 units right of centre); the pair moves left so both sit on the planks */
 .hero__scene--lake .hero__slot--sun { left: calc(50% - 190 * var(--lu)); }
 .hero__scene--lake .hero__slot--pup { left: calc(50% - 14 * var(--lu)); }
+
+/* the two featured case studies sit side by side, cover over text; every other case is a row in the list below (same on Studio) */
+.wpieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 48px); align-items: start; }
+.wpiece, .wpiece--flip { grid-template-columns: 1fr; align-items: start; gap: 24px; }
+.wpiece--flip .wpiece__cover { order: 0; }
+@media (max-width: 899px) { .wpieces { grid-template-columns: 1fr; gap: 56px; } }
+@media (max-width: 560px) { .wpieces { gap: 40px; } .wpiece { gap: 18px; } }
