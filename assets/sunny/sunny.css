@@ -1059,6 +1059,9 @@ html:not(.has-sunny) .puppy { display: none !important; }
 
 /* ---------- Portfolio Motion edit: the dock, a safe zone outside the content column (sizes set by sunny.js fitDock) ---------- */
 .sunny:not(.sunny--perch) { width: var(--dock, 110px); height: calc(var(--dock, 110px) + 24px); right: var(--dock-edge, 12px); }
+/* the dock stands 12px off the bottom edge so Sunny never reads as cut off, and the Ask tag sits beside Sunny, not over it */
+html:not(.dock-tab) .sunny:not(.sunny--perch) { bottom: calc((12px + env(safe-area-inset-bottom, 0px)) / var(--z, 1)); }
+.sunny:not(.sunny--perch) .sunny__ask { right: calc(100% + 6px); }
 .sunny:not(.sunny--perch) .sunny__char { width: var(--dock, 110px); height: var(--dock, 110px); }
 .puppy.is-duo:not(.puppy--perch) { --pp: var(--dock-pup, 72px); right: var(--dock-pup-right, 128px); bottom: var(--dock-pup-bottom, 3px); }
 .puppy:not(.is-duo):not(.puppy--perch) { --pp: var(--dock, 110px); right: var(--dock-edge, 12px); }
@@ -1068,7 +1071,7 @@ html.dock-stack .sunny:not(.sunny--perch) .sunny__bubble { bottom: calc(100% + v
 
 /* ---------- Portfolio Motion edit: the edge tab below 768px. Sunny peeks in from the right edge; tapping opens the chat.
    No bubbles, no Puppy, no Ask tag: the content has the whole width ---------- */
-html.dock-tab .sunny:not(.sunny--perch) { right: calc(var(--dock, 44px) * -0.28); width: var(--dock, 44px); height: var(--dock, 44px); bottom: calc(76px / var(--z, 1)); }
+html.dock-tab .sunny:not(.sunny--perch) { right: calc((12px + env(safe-area-inset-right, 0px)) / var(--z, 1)); width: var(--dock, 56px); height: var(--dock, 56px); bottom: calc((20px + env(safe-area-inset-bottom, 0px)) / var(--z, 1)); }   /* fully on screen, thumb-sized */
 html.dock-tab .sunny__bubble, html.dock-tab .puppy__bubble, html.dock-tab .sunny__ask { display: none !important; }
 html.dock-tab .puppy:not(.puppy--perch) { display: none !important; }
 html.dock-tab .sunny:not(.sunny--perch) .sunny__char { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)); }

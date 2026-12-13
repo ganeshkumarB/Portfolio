@@ -679,14 +679,14 @@
     var room = col ? global.innerWidth - col.right : 0;
     var tab = global.innerWidth < 768; /* edit: phones and small tablets: Sunny folds into a small tab at the edge */
     html.classList.toggle("dock-tab", tab);
-    if (tab) { html.style.setProperty("--dock", (44 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "0px"); return; }
-    var edge = 12, size = Math.max(52, Math.min(96, room - edge - 10)), pup = Math.round(size * 0.66);
+    if (tab) { html.style.setProperty("--dock", (56 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "12px"); return; }
+    var edge = 12, lift = 12, size = Math.max(64, Math.min(96, room - edge - 10)), pup = Math.round(size * 0.66);
     var beside = room >= edge + size + pup + 14;
     html.style.setProperty("--dock", (size / k).toFixed(1) + "px");
     html.style.setProperty("--dock-edge", (edge / k).toFixed(1) + "px");
     html.style.setProperty("--dock-pup", (pup / k).toFixed(1) + "px");
     html.style.setProperty("--dock-pup-right", ((beside ? edge + size + 6 : edge + (size - pup) / 2) / k).toFixed(1) + "px");
-    html.style.setProperty("--dock-pup-bottom", ((beside ? 3 : size + 4) / k).toFixed(1) + "px");
+    html.style.setProperty("--dock-pup-bottom", (((beside ? 3 : size + 4) + lift) / k).toFixed(1) + "px");
     html.style.setProperty("--dock-room", (Math.max(0, room - edge) / k).toFixed(1) + "px");
     html.classList.toggle("dock-stack", !beside);
   }
