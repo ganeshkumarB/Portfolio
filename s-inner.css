@@ -165,9 +165,7 @@
 .js .s-inner .rv { opacity: 1; transform: none; transition: none; }   /* no fade-in on scroll */
 
 /* ---------- smaller screens (the spacing scale itself shrinks through the --sec-y / --head-gap / --group tokens) ---------- */
-@media (max-width: 1100px) { .nav a.l.x { display: none; } }
 @media (max-width: 900px) {
-  .nav a.l { display: none; }
   .sh { padding-top: calc(96px + env(safe-area-inset-top)); }
   .s-inner .c2-sec__head { grid-template-columns: 1fr; }
   .s-inner .c2-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
@@ -180,7 +178,8 @@
   .ih-ba__arrow { position: relative; left: auto; top: auto; align-self: center; width: 44px; height: 44px; margin: -22px 0; transform: rotate(90deg); }
 }
 @media (max-width: 560px) {
-  .brand span { display: none; } .brand { padding-right: 4px; } .nav__cvl { display: none; } .nav .nav__cv { padding: 0 13px 0 11px; }
+  .brand span { display: none; } .brand { padding-right: 4px; } .nav__cvl { display: none; } .nav .nav__cv { padding: 0 13px 0 11px; } .nav { gap: 4px; } .nav .ucl { gap: 0; padding-right: 6px; }
+  .nav__rail { width: 100%; grid-template-columns: repeat(2, 1fr); }
   .s-inner .c2-kicker { align-items: flex-start; }
   .s-inner .c2-switch { margin-left: 0; }
   .s-inner .c2-h1 { font-size: clamp(34px, 10vw, 42px); }
@@ -323,3 +322,7 @@ html:not(.js) .mv__t { display: none; }
 
 /* touch: Apple's 44pt default control size for the nav controls (same as the home page) */
 @media (pointer: coarse) { .theme, .nav .dsi { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }
+
+/* reduced motion: the menu icon swaps without animating */
+@media (prefers-reduced-motion: reduce) { .nav__menu span { transition: none; } }
+html.reduce-motion .nav__menu span { transition: none; }

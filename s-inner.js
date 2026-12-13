@@ -20,6 +20,15 @@
     label(); document.dispatchEvent(new CustomEvent("pm:theme"));
   });
 
+  /* the home page's sections sit behind the menu button */
+  (function () {
+    var nav = $(".nav"), mb = $("#navMenu"); if (!nav || !mb) return;
+    function setOpen(o) { nav.classList.toggle("is-open", o); mb.setAttribute("aria-expanded", o ? "true" : "false"); }
+    mb.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); mb.focus(); } });
+  })();
+
   /* smooth scroll, kept off Sunny's chat and any scrolling panel */
   if (!reduce && window.Lenis) {
     var lenis = new Lenis({ lerp: 0.12, prevent: function (n) { return !!(n.closest && n.closest(".prefs, .ask, .sunny, dialog, [data-lenis-prevent]")); } });

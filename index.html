@@ -77,17 +77,22 @@
   .pill .ico { transition: transform .25s var(--ease); } .pill:hover .ico { transform: translateX(3px); }
 
   /* nav */
-  .nav { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; z-index: 30; display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 8px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); box-shadow: 0 0 0 1px rgba(15, 16, 19, .07), 0 12px 32px -16px rgba(15, 16, 19, .28); transform: translateX(-50%); white-space: nowrap; }
-  .nav { width: var(--wrap); background: color-mix(in srgb, var(--bg) 90%, transparent); } .nav .brand { margin-right: auto; min-height: 44px; } .nav .ucl { margin-left: auto; }
-  .brand { display: flex; align-items: center; gap: 9px; padding: 0 6px 0 4px; font-weight: 600; font-size: 14px; text-decoration: none; }
-  .brand .pendant { display: block; flex: none; width: 28px; height: 32px; margin: -4px 0 -2px; } .brand .pendant__ink { fill: var(--ink); } .brand .pendant__cord { stroke: var(--ink); } .brand .pendant__g.pendant__ink { fill: #15161a; }
+  .nav { position: absolute; top: calc(20px + env(safe-area-inset-top)); left: 0; right: 0; z-index: 30; display: flex; align-items: center; gap: 8px; width: var(--wrap); margin-inline: auto; white-space: nowrap; }
+  .nav .brand { margin-right: auto; min-height: 44px; } .nav .ucl { margin-left: auto; }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 0 6px 0 0; color: var(--ink); font-weight: 600; font-size: 17px; letter-spacing: -.01em; text-decoration: none; }
+  .brand .pendant { display: block; flex: none; width: 32px; height: 37px; margin: -5px 0 -2px; } .brand .pendant__ink { fill: var(--ink); } .brand .pendant__cord { stroke: var(--ink); } .brand .pendant__g.pendant__ink { fill: #15161a; }
   .brand .pendant__lamp { transform-box: fill-box; transform-origin: 50% 0; animation: pendant-swing 6s ease-in-out infinite; } .brand .pendant__pool { transform-box: fill-box; transform-origin: 50% 50%; animation: pendant-pool 6s ease-in-out infinite; } .brand:hover .pendant__lamp { animation-duration: 1.8s; }
   :root[data-theme="dark"] .brand .pendant__ink { fill: #c3c6cf; } :root[data-theme="dark"] .brand .pendant__g.pendant__ink { fill: #15161a; } :root[data-theme="dark"] .brand .pendant__cord { stroke: #c3c6cf; }
   @keyframes spin { to { transform: rotate(1turn); } } @keyframes pendant-swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } } @keyframes pendant-pool { 0%, 100% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
-  .nav a.l { padding: 8px 11px; border-radius: 999px; color: var(--body); font-size: 14px; text-decoration: none; transition: background-color .2s, color .2s; }
-  .nav a.l:hover, .nav a.l[aria-current] { background: var(--soft); color: var(--ink); }
-  .nav .pill { height: 38px; padding: 0 16px; font-size: 14px; margin-left: 6px; } .nav .nav__cv { gap: 8px; padding: 0 16px 0 13px; } .nav .nav__cv .ico { width: 15px; height: 15px; }
-  .nav .ucl { display: inline-flex; align-items: center; margin-left: 4px; border-radius: 999px; background: var(--soft); } .nav .ucl .theme { margin: 0; } .nav .ucl .theme:hover { background: var(--card); } .nav .dsi { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--body); transition: background-color .2s, color .2s; } .nav .dsi:hover, .nav .dsi:focus-visible { background: var(--card); color: var(--ink); } .nav .ucl .theme[aria-expanded="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+  .nav__rail { position: absolute; top: calc(100% + 10px); right: 0; z-index: 2; display: none; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(440px, 100%); padding: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 24px 50px -30px rgba(15, 16, 19, .35); }
+  .nav.is-open .nav__rail { display: grid; }
+  .nav__rail a.l { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; color: var(--body); font-size: 15px; text-decoration: none; transition: background-color .2s, color .2s; }
+  .nav__rail a.l:hover, .nav__rail a.l[aria-current] { background: var(--soft); color: var(--ink); }
+  .nav__menu { display: inline-flex; flex: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; }
+  .nav__menu span { display: block; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .25s var(--ease), opacity .2s; }
+  .nav.is-open .nav__menu span:nth-child(1) { transform: translateY(7px) rotate(45deg); } .nav.is-open .nav__menu span:nth-child(2) { opacity: 0; } .nav.is-open .nav__menu span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav .pill { height: 42px; padding: 0 18px; font-size: 14px; margin-left: 4px; } .nav .nav__cv { gap: 8px; padding: 0 16px 0 13px; } .nav .nav__cv .ico { width: 15px; height: 15px; }
+  .nav .ucl { display: inline-flex; align-items: center; gap: 4px; padding-right: 14px; border-right: 1px solid var(--line); } .nav .ucl .theme { margin: 0; color: var(--ink); } .nav .ucl .theme:hover { background: var(--soft); } .nav .dsi { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--body); transition: background-color .2s, color .2s; } .nav .dsi:hover, .nav .dsi:focus-visible { background: var(--soft); color: var(--ink); } .nav .ucl .theme[aria-expanded="true"] { background: var(--soft); color: var(--ink); box-shadow: 0 0 0 1px var(--line); } .nav .dsi { color: var(--ink); }
   @media (prefers-reduced-motion: no-preference) { .nav .dsi .ico { transition: transform .35s var(--ease); } .nav .dsi:hover .ico, .nav .dsi:focus-visible .ico { transform: rotate(-20deg); } }
   .theme { display: grid; place-items: center; width: 38px; height: 38px; margin-left: 4px; border: 0; border-radius: 50%; background: transparent; color: var(--body); cursor: pointer; transition: background-color .2s, color .2s; }
   .theme:hover { background: var(--soft); color: var(--ink); }
@@ -317,9 +322,21 @@
   .foot__up { padding: 6px 0; border: 0; background: none; color: var(--f-ink); font: inherit; cursor: pointer; } .foot__up:hover { color: var(--f-acc); }
   .foot :focus-visible { outline-color: var(--f-acc); }
 
-  @media (max-width: 1100px) { .nav a.l.x { display: none; } .mores { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } }
+  /* wide screens: the sections become a rail on the left, as on the classic site; the top bar keeps the brand, tools and resume */
+  @media (min-width: 1400px) {
+    .nav__menu { display: none; }
+    .nav__rail { position: fixed; top: 50%; left: 20px; right: auto; z-index: 31; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: translateY(-50%); transition: opacity .3s, visibility 0s linear 0s; }
+    .nav__rail a.l { gap: 10px; min-height: 24px; padding: 0; border-radius: 0; background: none; color: var(--muted); font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .nav__rail a.l::before { content: ""; display: block; flex: none; width: 14px; height: 2px; border-radius: 2px; background: var(--dim); transition: width .25s var(--ease), background-color .25s; }
+    .nav__rail a.l:hover, .nav__rail a.l[aria-current] { background: none; color: var(--ink); }
+    .nav__rail a.l:hover::before { width: 22px; background: var(--muted); }
+    .nav__rail a.l[aria-current]::before { width: 28px; background: #ffd54a; }   /* the lamp's yellow, as on the classic rail */
+    .nav__rail a.l span { opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--ease); }
+    .nav__rail a.l[aria-current] span, .nav__rail a.l:focus-visible span, .nav__rail:hover a.l span, .nav__rail:focus-within a.l span { opacity: 1; transform: none; }
+    html.at-foot .nav__rail { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
+  }
+  @media (max-width: 1100px) { .mores { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 900px) {
-    .nav a.l { display: none; }
     .feat, .feat:nth-child(even) { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
     .feat .feat__art { order: -1; }
     .about__top { display: flex; flex-direction: column; gap: 36px; } .portrait { width: min(340px, 82%); align-self: center; }
@@ -328,7 +345,8 @@
   }
   @media (max-width: 560px) {
     .feat__art .canvas, .more__art { overflow: clip; }
-    .brand span { display: none; } .brand { padding-right: 4px; } .nav .nav__cv { padding: 0 13px 0 11px; }
+    .brand span { display: none; } .brand { padding-right: 4px; } .nav .nav__cv { padding: 0 13px 0 11px; } .nav { gap: 4px; } .nav .ucl { gap: 0; padding-right: 6px; }
+    .nav__rail { width: 100%; grid-template-columns: repeat(2, 1fr); }
     .fr { font-size: 12px !important; } .fr.d3 { font-size: 11px !important; }
     .hero__cta .pill { flex: 1 1 auto; }
     .hint { display: none; } .hero__ctrl { margin-top: 20px; }
@@ -375,7 +393,9 @@
     .js .fade { opacity: 1; transform: none; transition: none; }
     .step__art > *, .portrait .tagf, .askcard__sun, .brand .pendant *, .qa div { animation: none; }
     .pill, .more { transition: none; }
+    .nav__rail, .nav__rail a.l, .nav__rail a.l span, .nav__rail a.l::before, .nav__menu span { transition: none; }
   }
+  html.reduce-motion .nav__rail, html.reduce-motion .nav__rail a.l span, html.reduce-motion .nav__rail a.l::before, html.reduce-motion .nav__menu span { transition: none; }
 /* ---------- accessibility & preferences panel + tooltips (tools/s/prefs_css.py) ---------- */
 .prefs { position: fixed; inset: 0; z-index: 120; display: flex; justify-content: flex-end; padding: 12px; background: rgba(15, 16, 19, 0.38); backdrop-filter: blur(2px); animation: prefs-fade 0.2s ease-out; }
 .prefs[hidden] { display: none; }
@@ -480,14 +500,15 @@ html.no-sunny .sunny { display: none !important; }
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="#top" aria-label="Ganeshkumar B, top of page"><svg class="pendant" viewBox="0 0 260 300" width="28" height="32" aria-hidden="true" focusable="false"><defs><linearGradient id="pendantCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc6e"/><stop offset="1" stop-color="#ffeaa8"/></linearGradient></defs><g class="pendant__lamp"><polygon class="pendant__cone" points="92,86 168,86 260,275 0,275" fill="url(#pendantCone)"/><circle class="pendant__bulb" cx="130" cy="86" r="13" fill="#ffd54a"/><path class="pendant__ink" d="M78 84A52 40 0 0 1 182 84Z" fill="#15161a"/><rect class="pendant__ink" x="76" y="82" width="108" height="5" rx="2.5" fill="#15161a"/><path class="pendant__cord" d="M130 2V46" stroke="#15161a" stroke-width="4" stroke-linecap="round"/></g><ellipse class="pendant__pool" cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path class="pendant__g pendant__ink" d="M 142.5 234.6 Q 130.1 230.9 124.1 228.5 Q 118.0 226.0 116.1 224.0 Q 114.1 222.0 114.1 219.6 Q 114.1 217.2 116.0 215.3 Q 117.8 213.5 120.5 212.4 L 120.7 211.6 Q 113.0 213.3 108.4 215.7 Q 103.9 218.0 102.0 221.1 Q 100.0 224.1 100.0 227.9 Q 100.0 232.1 102.9 235.3 Q 105.8 238.4 112.8 241.2 Q 119.8 244.0 132.3 247.4 Q 142.6 250.0 148.2 252.6 Q 153.8 255.3 155.9 258.4 Q 158.1 261.6 158.1 265.4 Q 158.1 271.1 155.0 275.0 Q 151.9 278.9 145.7 281.0 Q 139.5 283.0 130.3 283.0 Q 112.9 283.0 104.6 276.0 Q 96.3 269.0 96.3 257.6 Q 96.3 251.6 101.5 247.1 Q 106.6 242.6 116.6 240.9 L 116.4 239.8 Q 98.9 242.4 91.4 248.1 Q 84.0 253.9 84.0 262.1 Q 84.0 268.5 88.8 273.7 Q 93.6 278.8 103.7 281.7 Q 113.7 284.6 129.3 284.6 Q 149.7 284.6 160.9 277.2 Q 172.1 269.7 172.1 258.0 Q 172.1 252.2 169.6 248.0 Q 167.1 243.8 160.7 240.6 Q 154.3 237.4 142.5 234.6Z M 143.3 151.9 144.6 151.9 Q 146.9 148.2 149.3 145.9 Q 151.6 143.6 154.3 143.6 Q 156.3 143.6 157.8 145.2 Q 159.3 146.9 160.8 149.0 Q 162.3 151.2 164.1 152.8 Q 165.9 154.4 168.5 154.4 Q 172.2 154.4 174.1 152.2 Q 176.0 150.0 176.0 146.3 Q 176.0 141.4 172.6 138.2 Q 169.2 135.0 163.6 135.0 Q 157.2 135.0 152.6 139.3 Q 148.0 143.6 144.1 150.4Z M 165.2 179.3 Q 165.2 170.3 160.6 162.8 Q 155.9 155.3 147.6 150.9 Q 139.2 146.4 127.9 146.4 Q 115.8 146.4 107.0 151.0 Q 98.2 155.6 93.4 163.4 Q 88.7 171.3 88.7 181.2 Q 88.7 190.1 93.5 197.4 Q 98.3 204.7 106.9 209.1 Q 115.5 213.4 126.7 213.4 Q 137.6 213.4 146.3 209.0 Q 155.0 204.6 160.1 196.9 Q 165.2 189.2 165.2 179.3Z M 123.5 148.3 Q 133.5 148.1 139.9 157.2 Q 146.3 166.3 147.2 181.4 Q 148.1 194.8 143.2 202.9 Q 138.2 211.1 129.8 211.4 Q 123.5 211.5 118.4 207.4 Q 113.2 203.2 110.0 195.7 Q 106.8 188.2 106.2 178.4 Q 105.7 169.6 107.8 162.9 Q 109.9 156.2 114.0 152.3 Q 118.1 148.5 123.5 148.3Z" fill="#15161a"/></svg></a>
-  <a class="l" href="#work">Work</a><a class="l" href="#process">Process</a><a class="l" href="#about">About</a><a class="l x" href="#ai">AI</a><a class="l x" href="#gallery">Playground</a>
+  <a class="brand" href="#top" aria-label="ganeshuxcraft.in, top of page"><svg class="pendant" viewBox="0 0 260 300" width="28" height="32" aria-hidden="true" focusable="false"><defs><linearGradient id="pendantCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc6e"/><stop offset="1" stop-color="#ffeaa8"/></linearGradient></defs><g class="pendant__lamp"><polygon class="pendant__cone" points="92,86 168,86 260,275 0,275" fill="url(#pendantCone)"/><circle class="pendant__bulb" cx="130" cy="86" r="13" fill="#ffd54a"/><path class="pendant__ink" d="M78 84A52 40 0 0 1 182 84Z" fill="#15161a"/><rect class="pendant__ink" x="76" y="82" width="108" height="5" rx="2.5" fill="#15161a"/><path class="pendant__cord" d="M130 2V46" stroke="#15161a" stroke-width="4" stroke-linecap="round"/></g><ellipse class="pendant__pool" cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path class="pendant__g pendant__ink" d="M 142.5 234.6 Q 130.1 230.9 124.1 228.5 Q 118.0 226.0 116.1 224.0 Q 114.1 222.0 114.1 219.6 Q 114.1 217.2 116.0 215.3 Q 117.8 213.5 120.5 212.4 L 120.7 211.6 Q 113.0 213.3 108.4 215.7 Q 103.9 218.0 102.0 221.1 Q 100.0 224.1 100.0 227.9 Q 100.0 232.1 102.9 235.3 Q 105.8 238.4 112.8 241.2 Q 119.8 244.0 132.3 247.4 Q 142.6 250.0 148.2 252.6 Q 153.8 255.3 155.9 258.4 Q 158.1 261.6 158.1 265.4 Q 158.1 271.1 155.0 275.0 Q 151.9 278.9 145.7 281.0 Q 139.5 283.0 130.3 283.0 Q 112.9 283.0 104.6 276.0 Q 96.3 269.0 96.3 257.6 Q 96.3 251.6 101.5 247.1 Q 106.6 242.6 116.6 240.9 L 116.4 239.8 Q 98.9 242.4 91.4 248.1 Q 84.0 253.9 84.0 262.1 Q 84.0 268.5 88.8 273.7 Q 93.6 278.8 103.7 281.7 Q 113.7 284.6 129.3 284.6 Q 149.7 284.6 160.9 277.2 Q 172.1 269.7 172.1 258.0 Q 172.1 252.2 169.6 248.0 Q 167.1 243.8 160.7 240.6 Q 154.3 237.4 142.5 234.6Z M 143.3 151.9 144.6 151.9 Q 146.9 148.2 149.3 145.9 Q 151.6 143.6 154.3 143.6 Q 156.3 143.6 157.8 145.2 Q 159.3 146.9 160.8 149.0 Q 162.3 151.2 164.1 152.8 Q 165.9 154.4 168.5 154.4 Q 172.2 154.4 174.1 152.2 Q 176.0 150.0 176.0 146.3 Q 176.0 141.4 172.6 138.2 Q 169.2 135.0 163.6 135.0 Q 157.2 135.0 152.6 139.3 Q 148.0 143.6 144.1 150.4Z M 165.2 179.3 Q 165.2 170.3 160.6 162.8 Q 155.9 155.3 147.6 150.9 Q 139.2 146.4 127.9 146.4 Q 115.8 146.4 107.0 151.0 Q 98.2 155.6 93.4 163.4 Q 88.7 171.3 88.7 181.2 Q 88.7 190.1 93.5 197.4 Q 98.3 204.7 106.9 209.1 Q 115.5 213.4 126.7 213.4 Q 137.6 213.4 146.3 209.0 Q 155.0 204.6 160.1 196.9 Q 165.2 189.2 165.2 179.3Z M 123.5 148.3 Q 133.5 148.1 139.9 157.2 Q 146.3 166.3 147.2 181.4 Q 148.1 194.8 143.2 202.9 Q 138.2 211.1 129.8 211.4 Q 123.5 211.5 118.4 207.4 Q 113.2 203.2 110.0 195.7 Q 106.8 188.2 106.2 178.4 Q 105.7 169.6 107.8 162.9 Q 109.9 156.2 114.0 152.3 Q 118.1 148.5 123.5 148.3Z" fill="#15161a"/></svg><span>ganeshuxcraft.in</span></a>
+  <div class="nav__rail" id="navRail"><a class="l" href="#top"><span>Hey</span></a><a class="l" href="#work"><span>Work</span></a><a class="l" href="#process"><span>Process</span></a><a class="l" href="#about"><span>About</span></a><a class="l" href="#ai"><span>AI</span></a><a class="l" href="#gallery"><span>Playground</span></a><a class="l" href="#contact"><span>Contact</span></a></div>
   <span class="ucl">
     <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="ico sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></button>
     <a class="dsi" href="/classic/" data-design="classic" aria-label="See this page in the classic design" data-tip="Classic design"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9a6.1 6.1 0 1 0 0 12.2c.9 0 1.4-.6 1.4-1.3 0-1-.9-1.3-.9-2.1 0-.8.6-1.3 1.4-1.3h1.6a2.6 2.6 0 0 0 2.6-2.6A6.1 6.1 0 0 0 8 1.9Z"/><circle cx="5" cy="7.2" r=".5"/><circle cx="7.4" cy="4.9" r=".5"/><circle cx="10.5" cy="5.4" r=".5"/></svg></a>
     <button class="theme" id="prefsToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility and preferences" data-tip="Accessibility &amp; preferences"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.3"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.3" r="1.4" fill="currentColor" stroke="none"/><path d="M7 10.2c3.3.9 6.7.9 10 0"/><path d="M12 10.8v3.4l-2.1 4.2M12 14.2l2.1 4.2"/></svg></button>
   </span>
   <a class="pill nav__cv" href="/assets/Ganeshkumar-B-Resume.pdf" download="Ganeshkumar-B-Resume.pdf" aria-label="Download resume (PDF)" data-tip="Download PDF"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Resume</span></a>
+  <button class="nav__menu" id="navMenu" type="button" aria-expanded="false" aria-controls="navRail" aria-label="Sections"><span></span><span></span><span></span></button>
 </nav>
 
 <main id="main">
@@ -1056,6 +1077,17 @@ html.no-sunny .sunny { display: none !important; }
   var links = $$(".nav a.l[href^='#']");
   var navIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; links.forEach(function (a) { if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach(function (s) { navIO.observe(s); });
+  /* the rail steps aside over the footer */
+  var footEl = $(".foot"); if (footEl) new IntersectionObserver(function (es) { document.documentElement.classList.toggle("at-foot", es[0].isIntersecting); }, { rootMargin: "0px 0px -12% 0px" }).observe(footEl);
+  /* below 1400px the sections sit behind the menu button */
+  (function () {
+    var nav = $(".nav"), mb = $("#navMenu"); if (!nav || !mb) return;
+    function setOpen(o) { nav.classList.toggle("is-open", o); mb.setAttribute("aria-expanded", o ? "true" : "false"); }
+    mb.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".nav__rail a")) setOpen(false); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); mb.focus(); } });
+  })();
 
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { startHero(); startPlay(); });
 
