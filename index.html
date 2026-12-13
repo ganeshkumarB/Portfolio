@@ -107,9 +107,12 @@
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line); color: var(--body); }
   .eyebrow b { color: var(--ink); font-weight: 600; white-space: nowrap; } .eyebrow b + span::before { content: "·"; margin-right: 10px; }
   .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22a861; box-shadow: 0 0 0 4px rgba(34, 168, 97, .16); }
-  .hero h1 { margin-top: clamp(22px, 4svh, 40px); font: 650 clamp(44px, min(8vw, 11svh), 112px)/.9 var(--sans); letter-spacing: -.062em; }   /* display size: the headline is the hero */
-  @media (max-height: 760px) and (min-width: 561px) { .hero h1 { font-size: clamp(44px, min(8vw, 9.5svh), 112px); } }
+  .hero h1 { margin-top: clamp(22px, 4svh, 40px); font: 600 clamp(48px, min(9.4vw, 15svh), 136px)/.96 var(--disp); letter-spacing: -.045em; }   /* display size: the headline is the hero */
+  @media (max-height: 760px) and (min-width: 561px) { .hero h1 { font-size: clamp(44px, min(9.4vw, 13svh), 136px); } }
   .hero h1 .acc { color: var(--acc); }
+  .hero h1.toy { pointer-events: auto; user-select: none; -webkit-user-select: none; touch-action: pan-y; }   /* the letters are the toy: they part for the cursor and can be pulled */
+  .hero h1 .ch { display: inline-block; }
+  .hero h1.toy .ch { cursor: grab; } .hero h1 .ch.held { cursor: grabbing; color: var(--acc); } .hero h1 .acc .ch.held { color: var(--ink); }
   .hero__sub { max-width: 34em; margin: clamp(26px, 4.8svh, 48px) auto 0; font-size: 18px; line-height: 1.55; color: var(--body); }
   .hero__cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: clamp(26px, 4.4svh, 44px); }
   .zone { position: absolute; inset: calc(68px + env(safe-area-inset-top)) 0 0; z-index: 2; }   /* starts under the nav, so no piece hides behind it */
@@ -194,6 +197,20 @@
   .more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: calc(var(--group) + var(--head-gap)) 0 20px; }
   .more-head .mono { color: var(--muted); }
   .more > :not(.more__art):not(.go), .step > :not(.step__art) { padding-inline: 14px; } .more__art { border-radius: 14px; }
+  /* more case studies: one row each, as on Classic (pill number, name, one line, arrow; the art peeks on hover) */
+  .crows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .crows li:hover { position: relative; z-index: 2; }
+  .crow { position: relative; display: grid; grid-template-columns: 76px minmax(0, 300px) minmax(0, 1fr) 24px; align-items: center; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .crow:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 8px; }
+  .crow__n { display: inline-flex; align-items: center; gap: 8px; justify-self: start; height: 30px; padding: 0 12px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 12px; color: var(--ink); }
+  .crow__n i { width: 7px; height: 7px; border-radius: 50%; background: #ffd54a; }
+  .crow__name { font: 600 24px/1.2 var(--disp); letter-spacing: -.03em; }
+  .crow__sum { color: var(--body); font-size: 16px; }
+  .crow__go { justify-self: end; width: 20px; height: 20px; color: var(--muted); transition: transform .25s var(--ease), color .2s; } .crow:hover .crow__go { transform: translateX(4px); color: var(--ink); }
+  .crow__peek { position: absolute; right: 64px; top: 50%; width: 260px; padding: 8px; container-type: inline-size; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 30px 50px -30px rgba(15, 16, 19, .45); opacity: 0; transform: translateY(-50%) rotate(-2deg) scale(.94); transition: opacity .25s, transform .35s var(--ease); pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) { .crow:hover .crow__peek, .crow:focus-visible .crow__peek { opacity: 1; transform: translateY(-50%) rotate(-2deg) scale(1); } }
+  @media (max-width: 760px) { .crow { grid-template-columns: 60px minmax(0, 1fr) 20px; row-gap: 4px; column-gap: 16px; padding: 20px 0; } .crow__sum { grid-column: 2; grid-row: 2; font-size: 15px; } .crow__go { grid-row: 1; grid-column: 3; } .crow__name { font-size: 20px; } .crow__peek { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .crow__go, .crow__peek { transition: none; } }
   .mores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .more { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 10px 10px 26px; border-radius: 22px; background: var(--card); box-shadow: var(--sh); text-decoration: none; transition: transform .5s var(--ease), box-shadow .3s; }
   .more:hover { box-shadow: 0 0 0 1px rgba(15, 16, 19, .08), 0 30px 60px -30px rgba(15, 16, 19, .45); }
@@ -536,13 +553,6 @@ html.no-sunny .sunny { display: none !important; }
 <main id="main">
   <section class="hero" id="top" aria-labelledby="heroTitle">
     <canvas class="hero__field" id="heroField" aria-hidden="true"></canvas>
-    <div class="zone" id="zg" aria-hidden="true">
-      <div class="fr fr--type d1" data-l="1" data-x="15" data-y="22" data-px="22" data-py="9"><div class="fr__in"><b class="aa hd">Aa</b><span><i class="sk" style="width:8.5em"></i></span></div></div>
-      <div class="fr fr--bare d2" data-l="2" data-x="18" data-y="72" data-desk="1"><div class="fr__in"><span class="btnp">Primary</span></div></div>
-      <div class="fr fr--queue d1" data-l="1" data-x="85" data-y="20" data-desk="1"><div class="fr__in"><span class="lbl hd">Queue · 3</span><span class="row on"><i></i><i class="sk" style="width:6.0em"></i></span><span class="row"><i></i><i class="sk" style="width:3.5em"></i></span><span class="row"><i></i><i class="sk" style="width:4.5em"></i></span></div></div>
-      <div class="fr  d1" data-l="1" data-x="83" data-y="66" data-desk="1"><div class="fr__in"><span class="lbl"><i class="sk" style="width:3.5em"></i></span><span class="kpis"><b>12K</b><b>2.4%</b><b>86%</b></span></div></div>
-      <div class="fr fr--stat d2" data-l="2" data-phone="1" data-px="24" data-py="90"><div class="fr__in"><b class="big">147</b><span><i class="sk" style="width:7.5em"></i></span></div></div>
-    </div>
     <div class="hero__copy" id="heroCopy">
       <span class="eyebrow mono fade"><b>Ganeshkumar B</b><span>Senior Product Designer · Zoho SalesIQ · Chennai</span></span>
       <h1 id="heroTitle" data-label="Eight years. One product. Its system.">Eight years.<br>One product.<br><span class="acc">Its system.</span></h1>
@@ -551,10 +561,7 @@ html.no-sunny .sunny { display: none !important; }
         <a class="pill" href="#work">See the work <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="pill pill--light" href="mailto:ganesh.rayanbalu@gmail.com">Email me</a>
       </div>
-      <div class="hero__ctrl fade">
-        <span class="hint" id="hint">Everything here floats. Drag a piece, throw it, or</span>
-        <button class="tog" id="heroGrav" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg><span>Turn gravity on</span></button>
-      </div>
+      <div class="hero__ctrl fade"><span class="hint" id="hint">Run your cursor through the headline, or grab a letter and pull it.</span></div>
     </div>
   </section>
 
@@ -568,28 +575,18 @@ html.no-sunny .sunny { display: none !important; }
       <div class="feats">
     <article class="feat" aria-labelledby="ft01">
       <div class="feat__txt">
-        <span class="num mono"><i></i> Design system</span>
-        <h3 id="ft01" class="h3">One system. Every product.</h3>
-        <p>A shared design foundation connecting components, tokens, and code.</p>
-        <p class="meta mono">Design systems lead · Figma · Code Connect</p>
-        <a class="pill" href="case-design-system.html">Read case study <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
-      <a class="feat__art" href="case-design-system.html" tabindex="-1" aria-hidden="true"><div class="canvas canvas--ds"><div class="pc card" style="left:5%;top:7%;width:33%"><b class="aa hd">Aa</b><span class="mut"><i class="sk" style="width:8.5em"></i></span></div><div class="pc card" style="left:42%;top:7%;width:28%"><i class="sw"></i><span class="mut"><i class="sk" style="width:4.5em"></i></span></div><div class="pc bare" style="left:75%;top:11%"><span class="btnp">Primary</span></div><div class="pc card row3" style="left:5%;top:43%;width:90%"><span><em><i class="sk" style="width:4.5em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.0em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.5em"></i></em><b class="btnp sm">Start chat</b></span></div><div class="pc card nums" style="left:5%;top:72%;width:90%"><span><b>147</b><i class="sk" style="width:4.5em"></i></span><span><b>26</b><i class="sk" style="width:5.0em"></i></span><span><b>359</b><i class="sk" style="width:4.0em"></i></span><span><b>3</b><i class="sk" style="width:4.5em"></i></span><span><b>2</b><i class="sk" style="width:3.0em"></i></span></div></div></a>
-    </article>
-    <article class="feat" aria-labelledby="ft02">
-      <div class="feat__txt">
         <span class="num mono"><i></i> Zobot</span>
-        <h3 id="ft02" class="h3">Building conversations, visually.</h3>
+        <h3 id="ft01" class="h3">Building conversations, visually.</h3>
         <p>A visual canvas for creating complex chatbot experiences.</p>
         <p class="meta mono">Sole designer, 2018 · Refined to 2024 · Web app</p>
         <a class="pill" href="case-zobot.html">Read case study <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
       <a class="feat__art" href="case-zobot.html" tabindex="-1" aria-hidden="true"><div class="canvas canvas--bot"><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M43 19 C52 19 51 14.5 61 14.5"/><path d="M43 19 C55 19 49 63.5 61 63.5"/><path d="M24 29 L24 65"/></svg><div class="pc card node" style="left:5%;top:8%;width:40%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="hd">How big is your team?</b><span class="chips"><i><i class="sk" style="width:2.0em"></i></i><i class="on"><i class="sk" style="width:2.5em"></i></i><i><i class="sk" style="width:1.6em"></i></i></span></div><div class="pc card node" style="left:59%;top:7%;width:34%"><span class="lbl"><i class="sk" style="width:3.0em"></i></span><b class="hd">Starter plan</b></div><div class="pc card node" style="left:59%;top:56%;width:34%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="hd">Sales team</b></div><div class="pc card node" style="left:5%;top:63%;width:40%"><span class="lbl"><i class="sk" style="width:3.5em"></i></span><b class="hd">Hi! Need a callback?</b></div></div></a>
     </article>
-    <article class="feat" aria-labelledby="ft03">
+    <article class="feat" aria-labelledby="ft02">
       <div class="feat__txt">
         <span class="num mono"><i></i> Operator Console</span>
-        <h3 id="ft03" class="h3">From chaos to clarity.</h3>
+        <h3 id="ft02" class="h3">From chaos to clarity.</h3>
         <p>Conversations, queues, and visitor context in one focused workspace.</p>
         <p class="meta mono">Product designer · Experience redesign · Web</p>
         <a class="pill" href="case-operator-console.html">Read case study <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -598,12 +595,13 @@ html.no-sunny .sunny { display: none !important; }
     </article>
       </div>
       <div class="more-head"><span class="mono">More case studies</span></div>
-      <div class="mores">
-      <a class="more tilt" href="case-reports.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--chart"><div class="pc card" style="left:7%;top:12%;width:56%;height:76%"><span class="lbl"><i class="sk" style="width:5.5em"></i></span><b class="big">12K</b><span class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:46%"></i><i class="on" style="height:88%"></i><i style="height:64%"></i></span></div><div class="pc card" style="left:68%;top:20%;width:26%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="big">86%</b></div></span></span><b>Reports and analytics</b><span>Seven report groups in one place, each answering one question.</span><span class="go" aria-hidden="true">→</span></a>
-      <a class="more tilt" href="case-brand-configuration.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--brand"><div class="pc card ch" style="left:8%;top:12%;width:60%"><b class="hd">Website</b><span class="tg on"></span></div><div class="pc card ch" style="left:24%;top:40%;width:60%"><b class="hd">Mobile SDK</b><span class="tg on"></span></div><div class="pc card ch" style="left:8%;top:68%;width:60%"><b class="hd">WhatsApp</b><span class="tg"></span></div></span></span><b>Brand configuration</b><span>Admins set up web, SDK and WhatsApp themselves, no developer needed.</span><span class="go" aria-hidden="true">→</span></a>
-      <a class="more tilt" href="case-outbound.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--send"><div class="pc card" style="left:7%;top:12%;width:54%"><span class="lbl"><i class="sk" style="width:4.5em"></i></span><b class="hd">Festival offer</b><span class="mut"><i class="sk" style="width:9.0em"></i></span></div><div class="pc bare" style="left:34%;top:62%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span><b>Outbound campaigns</b><span>Campaigns on WhatsApp, web and mobile, with results in one dashboard.</span><span class="go" aria-hidden="true">→</span></a>
-      <a class="more tilt" href="case-feedback.html"><span class="more__art" aria-hidden="true"><span class="canvas canvas--sm canvas--rate"><div class="pc card" style="left:7%;top:10%;width:70%"><b class="hd">How was the chat?</b><span class="stars">★★★★<span class="stars off">★</span></span></div><div class="pc bare" style="left:34%;top:68%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span><b>Rating and Feedback</b><span>Rating, follow-up replies and surveys in one loop, inside the chat.</span><span class="go" aria-hidden="true">→</span></a>
-      </div>
+      <ul class="crows">
+        <li><a class="crow" href="case-design-system.html"><span class="crow__n mono"><i></i>03</span><b class="crow__name">Design system</b><span class="crow__sum">A shared foundation connecting components, tokens and code.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--ds"><div class="pc card" style="left:5%;top:7%;width:33%"><b class="aa hd">Aa</b><span class="mut"><i class="sk" style="width:8.5em"></i></span></div><div class="pc card" style="left:42%;top:7%;width:28%"><i class="sw"></i><span class="mut"><i class="sk" style="width:4.5em"></i></span></div><div class="pc bare" style="left:75%;top:11%"><span class="btnp">Primary</span></div><div class="pc card row3" style="left:5%;top:43%;width:90%"><span><em><i class="sk" style="width:4.5em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.0em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.5em"></i></em><b class="btnp sm">Start chat</b></span></div><div class="pc card nums" style="left:5%;top:72%;width:90%"><span><b>147</b><i class="sk" style="width:4.5em"></i></span><span><b>26</b><i class="sk" style="width:5.0em"></i></span><span><b>359</b><i class="sk" style="width:4.0em"></i></span><span><b>3</b><i class="sk" style="width:4.5em"></i></span><span><b>2</b><i class="sk" style="width:3.0em"></i></span></div></span></span></a></li>
+        <li><a class="crow" href="case-reports.html"><span class="crow__n mono"><i></i>04</span><b class="crow__name">Reports and analytics</b><span class="crow__sum">Seven report groups in one place, each answering one question.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--chart"><div class="pc card" style="left:7%;top:12%;width:56%;height:76%"><span class="lbl"><i class="sk" style="width:5.5em"></i></span><b class="big">12K</b><span class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:46%"></i><i class="on" style="height:88%"></i><i style="height:64%"></i></span></div><div class="pc card" style="left:68%;top:20%;width:26%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="big">86%</b></div></span></span></a></li>
+        <li><a class="crow" href="case-brand-configuration.html"><span class="crow__n mono"><i></i>05</span><b class="crow__name">Brand configuration</b><span class="crow__sum">Admins set up web, SDK and WhatsApp themselves, no developer needed.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--brand"><div class="pc card ch" style="left:8%;top:12%;width:60%"><b class="hd">Website</b><span class="tg on"></span></div><div class="pc card ch" style="left:24%;top:40%;width:60%"><b class="hd">Mobile SDK</b><span class="tg on"></span></div><div class="pc card ch" style="left:8%;top:68%;width:60%"><b class="hd">WhatsApp</b><span class="tg"></span></div></span></span></a></li>
+        <li><a class="crow" href="case-outbound.html"><span class="crow__n mono"><i></i>06</span><b class="crow__name">Outbound campaigns</b><span class="crow__sum">Campaigns on WhatsApp, web and mobile, with results in one dashboard.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--send"><div class="pc card" style="left:7%;top:12%;width:54%"><span class="lbl"><i class="sk" style="width:4.5em"></i></span><b class="hd">Festival offer</b><span class="mut"><i class="sk" style="width:9.0em"></i></span></div><div class="pc bare" style="left:34%;top:62%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span></a></li>
+        <li><a class="crow" href="case-feedback.html"><span class="crow__n mono"><i></i>07</span><b class="crow__name">Rating and Feedback</b><span class="crow__sum">Rating, follow-up replies and surveys in one loop, inside the chat.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--rate"><div class="pc card" style="left:7%;top:10%;width:70%"><b class="hd">How was the chat?</b><span class="stars">★★★★<span class="stars off">★</span></span></div><div class="pc bare" style="left:34%;top:68%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -1037,27 +1035,51 @@ html.no-sunny .sunny { display: none !important; }
 
   function sunnyFeel(name) { try { if (window.Sunny && Sunny.emote) Sunny.emote(name); } catch (e) {} }
 
-  /* ---------- hero field ---------- */
-  var zg = $("#zg"), frs = $$(".fr", zg), phone = innerWidth < 560;
-  frs.forEach(function (f) { if (phone ? f.dataset.desk : f.dataset.phone) f.style.display = "none"; });   /* four pieces on wide screens, two on phones */
-  function pos(f) { return phone ? { x: +f.dataset.px, y: +f.dataset.py } : { x: +f.dataset.x, y: +f.dataset.y }; }
-  function placeStatic() { var r = zg.getBoundingClientRect(); frs.forEach(function (f) { if (f.style.display === "none") return; var p = pos(f); f.style.transform = "translate3d(" + (p.x / 100 * r.width - f.offsetWidth / 2) + "px," + (p.y / 100 * r.height - f.offsetHeight / 2) + "px,0)"; }); }
-  function showFrags() { frs.forEach(function (f, k) { setTimeout(function () { f.classList.add("on"); }, reduce ? 0 : 900 + k * 70); }); }
-  var hero = null;
-  function startHero() {
-    if (reduce || !M) { placeStatic(); addEventListener("resize", placeStatic); showFrags(); $("#heroGrav").hidden = true; $("#hint").hidden = true; return; }
-    hero = Zone(zg, {
-      sel: ".fr", R: 150, tilt: .5,
-      keep: function () { var c = $("#heroCopy").getBoundingClientRect(); return c; },
-      spawn: function (el, i, w, h, W, H) { var p = pos(el); return { x: p.x / 100 * W + (Math.random() - .5) * 20, y: p.y / 100 * H + (Math.random() - .5) * 20 }; }
+  /* ---------- hero: the headline's letters part for the cursor and can be pulled; they always spring home ---------- */
+  function startLetters() {
+    var h = $("#heroTitle"), hint = $("#hint");
+    if (reduce || !h || !$(".w", h)) { if (hint) hint.hidden = true; return; }
+    if (!fine) hint.textContent = "Drag a letter and let it go.";
+    $$(".w", h).forEach(function (w) { var t = w.textContent; w.textContent = ""; t.split("").forEach(function (c) { var ch = document.createElement("span"); ch.className = "ch"; ch.textContent = c; w.appendChild(ch); }); });
+    h.classList.add("toy");
+    var L = $$(".ch", h).map(function (el) { var b = { el: el, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, cx: 0, cy: 0, held: false }; el._b = b; return b; });
+    var top = $("#top"), px = -1e4, py = -1e4, R = 110, run = false, vis = true, ready = false;
+    function measure() { var H = h.getBoundingClientRect(); L.forEach(function (b) { var r = b.el.getBoundingClientRect(); b.cx = r.left + r.width / 2 - H.left - b.x; b.cy = r.top + r.height / 2 - H.top - b.y; }); R = Math.max(70, Math.min(130, H.height / 3)); }
+    setTimeout(function () { measure(); ready = true; }, 1700);   /* after the words have risen in */
+    addEventListener("resize", function () { if (ready) measure(); });
+    function calm() { return document.documentElement.classList.contains("reduce-motion"); }
+    function wake() { if (!run && vis && !calm()) { run = true; requestAnimationFrame(step); } }
+    function step() {
+      if (calm()) { L.forEach(function (b) { b.x = b.y = b.a = b.vx = b.vy = b.va = 0; b.el.style.transform = ""; }); run = false; return; }
+      var busy = false;
+      L.forEach(function (b) {
+        if (!b.held) {
+          var fx = -b.x * .07, fy = -b.y * .07;
+          if (ready) { var dx = b.cx + b.x - px, dy = b.cy + b.y - py, d = Math.hypot(dx, dy); if (d < R) { var f = (1 - d / R) * 5; fx += dx / (d || 1) * f; fy += dy / (d || 1) * f; b.va += (dx > 0 ? 1 : -1) * f * .5; } }
+          b.vx = (b.vx + fx) * .8; b.vy = (b.vy + fy) * .8; b.x += b.vx; b.y += b.vy; b.va = (b.va - b.a * .08) * .8; b.a += b.va;
+          if (Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.a) + Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.va) < .06) { b.x = b.y = b.a = b.vx = b.vy = b.va = 0; } else busy = true;
+        } else busy = true;
+        b.el.style.transform = b.x || b.y || b.a ? "translate(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px) rotate(" + b.a.toFixed(1) + "deg)" : "";
+      });
+      var near = px > -R && py > -R && px < h.offsetWidth + R && py < h.offsetHeight + R;
+      if ((busy || near) && vis) requestAnimationFrame(step); else run = false;
+    }
+    top.addEventListener("pointermove", function (e) { var H = h.getBoundingClientRect(); px = e.clientX - H.left; py = e.clientY - H.top; wake(); });
+    top.addEventListener("pointerleave", function () { px = py = -1e4; });
+    function away(e) { if (!e || e.pointerType !== "mouse") { px = py = -1e4; wake(); } }   /* a finger that lifts, or a scroll, takes the "cursor" away so the letters go home */
+    top.addEventListener("pointerup", away); top.addEventListener("pointercancel", away); addEventListener("scroll", function () { if (px > -1e4) { px = py = -1e4; wake(); } }, { passive: true });
+    h.addEventListener("pointerdown", function (e) {
+      var el = e.target.closest(".ch"); if (!el || (e.pointerType === "mouse" && e.button !== 0)) return;
+      var b = el._b, sx = e.clientX, sy = e.clientY;
+      if (e.pointerType === "mouse") e.preventDefault();
+      try { el.setPointerCapture(e.pointerId); } catch (er) {}
+      b.held = true; el.classList.add("held"); wake();
+      function mv(ev) { var dx = ev.clientX - sx, dy = ev.clientY - sy, d = Math.hypot(dx, dy) || 1, k = 160 * Math.tanh(d / 160) / d; b.x = dx * k; b.y = dy * k; b.a = dx * k * .25; }
+      function up() { b.held = false; el.classList.remove("held"); b.vx = -b.x * .2; b.vy = -b.y * .2; el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); wake(); }
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     });
-    showFrags();
-    $("#heroGrav").addEventListener("click", function () {
-      var on = this.getAttribute("aria-pressed") !== "true";
-      this.setAttribute("aria-pressed", String(on)); $("span", this).textContent = on ? "Back to zero-g" : "Turn gravity on"; $("#hint").classList.toggle("off", on);
-      live.textContent = on ? "Gravity on: the pieces fall." : "Zero gravity: the pieces float again.";
-      hero.setGravity(on); sunnyFeel(on ? "surprised" : "happy");
-    });
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting && !document.hidden; if (vis) wake(); }).observe(top);
+    document.addEventListener("visibilitychange", function () { vis = !document.hidden && top.getBoundingClientRect().bottom > 0; });
   }
 
   /* ---------- playground field ---------- */
@@ -1125,7 +1147,7 @@ html.no-sunny .sunny { display: none !important; }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); mb.focus(); } });
   })();
 
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { startHero(); startPlay(); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { startLetters(); startPlay(); });
 
   /* smooth scroll: Lenis, the same engine the live site uses */
   addEventListener("load", function () {
