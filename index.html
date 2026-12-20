@@ -482,6 +482,77 @@
     .nav__rail, .nav__rail a.l, .nav__rail a.l span, .nav__rail a.l::before, .nav__menu span { transition: none; }
   }
   html.reduce-motion .nav__rail, html.reduce-motion .nav__rail a.l span, html.reduce-motion .nav__rail a.l::before, html.reduce-motion .nav__menu span { transition: none; }
+  /* ---------- first-visit tour: a bento map of the site, shown once (localStorage "onboard:seen"); Skip / Esc / Enter close it,
+     every tile goes to its place, the settings tile drives the real preferences. Reopened from "Site tour" in the footer. ---------- */
+  .onb { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 48px 24px 24px; background: color-mix(in srgb, var(--bg) 55%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); overflow: auto; overscroll-behavior: contain; }
+  .onb[hidden] { display: none; }
+  .onb__in { width: min(1120px, 100%); }
+  .onb__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+  .onb__head h2 { margin-top: 10px; font: 600 clamp(26px, 3vw, 40px)/1.05 var(--disp); letter-spacing: -.04em; }
+  .onb__skip { min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--muted); font: 400 14px/1 var(--sans); cursor: pointer; }
+  .onb__skip:hover { color: var(--ink); background: var(--soft); }
+  .onb kbd { margin-left: 6px; font: 500 11px/1 var(--mono); opacity: .7; }
+  .onb__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 12px; }
+  .onb__t { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: var(--sh); overflow: hidden; text-decoration: none; animation: onbIn .6s var(--ease) both; animation-delay: calc(var(--i) * 60ms + 100ms); }
+  @keyframes onbIn { from { opacity: 0; translate: 0 14px; } }
+  a.onb__t { transition: transform .3s var(--ease); } a.onb__t:hover { transform: translateY(-3px); }
+  .onb__t .mono { color: var(--muted); }
+  .onb__t h3 { font: 600 22px/1.12 var(--disp); letter-spacing: -.035em; }
+  .onb__t p { max-width: 40ch; color: var(--body); font-size: 14.5px; }
+  .onb__go { position: absolute; right: 18px; top: 18px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); transition: transform .3s var(--ease); }
+  .onb__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  a.onb__t:hover .onb__go { transform: rotate(-45deg); }
+  .onb__hi { grid-column: span 5; grid-row: span 2; justify-content: space-between; } .onb__work { grid-column: span 7; } .onb__sun { grid-column: span 4; } .onb__prod { grid-column: span 3; }
+  .onb__prefs { grid-column: span 5; } .onb__ed { grid-column: span 4; } .onb__cv { grid-column: span 3; }
+  .onb__hi h3 { font-size: clamp(34px, 3.6vw, 52px); line-height: .98; letter-spacing: -.045em; }
+  .onb__me { display: flex; align-items: center; gap: 14px; }
+  .onb__me img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .onb__me b { display: block; font-size: 15px; } .onb__me span { font-size: 13px; color: var(--muted); }
+  .onb__cases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .onb__cases span { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 99px; background: var(--soft); font-size: 13px; }
+  .onb__cases i { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--dim)); }
+  .onb__sunart { position: absolute; right: -24px; bottom: -24px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ffe27a, #ffc21a); box-shadow: 0 0 0 14px rgba(255, 213, 74, .18), 0 0 0 30px rgba(255, 213, 74, .08); }
+  .onb__pup { position: absolute; right: 70px; bottom: 6px; width: 64px; }
+  .onb__sun p { position: relative; z-index: 1; max-width: 58%; }
+  .onb__ask { position: relative; z-index: 1; display: inline-flex; align-items: center; align-self: flex-start; height: 34px; margin-top: auto; padding: 0 14px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; }
+  .onb__looks { display: flex; gap: 6px; margin-top: auto; }
+  .onb__looks span { flex: 1; height: 34px; border-radius: 9px; background: var(--soft); }
+  .onb__looks span:nth-child(1) { border-radius: 99px; background: var(--btn); } .onb__looks span:nth-child(2) { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); } .onb__looks span:nth-child(3) { background: #ffd54a; box-shadow: inset 0 0 0 2px #111; }
+  .onb__ctl { display: grid; gap: 10px; margin-top: auto; }
+  .onb__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+  .onb__seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--soft); }
+  .onb__seg button { min-width: 44px; height: 32px; padding: 0 12px; border: 0; border-radius: 99px; background: none; color: var(--muted); font: 400 13px/1 var(--sans); cursor: pointer; }
+  .onb__seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+  .onb__sw { position: relative; width: 46px; height: 26px; border: 0; border-radius: 99px; background: var(--dim); cursor: pointer; transition: background-color .3s; }
+  .onb__sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s var(--ease); }
+  .onb__sw[aria-checked="true"] { background: var(--btn); } .onb__sw[aria-checked="true"]::after { transform: translateX(20px); }
+  .onb__note { color: var(--muted) !important; font-size: 13px !important; }
+  .onb__eds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+  .onb__eds > * { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); font: 600 13px/1.2 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
+  .onb__eds [aria-current] { box-shadow: inset 0 0 0 2px var(--acc); }
+  .onb__eds i { display: block; width: 100%; height: 38px; border-radius: 8px; }
+  .onb__st i { background: radial-gradient(circle, var(--dotc) 1px, transparent 1.4px) 0 0 / 8px 8px, var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .onb__cl i { background: linear-gradient(#ffe8a3 0 55%, #7fb2d9 55%); }
+  .onb__links { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .onb__links a { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--soft); font-size: 13.5px; font-weight: 500; text-decoration: none; }
+  .onb__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+  .onb__foot small { color: var(--muted); font-size: 13px; }
+  .onb__enter { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--btn); color: #fff; font: 600 15px/1 var(--sans); cursor: pointer; transition: transform .2s var(--ease); }
+  .onb__enter:hover { transform: translateY(-2px); } .onb__enter:active { transform: scale(.97); }
+  html.onb-open, html.onb-open body { overflow: hidden; }
+  .reduce-motion .onb__t { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .onb__t { animation: none; } }
+  @media (max-width: 900px) {
+    .onb__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .onb__hi, .onb__work, .onb__prefs { grid-column: span 2; } .onb__hi { grid-row: auto; min-height: 280px; }
+    .onb__sun, .onb__prod, .onb__ed, .onb__cv { grid-column: span 1; }
+  }
+  @media (max-width: 560px) {
+    .onb { place-items: start center; padding: calc(20px + env(safe-area-inset-top)) 14px 0; }
+    .onb__grid { grid-template-columns: 1fr; } .onb__grid > * { grid-column: auto; }
+    .onb__foot { position: sticky; bottom: 0; margin: 14px -14px 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .onb__foot small, .onb kbd { display: none; } .onb__enter { flex: 1; }
+  }
 /* ---------- accessibility & preferences panel + tooltips (tools/s/prefs_css.py) ---------- */
 .prefs { position: fixed; inset: 0; z-index: 120; display: flex; justify-content: flex-end; padding: 12px; background: rgba(15, 16, 19, 0.38); backdrop-filter: blur(2px); animation: prefs-fade 0.2s ease-out; }
 .prefs[hidden] { display: none; }
@@ -813,7 +884,7 @@ html.no-sunny .sunny { display: none !important; }
         <p class="foot__meta"><span class="foot__live">Replies within a day</span><span>Chennai, India, on IST</span></p>
       </div>
       <nav class="foot__cols" aria-label="Footer">
-        <div><h3 class="foot__k mono">Site</h3><ul><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#ai">AI</a></li><li><a href="#gallery">Playground</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div><h3 class="foot__k mono">Site</h3><ul><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#ai">AI</a></li><li><a href="#gallery">Playground</a></li><li><a href="#contact">Contact</a></li><li><a href="#tour" data-onb-open>Site tour</a></li></ul></div>
         <div><h3 class="foot__k mono">More</h3><ul><li><a href="/assets/Ganeshkumar-B-Resume.pdf">Resume (PDF)</a></li><li><a href="hire.html">Hiring me?</a></li><li><a href="how-this-site-was-built.html">How this site was built</a></li><li><a href="/design-system.html">Design system</a></li><li><a href="https://gallery.ganeshuxcraft.in/" rel="noopener">UI Gallery</a></li></ul></div>
         <div><h3 class="foot__k mono">Follow</h3><ul><li><a href="https://www.linkedin.com/in/ganeshkumarb1997/" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/ganeshrayanbalu" rel="noopener">Behance</a></li><li><a href="https://dribbble.com/GaneshRayanbalu" rel="noopener">Dribbble</a></li><li><a href="https://www.instagram.com/rayanuxvibes/" rel="noopener">Instagram</a></li></ul></div>
       </nav>
@@ -837,6 +908,96 @@ html.no-sunny .sunny { display: none !important; }
 <script src="/assets/sunny/knowledge.js"></script>
 <script src="/assets/sunny/sunny-ai.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden>
+  <div class="onb__in">
+    <div class="onb__head">
+      <div><span class="mono">Welcome · a 20-second tour</span><h2 id="onbTitle">Here's what's inside.</h2></div>
+      <button class="onb__skip" type="button" data-onb-close>Skip <kbd>Esc</kbd></button>
+    </div>
+    <div class="onb__grid">
+      <div class="onb__t onb__hi" style="--i:0">
+        <span class="mono">Hey</span>
+        <h3>Eight years. One product. Its system.</h3>
+        <p>Zoho SalesIQ, intern to senior. I lead its product design and own its design system.</p>
+        <div class="onb__me"><img src="/assets/img/portrait.webp" alt="" width="56" height="56"><div><b>Ganeshkumar B</b><span>Senior Product Designer · Chennai</span></div></div>
+      </div>
+      <a class="onb__t onb__work" href="#work" data-onb-close style="--i:1"><span class="onb__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        <span class="mono">The work</span><h3>Problems I have solved.</h3><p>Seven case studies from Zoho SalesIQ, starting with two featured ones.</p>
+        <span class="onb__cases"><span style="--c:#3fb383"><i></i>Zobot</span><span style="--c:#f08a5d"><i></i>Operator Console</span><span style="--c:#8d86f0"><i></i>Design system</span><span>+4 more</span></span>
+      </a>
+      <a class="onb__t onb__sun" href="meet-sunny.html" data-onb-ask style="--i:2"><span class="onb__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        <span class="mono">Meet Sunny</span><h3>Curious? Ask Sunny.</h3><p>Sunny answers questions about the work. Puppy just tags along.</p>
+        <span class="onb__sunart" aria-hidden="true"></span><img class="onb__pup" src="/assets/img/puppy.svg" alt="" aria-hidden="true">
+        <span class="onb__ask">Ask Sunny anything</span>
+      </a>
+      <a class="onb__t onb__prod" href="https://gallery.ganeshuxcraft.in/" style="--i:3"><span class="onb__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4"/></svg></span>
+        <span class="mono">Products</span><h3>UI Gallery</h3><p>Copy-paste UI styles I build on the side.</p>
+        <span class="onb__looks" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      </a>
+      <div class="onb__t onb__prefs" style="--i:4">
+        <span class="mono">Make it yours</span><h3>Read it your way.</h3>
+        <div class="onb__ctl">
+          <div class="onb__row"><span>Theme</span><div class="onb__seg" role="group" aria-label="Theme" data-onb-pref="theme"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button><button type="button" data-v="system">System</button></div></div>
+          <div class="onb__row"><span>Text size</span><div class="onb__seg" role="group" aria-label="Text size" data-onb-pref="pref:text"><button type="button" data-v="normal" aria-label="Small">A−</button><button type="button" data-v="large">Default</button><button type="button" data-v="larger" aria-label="Large">A+</button></div></div>
+          <div class="onb__row"><span id="onbRm">Reduce motion</span><button class="onb__sw" type="button" role="switch" aria-checked="false" aria-labelledby="onbRm" data-onb-motion></button></div>
+        </div>
+        <p class="onb__note">Change these any time from the accessibility button.</p>
+      </div>
+      <div class="onb__t onb__ed" style="--i:5">
+        <span class="mono">Two designs</span><h3>Same site, your pick.</h3>
+        <div class="onb__eds"><button type="button" class="onb__st" aria-current="true" data-onb-close><i></i>Studio</button><a class="onb__cl" href="/classic/"><i></i>Classic</a></div>
+      </div>
+      <div class="onb__t onb__cv" style="--i:6">
+        <span class="mono">Hiring?</span><h3>The short version.</h3>
+        <div class="onb__links"><a href="/assets/Ganeshkumar-B-Resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a><a href="hire.html">Quick answers <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+    <div class="onb__foot"><small>Shown once. Open it again from "Site tour" in the footer.</small><button class="onb__enter" type="button" data-onb-close>Enter the site <kbd>↵</kbd></button></div>
+  </div>
+</div>
+<script>
+/* first-visit tour: shown once, never over a deep link (#work …) or to automated browsers */
+(function () {
+  var ob = document.getElementById("onb"); if (!ob) return;
+  var root = document.documentElement, last = null;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function $$(s) { return Array.prototype.slice.call(ob.querySelectorAll(s)); }
+  function sync() {
+    var P = window.Prefs && window.Prefs.get;
+    $$("[data-onb-pref]").forEach(function (g) {
+      var k = g.getAttribute("data-onb-pref"), v = P ? (k === "theme" ? P.theme() : P.text()) : ls(k);
+      g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+    });
+    var m = ob.querySelector("[data-onb-motion]"); m.setAttribute("aria-checked", String(P ? P.motion() === "reduce" : ls("pref:motion") === "reduce"));
+  }
+  function changed() { if (window.Prefs) window.Prefs.changed(); sync(); }
+  function open() {
+    last = document.activeElement; sync(); ob.hidden = false; root.classList.add("onb-open");
+    if (window.pmLenis && window.pmLenis.stop) window.pmLenis.stop();
+    ls("onboard:seen", "1"); ob.querySelector(".onb__enter").focus();
+  }
+  function close() {
+    if (ob.hidden) return; ob.hidden = true; root.classList.remove("onb-open");
+    if (window.pmLenis && window.pmLenis.start) window.pmLenis.start();
+    if (last && last.focus && last !== document.body) last.focus();
+  }
+  $$("[data-onb-close]").forEach(function (b) { b.addEventListener("click", close); });
+  ob.addEventListener("click", function (e) { if (e.target === ob) close(); });
+  var ask = ob.querySelector("[data-onb-ask]");
+  ask.addEventListener("click", function (e) { if (!window.SunnyAsk) return; e.preventDefault(); close(); setTimeout(function () { window.SunnyAsk.open(); }, 80); });
+  $$("[data-onb-pref] button").forEach(function (b) { b.addEventListener("click", function () { ls(b.parentNode.getAttribute("data-onb-pref"), b.getAttribute("data-v")); changed(); }); });
+  ob.querySelector("[data-onb-motion]").addEventListener("click", function () { ls("pref:motion", this.getAttribute("aria-checked") === "true" ? "auto" : "reduce"); changed(); });
+  document.addEventListener("keydown", function (e) {
+    if (ob.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab") { var f = $$("a[href], button"); var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-onb-open]"); if (t) { e.preventDefault(); open(); } });
+  var q = location.search;
+  if (/[?&]tour\b/.test(q) || location.hash === "#tour") { if (location.hash === "#tour") history.replaceState(null, "", location.pathname + q); open(); }
+  else if (!ls("onboard:seen") && !location.hash && !navigator.webdriver) open();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script>
 (function () {
