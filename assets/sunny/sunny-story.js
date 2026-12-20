@@ -30,7 +30,10 @@
      same ?weather= test names, so the two never disagree. Set up before the early returns below, which skip the film but not this. */
   win.SunnyWeather = {
     test: function () { var ow = qs.get("weather"); if (!ow) return undefined; return ow === "offline" ? null : synth(ow); },
-    climate: function (rec) { return climateOf(rec, "midday"); }
+    climate: function (rec) { return climateOf(rec, "midday"); },
+    /* Portfolio Motion edit: the film does not run in this edition, so the hero asks for the reading (one request, kept as "sunny:wx") */
+    read: function () { if (!WX) WX = { done: false, src: "time", loc: "none", rec: null, err: null, fetchedAt: 0, pending: null, last: null };
+      if (!win.fetch || navigator.onLine === false) return Promise.reject(new Error("offline")); return getWeather(); }
   };
   if (win.__pmLoader) return; /* Portfolio Motion edit: the loading screen is assets/loader/loader.js now */
   var force = qs.has("story");
