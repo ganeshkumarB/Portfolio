@@ -27,6 +27,9 @@
   var finePointer = global.matchMedia && global.matchMedia("(pointer: fine)").matches;
   var INK = "#111111", SUN = "#FFC93C", DEEP = "#F2AE2E";
   var SELF = (document.currentScript && document.currentScript.src) || "sunny.js"; /* to find puppy.js next to this file */
+  /* Another site can host Sunny (UI Gallery does) by setting window.SUNNY_SITE before this script:
+     { page, quips, hello, endLine }. Without it, everything below is the portfolio's own. */
+  var SITE = global.SUNNY_SITE || {};
 
   /* ---------- Art ---------- */
   function art() {
@@ -129,6 +132,7 @@
     "Between you and me, the Zobot case is the good one.", "Did you know every button here is Code Connected?",
     "Hold on, stretching.", "I could do this all day. I literally do.", "Press A if you have a question. I know things."
   ];
+  if (SITE.quips && SITE.quips.length) QUIPS = SITE.quips;
   /* a few lines that only fit a mood */
   var MOOD_QUIPS = {
     curious: ["Ooh. What's this bit?", "I'm reading along. Slowly.", "Hm. Interesting choice."],
@@ -657,7 +661,7 @@
   function helloLine() {
     var h = new Date().getHours();
     var tod = h >= 5 && h < 12 ? "Good morning ☀ " : h >= 12 && h < 17 ? "Afternoon. " : h >= 17 && h < 21 ? "Golden hour, my favourite. " : "Late one? Me too. ";
-    return tod + (isCase ? caseLine() : "I'm Sunny. I'll keep you company.");
+    return tod + (isCase ? caseLine() : SITE.hello || "I'm Sunny. I'll keep you company.");
   }
   var welcomed = false, welcomedAt = 0, welcomeWaiting = false;
   /* Portfolio Motion edit: the companions stay quiet (no hello, no lines, no ambient acts) until the visitor has seen
@@ -735,6 +739,7 @@
 
   /* ---------- Context: which page, which section, is the visitor reading ---------- */
   function pageInfo() {
+    if (SITE.page) { ctx.page = SITE.page; return; }
     var p = location.pathname, m = p.match(/case-([a-z-]+)\.html/);
     if (m) { ctx.page = "case"; ctx.project = m[1]; return; }
     if (/\/(index\.html)?$/.test(p)) { ctx.page = "home"; return; }
@@ -970,7 +975,7 @@
       ctx.atBottom = y + global.innerHeight >= document.documentElement.scrollHeight - 40;
       if (ctx.atBottom && !bottomSaid) {
         bottomSaid = true; setMood("proud", 20000); emit("end");
-        if (act("dance", PRI.event)) { cue("ding"); if (global.innerWidth >= 768) say(isCase ? "End of the case! Next one's right there →" : "You made it to the end! Say hi to Ganesh."); } /* edit: no bubble on phones */
+        if (act("dance", PRI.event)) { cue("ding"); if (global.innerWidth >= 768) say(isCase ? "End of the case! Next one's right there →" : SITE.endLine || "You made it to the end! Say hi to Ganesh."); } /* edit: no bubble on phones */
       }
       if (!ctx.atBottom && ctx.atTop) bottomSaid = false;
     }, { passive: true });

@@ -15,7 +15,10 @@
   var K = global.SUNNY_KNOWLEDGE;
   if (!K) { if (global.console) console.warn("Ask Sunny: ai/knowledge.js did not load, the panel is off."); return; }
   var MAIL = K.mail;
-  var isHome = /\/(index\.html)?$/.test(location.pathname) || location.pathname === "/";
+  /* Hosted on another site (UI Gallery sets window.SUNNY_SITE = { page: "gallery", ... }): every portfolio link opens
+     on the live portfolio, and questions about that site are answered first. */
+  var SITE = global.SUNNY_SITE || {}, AWAY = !!SITE.page, ON_GALLERY = SITE.page === "gallery";
+  var isHome = !AWAY && (/\/(index\.html)?$/.test(location.pathname) || location.pathname === "/");
   var home = isHome ? "" : "index.html";
   var HIM = K.profile.shortName;
 
@@ -41,12 +44,15 @@
     if (typeof h !== "string") return null;
     h = h.trim();
     if (/^mailto:/.test(h)) return h.indexOf("mailto:" + MAIL) === 0 ? h : null;
+    var gm = h.match(/^https:\/\/gallery\.ganeshuxcraft\.in\/(.*)$/); /* UI Gallery: absolute here, root-relative on the gallery itself */
+    if (gm) return ON_GALLERY ? "/" + gm[1] : h;
     var hash = "", path = h;
     var i = h.indexOf("#"); if (i > -1) { hash = h.slice(i); path = h.slice(0, i); }
     path = path.replace(/^\//, "").replace(/^index\.html$/, "index.html");
     /* Portfolio Motion edit: this page is a one-page edition. Home sections that exist here stay in-page (the live "story" is "about" here);
        everything else opens on the live site. */
     var LIVE = "https://ganeshuxcraft.in/", HERE = { story: "about" };
+    if (AWAY && (path === "" || path === "index.html")) return LIVE + hash;
     if (path === "" || path === "index.html") {
       var id = hash.slice(1); id = HERE[id] || id;
       if (!hash || (id && document.getElementById(id))) return hash ? "#" + id : "#top";
@@ -116,12 +122,108 @@
   }
 
   /* fixed answers about Ganesh, the site and Sunny; keys are words to match */
+  /* ---------- UI Gallery: facts from the gallery's own build (sunny.json) ----------
+     K.gallery is the snapshot baked into knowledge.js (portfolio-motion tools/sync_gallery.py). The live file is read
+     once per tab, when the Ask panel first opens, so a new gallery release reaches Sunny on the portfolio without a
+     portfolio deploy. Nothing is sent; a failed fetch keeps the snapshot. The gallery's own build writes its current
+     facts into its copy of knowledge.js, so it sets SUNNY_SITE.factsUrl = null and never fetches. */
+  var GALLERY_URL = "https://gallery.ganeshuxcraft.in/", FACTS_URL = "factsUrl" in SITE ? SITE.factsUrl : GALLERY_URL + "sunny.json", factsAsked = false;
+  function useFacts(d) { if (d && d.schema === 1 && d.counts && d.version && d.groups) { K.gallery = d; return true; } return false; }
+  try { var cached = sessionStorage.getItem("sunny:gallery"); if (cached) useFacts(JSON.parse(cached)); } catch (e) { /* ignore */ }
+  function refreshGallery() {
+    if (factsAsked || !FACTS_URL || !global.fetch) return;
+    factsAsked = true;
+    fetch(FACTS_URL, { credentials: "omit", cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (useFacts(d)) { try { sessionStorage.setItem("sunny:gallery", JSON.stringify(d)); } catch (e) { /* ignore */ } }
+    }).catch(function () { /* keep the snapshot */ });
+  }
+  function num(n) { return Number(n).toLocaleString("en-US"); }
+  function gUrl(path) { return GALLERY_URL + (path || ""); }
+  function feature(name) { var G = K.gallery; for (var i = 0; i < G.features.length; i++) if (G.features[i].name === name) return G.features[i]; return null; }
+  function dateText(iso) {
+    if (!iso) return "";
+    var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return iso;
+    return +m[3] + " " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+m[2] - 1] + " " + m[1];
+  }
+  function clip(t, n) { t = String(t); if (t.length <= n) return t; var c = t.slice(0, n); var stop = c.lastIndexOf(". "); return (stop > n * 0.5 ? c.slice(0, stop + 1) : c.replace(/\s+\S*$/, "") + "…"); }
+  /* a component named in the question, by its name or a part of it: "button styles", "how many toggles", "date picker" */
+  function componentIn(n) {
+    var G = K.gallery, best = null, at = -1, len = 0;
+    G.components.forEach(function (c) {
+      c.name.toLowerCase().split(/ & /).forEach(function (part) {
+        var one = part.replace(/(x|ch|sh)es$/, "$1").replace(/([^s])s$/, "$1");
+        [part, one].forEach(function (k) {
+          var i = (" " + n + " ").indexOf(" " + k + " "); if (i < 0) i = (" " + n + " ").indexOf(" " + k + "s ");
+          if (i > -1 && (at < 0 || i < at || (i === at && k.length > len))) { best = c; at = i; len = k.length; }
+        });
+      });
+    });
+    return best;
+  }
+  var GQ = { what: "What is UI Gallery?", fresh: "What's new in UI Gallery?", figma: "How do I use a style in Figma?", code: "Can I copy a style as React or Vue?", list: "Which components are in it?", sets: "What are the Spotlight and Creative sets?", who: "Who made UI Gallery?" };
+  function gAns(text, actions, follow, topic) { last = { project: null, field: null, list: null, topic: "g-" + topic }; return reply(text, actions, follow, { entry: "g-" + topic }); }
+  function galleryAnswer(n) {
+    var G = K.gallery; if (!G) return null;
+    var named = /\b(ui gallery|component gallery|the gallery|gallery ganeshuxcraft|copy paste ui|copy-paste ui)\b/.test(n) || /\bui ?gallery\b/.test(n);
+    if (!named && !ON_GALLERY) return null;
+    var C = G.counts, open = A(gUrl(), "Open UI Gallery"), chl = A(gUrl("changelog/"), "Changelog");
+    var comp = componentIn(n);
+    if (/new|latest|release|version|changelog|update|recent|added|lately/.test(n)) {
+      var rel = G.latest.length ? clip(G.latest[0].text, 220) + (G.latest.length > 1 ? " And " + (G.latest.length - 1) + " more " + (G.latest.length > 2 ? "changes" : "change") + " in the changelog." : "") : "";
+      var before = G.releases.slice(1, 3).map(function (r) { return r.version + " " + r.title; }).join(", ");
+      return gAns("UI Gallery " + G.version + (G.released ? ", released " + dateText(G.released) : "") + ": " + G.releaseTitle + ". " + rel + (before ? " Before that: " + before + "." : ""), [chl, open], [GQ.list, GQ.figma, GQ.what], "new");
+    }
+    if (comp && !/figma|react|vue|svelte|angular|token|icon|template/.test(n)) {
+      var f = feature("Copy code");
+      return gAns(comp.name + ": " + num(comp.styles) + " styles in UI Gallery. " + (f ? f.what : ""), [A(gUrl(comp.path), comp.name), open], [GQ.figma, GQ.code, GQ.fresh], "comp");
+    }
+    if (/how many|number of|count|styles|components|size|big|large/.test(n) && !/which|list|what components|kinds/.test(n)) {
+      return gAns(num(C.styles) + " styles across " + num(C.components) + " components in " + C.groups + " groups, as of version " + G.version + ". " + num(C.looks) + " are looks with every state; the rest are patterns and the Creative and Spotlight sets. Plus " + num(C.icons) + " icons in " + C.iconStyles + " styles and " + C.templates + " page templates.", [open], [GQ.list, GQ.sets, GQ.fresh], "count");
+    }
+    if (/which components|what components|list|groups|categories|kinds|what('s| is) (in|inside)|what does it have|what can i find/.test(n)) {
+      return gAns(G.groups.map(function (g) { return g.name + " (" + g.components.length + "): " + g.components.join(", "); }).join(". ") + ".", [open], [GQ.sets, GQ.figma, GQ.fresh], "list");
+    }
+    var pickF = /figma|plugin|variables/.test(n) ? "Figma" : /react|vue|svelte|angular|web component|framework|jsx|copy|paste|use (a|the|this) style|how (do|can) i use|install|npm|code/.test(n) ? "Copy code"
+      : /token|tailwind/.test(n) ? "Design tokens" : /icon/.test(n) ? "Icons" : /template/.test(n) ? "Page templates" : /kit|zip|download/.test(n) ? "The kit"
+      : /theme|accent|density|dark mode|light mode|corners|colou?r blind|vision/.test(n) ? "Theme panel" : /collection|star|favou?rite|save/.test(n) ? "Your collection"
+      : /quiz|which component (fits|should)|choose a component/.test(n) ? "Which component fits?" : null;
+    if (pickF) {
+      var ft = feature(pickF);
+      if (ft && pickF === "Theme panel") {
+        var r0 = gAns(ft.what, ON_GALLERY ? [] : [open], [GQ.figma, GQ.fresh], "f-theme");
+        if (ON_GALLERY && document.querySelector("[data-tp-open]")) { r0.text += " Opening it for you."; r0.do = "tp"; }
+        return r0;
+      }
+      if (ft) {
+        var extra = pickF === "Copy code" ? " Formats: " + G.frameworks.join(", ") + "." : "";
+        return gAns(ft.what + extra, [A(gUrl(ft.path), pickF === "Copy code" ? "Browse components" : ft.name), open], pickF === "Figma" ? [GQ.code, GQ.fresh] : [GQ.figma, GQ.fresh], "f-" + pickF.toLowerCase().replace(/\W+/g, "-"));
+      }
+    }
+    if (/spotlight|creative|sets?\b|pattern/.test(n)) {
+      return gAns(G.sets.map(function (x) { return x.name + ": " + num(x.count) + ", " + x.what + "."; }).join(" ") + " The other " + num(C.looks) + " styles are looks with every state.", [open], [GQ.list, GQ.fresh], "sets");
+    }
+    if (/free|licen|mit\b|cost|price|paid|open source|github|source/.test(n)) {
+      return gAns("Free to use: every style is plain HTML and CSS, " + G.licence + " licensed. The source and issues are on GitHub.", [A(G.repo, "GitHub"), open], [GQ.code, GQ.figma], "free");
+    }
+    if (/accessib|a11y|wcag|screen reader|keyboard|reduced motion|focus/.test(n)) {
+      return gAns(G.description, [open], [GQ.code, GQ.fresh], "a11y");
+    }
+    if (/who (made|built|makes|designed|created)|author|whose|by whom/.test(n)) {
+      return gAns("UI Gallery is made by " + G.author + ", a senior product designer. It's his side product, in the Products section of his portfolio.", [A("index.html", "His portfolio"), open], ["Who is " + HIM + "?", GQ.fresh], "who");
+    }
+    if (named || /^(what is this|what's this|what is this site|where am i|what can i do here)/.test(n)) {
+      var lastLine = G.description.split(/\. (?=[A-Z])/).pop();
+      return gAns(G.name + " is a gallery of copy-paste UI styles: " + num(C.styles) + " styles across " + num(C.components) + " components, version " + G.version + ". " + lastLine + (/\.$/.test(lastLine) ? "" : "."), [open, chl], [GQ.fresh, GQ.figma, GQ.list], "what");
+    }
+    return null;
+  }
+
   var P = K.profile, R = K.recruiter, PR = K.practice, PO = K.portfolio;
   var ENTRIES = [
     { k: ["who is", "who's", "about ganesh", "introduce", "intro", "what does he do", "kind of designer", "what does ganesh do"], a: P.oneLiner + " " + P.summary, act: [A("index.html#story", "Read the story"), A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["What roles is he looking for?", "Show me his best projects", "How does he use AI?"], t: "who" },
     { k: ["60 second", "60-second", "sixty second", "overview", "elevator", "summary", "summarise", "summarize", "tl dr", "in short", "quick version", "recruiter"], a: R.overview, act: [A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume"), A("hire.html", "Hiring page"), A(MAIL_LINK, "Email " + HIM)], f: ["What are his strongest skills?", "Show me the most relevant projects", "What leadership experience does he have?"], t: "overview" },
     { k: ["strongest", "strengths", "strength", "best at", "good at", "superpower", "skills", "skill set", "capabilities"], a: R.strengths + " Skills, grouped: " + Object.keys(P.skills).map(function (g) { return g + " (" + P.skills[g].join(", ") + ")"; }).join("; ") + ".", act: [A("index.html#skills", "How I think. How I build."), A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["Show me the most relevant projects", "Has he worked with AI?", "What products has he worked on?"], t: "skills" },
-    { k: ["products", "worked on", "what has he built", "what has he designed", "kind of products", "industry", "domain"], a: R.products, act: [A("index.html#work", "Selected work")], f: ["Tell me about Zobot", "Tell me about the Operator Console", "Give me a 60-second overview of " + HIM], t: "products" },
+    { k: ["products", "worked on", "what has he built", "what has he designed", "kind of products", "industry", "domain"], a: R.products + (K.gallery ? " On the side he makes UI Gallery, copy-paste UI styles in plain HTML and CSS." : ""), act: [A("index.html#work", "Selected work")].concat(K.gallery ? [A(GALLERY_URL, "UI Gallery")] : []), f: ["Tell me about Zobot", "Tell me about the Operator Console", "Give me a 60-second overview of " + HIM], t: "products" },
     { k: ["design system experience", "experience with design systems", "experience with the design system", "systems experience"], a: byId("design-system").summary + " " + P.leadership, act: [A("case-design-system.html", "Design system case study")], f: ["How does Figma connect to code?", "How does the system scale across platforms?", "Where does AI fit in the system?"], t: "ds-exp" },
     { k: ["leadership", "led a team", "lead a team", "leads", "manage", "managed", "manager", "reports", "mentor", "people"], a: P.leadership, act: [A("hire.html", "Hiring page")], f: ["What roles is he looking for?", "Does he code?", "Email him"], t: "team" },
     { k: ["roles", "role is he", "looking for", "open to", "hiring", "hire", "job", "position", "opportunit", "what kind of role"], a: P.lookingFor + " Notice period " + P.notice + ". " + P.workModes, act: [A("hire.html", "Hiring me? Quick answers"), A(MAIL_LINK, "Email " + HIM)], f: ["Notice period?", "Where is he based?", "Give me a 60-second overview of " + HIM], t: "role" },
@@ -169,6 +271,7 @@
   function answerLocal(q) {
     var n = norm(q), c = context();
     var named = projectsIn(n), here = c.project ? byId(c.project) : null;
+    if (ON_GALLERY || /gallery/.test(n)) { var ga = galleryAnswer(n); if (ga) return ga; }
     var wantsField = has(n, /who designed|his role|ganesh.?s role|responsib|sole designer|what was his part|team/) ? "role"
       : has(n, /learn|takeaway|reflection|lesson|differently|regret/) ? "learned"
       : has(n, /outcome|result|impact|changed after|after the redesign|what shipped|did it work|success|metric/) ? "outcome"
@@ -230,8 +333,9 @@
   /* ---------- contextual suggestions ---------- */
   function suggestions() {
     var c = context();
+    if (ON_GALLERY) return SITE.suggest || [GQ.what, GQ.fresh, GQ.figma, GQ.who];
     if (c.page === "case") { var p = byId(c.project); if (p) return p.questions.slice(0, 4); }
-    if (c.page === "home") return ["Who is " + HIM + "?", "What kind of designer is he?", "Show me his best projects", "What is his design process?", "How does he use AI?"];
+    if (c.page === "home") return ["Who is " + HIM + "?", "What is UI Gallery?", "Show me his best projects", "What is his design process?", "How does he use AI?"];
     if (c.page === "hire" || c.page === "resume") return ["Give me a 60-second overview of " + HIM, "What roles is he looking for?", "What is his design system experience?", "Has he worked with AI?"];
     if (c.page === "how-i-use-ai" || c.page === "prompts" || c.page === "how-this-site-was-built") return ["How does he use AI?", "When did AI get it wrong?", "How was this site built?", "Show me the prompts"];
     return ["Who is " + HIM + "?", "Show me his best projects", "Is he open to roles?"];
@@ -284,6 +388,7 @@
     askBtn.setAttribute("aria-expanded", String(on));
     if (global.Sunny && Sunny.setAskOpen) Sunny.setAskOpen(on);
     if (on) {
+      refreshGallery();
       root.classList.add("has-ask"); panel.classList.remove("is-closing"); panel.hidden = false;
       askBtn.classList.remove("is-nudge"); setTimeout(function () { input.focus(); }, 50);
     } else {
@@ -292,7 +397,8 @@
     }
   }
   function doAction(act) {
-    if (act === "theme") { var t = document.getElementById("themeToggle"); if (t) t.click(); }
+    if (act === "theme") { var t = document.getElementById("themeToggle") || document.querySelector("[data-theme-toggle]"); if (t) t.click(); }
+    if (act === "tp") { var tp = document.querySelector("[data-tp-open]"); if (tp && tp.getAttribute("aria-expanded") !== "true") tp.click(); }
     if (act === "keys") { document.dispatchEvent(new KeyboardEvent("keydown", { key: "?", bubbles: true })); }
   }
   function scrollIfSameSection(actions) {
@@ -363,6 +469,7 @@
     respond(text);
   }
   function hello() {
+    if (SITE.askHello) return SITE.askHello;
     var c = context(), p = c.project ? byId(c.project) : null;
     return p ? "Hi, I’m Sunny. You’re reading the " + p.name + " case. Ask about the problem, the decisions or what shipped." : "Hi, I’m Sunny. Ask about " + HIM + "’s work and I’ll point you to the right case study.";
   }
@@ -384,7 +491,7 @@
         '<button type="button" class="ask__clear" aria-label="Clear the conversation" title="Clear the conversation">clear</button>' +
         '<button type="button" class="ask__close" aria-label="Close. The conversation is kept." title="Close (the conversation is kept)">×</button></div>' +
         '<div class="ask__log" aria-live="polite"><div class="ask__hello">' + AVA + '<p>' + esc(hello()) + '</p></div></div>' +
-        '<div class="ask__foot"><form class="ask__form"><input class="ask__input" type="text" placeholder="Ask about ' + esc(HIM) + '’s work…" maxlength="240" autocomplete="off" aria-label="Your question" /><button type="submit" class="ask__send" aria-label="Send"><span class="ask__send-up" aria-hidden="true">↑</span><span class="ask__send-stop" aria-hidden="true">■</span></button></form>' +
+        '<div class="ask__foot"><form class="ask__form"><input class="ask__input" type="text" placeholder="' + esc(SITE.placeholder || "Ask about " + HIM + "’s work…") + '" maxlength="240" autocomplete="off" aria-label="Your question" /><button type="submit" class="ask__send" aria-label="Send"><span class="ask__send-up" aria-hidden="true">↑</span><span class="ask__send-stop" aria-hidden="true">■</span></button></form>' +
         '<p class="ask__note">' + (AI_ENDPOINT ? "AI via " + HIM + "’s own server · can be wrong · nothing stored" : "Answers from the site · nothing stored") + '</p></div>' +
       "</div>");
     document.body.appendChild(panel); /* its own layer: a perched companion sits behind the hero card, the chat must not */
