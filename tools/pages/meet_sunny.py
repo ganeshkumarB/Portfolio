@@ -16,7 +16,7 @@ def keys(src, var, pat=r"\b([a-z0-9]+):"):
     return list(dict.fromkeys(m.group(1) for m in re.finditer(pat, seg, re.M)))
 
 S_EMOTIONS = keys(SRC_S, "var EMOTIONS = {", r"\b([a-z]+): \d")
-S_ACTS = [k for k in keys(SRC_S, "var ACTS = {", r"^\s{4}([a-z]+):\s*\{") if k]
+S_ACTS = [k for k in keys(SRC_S, "var ACTS = {", r"^\s{4}([a-z]+):\s*\{") if k] + ["bloom", "guitar", "football", "hero"]  # the last four come with 3D Sunny, assets/sunny/3d
 S_SOUNDS = keys(SRC_S, "var SFX = {", r"^\s{4}([a-z]+):\s*function")
 S_VOICES = keys(SRC_S, "var VOICES = {", r"^\s{4}([a-z]+):\s*\{")
 MOODS = re.search(r'var MOODS = \[([^\]]*)\]', SRC_S)
@@ -33,7 +33,8 @@ S_EMO_CAP = {"happy": "A nice moment.", "surprised": "A click, a plot twist.", "
 S_ACT_CAP = {"wave": "Waves hello.", "hop": "A quick hop.", "peek": "Ducks, then pops up.", "stretch": "Big stretch and a yawn.", "dance": "A short dance.", "walk": "Walks along the bottom.",
     "cycle": "Rides a bike, rings the bell.", "swim": "Swims out and back: “Brr.”", "drink": "Sips a drink: “Ahh.”", "drunk": "Wobbles and hiccups.", "joker": "Jester hat, juggling.",
     "smoke": "Coughs: “Never again.”", "beer": "“Clink!”, then a gulp.", "sing": "Sings: “Thank you, thank you.”", "read": "Reads: “Plot twist!”", "yoga": "Yoga: “Namaste.”",
-    "skate": "Skates across; sometimes bails.", "fish": "Fishes; catches one half the time.", "selfie": "Phone out: “Nailed it.”", "skip": "Skipping rope; may trip.", "sleep": "Naps with a “zZ”."}
+    "skate": "Skates across; sometimes bails.", "fish": "Fishes; catches one half the time.", "selfie": "Phone out: “Nailed it.”", "skip": "Skipping rope; may trip.", "sleep": "Naps with a “zZ”.",
+    "bloom": "Bloom light: flowers open. Press and hold Sunny.", "guitar": "Straw hat, one song.", "football": "Keepy-uppy, then a header.", "hero": "Cape on, up in the clouds."}
 P_EMO_CAP = {"happy": "Bright eyes.", "curious": "Head tilt, a question.", "surprised": "Mouth open.", "sleepy": "Heavy eyelids.", "excited": "Bouncy, sparkles.", "sad": "A tear.", "shy": "Blushing.",
     "love": "Hearts.", "proud": "Chest out.", "dizzy": "X eyes.", "scared": "Startled, a drop.", "mischievous": "Up to something.", "confused": "A question mark."}
 P_ACT_CAP = {"wag": "Tail wag.", "tilt": "Head tilt.", "twitch": "Ear twitch.", "hop": "Small hop.", "sniff": "Sniffs around.", "scratch": "Scratches an itch.", "shake": "Shakes off.", "peek": "Peeks in.",
@@ -58,7 +59,7 @@ STAGE = '''<div class="c2-frame sy-stage" aria-hidden="true">
   <div class="sy-stage__sunny sy-live sy-art" data-who="sunny" data-kind="emotion" data-name="happy"><span class="sy-tile__art"></span><span class="sy-bubble">Hi! Ask me anything about Ganesh’s work.</span></div>
   <div class="sy-stage__puppy sy-live sy-art" data-who="puppy" data-kind="emotion" data-name="default"><span class="sy-tile__art"></span><span class="sy-bubble sy-bubble--puppy">Woof!</span></div>
 </div>
-<p class="c2-cap">Sunny and Puppy in Together mode. Both are drawn in Figma and run as plain SVG on the site; every face on this page is the live artwork.</p>'''
+<p class="c2-cap">Sunny and Puppy in Together mode. Both began as Figma drawings. Sunny now runs in real-time 3D in the browser, with the drawing underneath as a fallback; every face on this page is live.</p>'''
 
 HERO = f'''  <section class="cs-hero" data-layer="Hero">
     {kicker("Side project · ganeshuxcraft.in")}
@@ -66,7 +67,7 @@ HERO = f'''  <section class="cs-hero" data-layer="Hero">
       <h1 class="c2-h1">Meet Sunny: a mascot that pays attention.</h1>
       <div class="c2-hero__side"><p>A small yellow companion living in the corner of every page. Sunny reads the room, reacts to visitors, keeps time of day, answers questions about my work, and has a dog called Puppy.</p></div>
     </div>
-    {meta([("Role", "Character, motion and code"), ("Built with", "Figma, SVG, CSS, JavaScript, Claude"), ("Range", f"{len(S_EMOTIONS)} emotions · {len(S_ACTS)} acts · {len(S_SOUNDS)} sounds"), ("Lives on", "Every page, bottom-right")])}
+    {meta([("Role", "Character, motion and code"), ("Built with", "Figma, 3D (three.js), JavaScript, Claude"), ("Range", f"{len(S_EMOTIONS)} emotions · {len(S_ACTS)} acts · {len(S_SOUNDS)} sounds"), ("Lives on", "Every page, bottom-right")])}
   </section>
   <div class="cs-visual c2-col" data-layer="Visual">{STAGE}</div>
 '''
@@ -95,7 +96,7 @@ SECTIONS = [
     sec("01 / Why a mascot", "A portfolio is read alone. Sunny makes it feel like someone is home.", "Most visitors skim. A character that notices them gives the site a voice, makes the small details discoverable, and turns a quiet visit into a short conversation.", WHY),
     sec("02 / Emotions", "Twenty faces, one yellow ball." if len(S_EMOTIONS) == 20 else f"{len(S_EMOTIONS)} faces, one yellow ball.", "Emotions are quick faces that last a second or two. Behind them sits a mood that lasts longer and tints how Sunny idles, which acts it picks and what it says.",
         tiles(E_TILES) + (f'<p class="c2-p sy-note">Behind the faces sit {len(MOODS)} longer moods ({", ".join(MOODS)}) that tint how Sunny idles.</p>' if MOODS else "")),
-    sec("03 / Acts", "Twenty-one things to do while you read." if len(S_ACTS) == 21 else f"{len(S_ACTS)} things to do while you read.", "When nobody is interacting, Sunny picks an act that fits its mood. Some come with props, a sound and a line at the end, and anything you do interrupts them. Hover a tile to play it, click to make Sunny do it.",
+    sec("03 / Acts", "Twenty-five things to do while you read." if len(S_ACTS) == 25 else f"{len(S_ACTS)} things to do while you read.", "When nobody is interacting, Sunny picks an act that fits its mood. Some come with props, a sound and a line at the end, and anything you do interrupts them. Hover a tile to play it, click to make Sunny do it.",
         tiles(A_TILES) + f'<p class="c2-p sy-note">{GROUPS}</p>'),
     sec("04 / What Sunny notices", "Small signals, small reactions.", None, SENSES),
     sec("05 / Puppy", "And then there’s Puppy.", "A second companion from a Figma illustration, loaded only when someone picks it. Visitors choose Sunny, Puppy or Together in the preferences panel.", PUPPY_BODY),
@@ -135,7 +136,7 @@ TILE_JS = '''  <script src="puppy.js?v=%s"></script>
 PAGE = dict(
     file="meet-sunny.html",
     title="Meet Sunny, the mascot · Ganeshkumar B",
-    description=f"How a little sun with a sprout got {len(S_EMOTIONS)} emotions, {len(S_ACTS)} acts, {len(S_SOUNDS)} sounds and a dog. The site mascot, drawn in Figma and built as SVG, CSS and JavaScript with Claude.",
+    description=f"How a little sun with a sprout got {len(S_EMOTIONS)} emotions, {len(S_ACTS)} acts, {len(S_SOUNDS)} sounds and a dog. The site mascot, drawn in Figma and built in 3D and JavaScript with Claude.",
     og="assets/og-image.png",
     nav=nav("meet-sunny.html", parts=True),
     hero=HERO,

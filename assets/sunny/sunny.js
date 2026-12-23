@@ -125,7 +125,7 @@
   var isCase = /case-/.test(location.pathname);
   var QUIPS = [
     "Pssst. Try clicking me.",
-    "Fun fact: I'm 100% SVG and a little JavaScript.", "I run on design tokens. And snacks.",
+    "Fun fact: I started out as a flat drawing.", "I run on design tokens. And snacks.",
     "Scroll on, there's more below.", "My favourite colour? #FFC93C. Obviously.",
     "Why did the designer go broke? Too many free trials.", "I told a CSS joke. Nobody got it. It needed more context.",
     "I'd tell you a UX joke, but it's three screens deep.", "Ganesh built me from a Figma frame. No frameworks were harmed.",
@@ -154,7 +154,7 @@
     wave: ["Hi!", "Hello there!", "Hey, you."],
     sleep: ["zzz…", "Just resting my eyes."],
     stretch: ["Yawn.", "Big stretch."],
-    smoke: ["Smoke break.", "Don't try this at home. I'm a vector.", "Just one. Okay, two.", "Designers and their habits…"],
+    smoke: ["Smoke break.", "Don't try this at home. I'm a mascot.", "Just one. Okay, two.", "Designers and their habits…"],
     beer: ["Cheers!", "Happy hour.", "Friday vibes. Whatever day it is.", "To good design."],
     sing: ["♪ La la laaa ♪", "Karaoke night!", "♪ Tokens in the night ♪", "I'm not crying, you're crying."],
     read: ["Chapter one…", "Reading the design guidelines.", "Shh. Good part.", "Plot twist incoming."],
@@ -675,7 +675,7 @@
     if (greetWaiting) { greetWaiting = false; state.lastBubble = Date.now(); greet(); } /* the hello goes first; the gap keeps other lines off it */
   }
   /* Portfolio Motion edit: the dock sits in the free space right of the content column, sized to fit it.
-     Sunny gets up to 96px on screen; Puppy sits beside it when there is room, above it when there is not. */
+     Sunny gets up to 118px on screen; Puppy sits beside it when there is room, above it when there is not. */
   function fitDock() {
     var html = document.documentElement, k = parseFloat(getComputedStyle(document.body).zoom) || 1;
     var col = null, cands = document.querySelectorAll(".wrap, .cs-content > section, .c2-sec, main");
@@ -683,8 +683,8 @@
     var room = col ? global.innerWidth - col.right : 0;
     var tab = global.innerWidth < 768; /* edit: phones and small tablets: Sunny folds into a small tab at the edge */
     html.classList.toggle("dock-tab", tab);
-    if (tab) { html.style.setProperty("--dock", (56 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "12px"); return; }
-    var edge = 12, lift = 12, size = Math.max(64, Math.min(96, room - edge - 10)), pup = Math.round(size * 0.66);
+    if (tab) { html.style.setProperty("--dock", (68 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "12px"); return; }
+    var edge = 12, lift = 12, size = Math.max(76, Math.min(118, room - edge - 4)), pup = Math.round(size * 0.66);
     var beside = room >= edge + size + pup + 14;
     html.style.setProperty("--dock", (size / k).toFixed(1) + "px");
     html.style.setProperty("--dock-edge", (edge / k).toFixed(1) + "px");
@@ -1165,6 +1165,13 @@
     seen: function () { openGate(); },
     dock: function () { fitDock(); },
     act: function (n, pri) { return !!root && act(n, typeof pri === "string" ? (PRI[pri] != null ? PRI[pri] : PRI.direct) : (pri == null ? PRI.direct : pri)); },
+    /* more acts for Sunny, from the 3D version: { name: { ms, w, cool, lines } } */
+    extend: function (more) {
+      Object.keys(more).forEach(function (k) {
+        if (ACTS[k]) return;
+        ACTS[k] = { ms: more[k].ms }; ACT_LINES[k] = more[k].lines; BEHAVIOURS[k] = { w: more[k].w, cool: more[k].cool }; api.acts.push(k);
+      });
+    },
     /* a sound cue that respects the visitor's sound setting (unlike sfx, which is for previews) */
     cue: function (n) { if (SFX[n]) cue(n); },
     /* a timed class on the root, for small poses the CSS defines: is-pat, is-sprout, is-lookdown */
@@ -1223,5 +1230,10 @@
   };
   /* mount after the page has loaded, in an idle slot, so the first paint is not waiting on the mascot */
   function whenIdle(fn) { if (global.requestIdleCallback) global.requestIdleCallback(fn, { timeout: 1200 }); else setTimeout(fn, 120); }
+  /* Sunny in 3D (assets/sunny/3d): loaded last, in an idle slot, so it never holds the page back. It draws over the SVG above
+     and follows the same acts and faces; without WebGL, with data saver on, or with ?sunny=2d, the SVG stays as it is. */
+  function load3d() { if (SITE.flat) return; import(new URL("3d/sunny-3d.js", new URL(SELF, location.href)).href).catch(function () { /* the drawn Sunny stays */ }); }
+  function start3d() { setTimeout(function () { whenIdle(load3d); }, 400); }
+  if (document.readyState === "complete") start3d(); else global.addEventListener("load", start3d);
   if (document.readyState === "complete") whenIdle(init); else global.addEventListener("load", function () { whenIdle(init); });
 })(window);
