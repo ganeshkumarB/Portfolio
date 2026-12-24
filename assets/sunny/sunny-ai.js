@@ -514,11 +514,15 @@
       if (!off && e.key.toLowerCase() === "a") { e.preventDefault(); setOpen(!open); }
     });
     /* the tag shows while the pointer is on a companion (Sunny, Puppy, or the tag itself), then lingers a moment */
-    var hoverOff = 0;
+    var hoverOff = 0, hoverOn = 0;
     function hover(on) {
       clearTimeout(hoverOff);
-      if (on) root.classList.add("is-ask-hover");
-      else hoverOff = setTimeout(function () { root.classList.remove("is-ask-hover"); }, 450);
+      if (on) { /* a pointer resting on a companion, not one passing over it, brings the tag */
+        if (!root.classList.contains("is-ask-hover") && !hoverOn) hoverOn = setTimeout(function () { hoverOn = 0; root.classList.add("is-ask-hover"); }, 260);
+      } else {
+        clearTimeout(hoverOn); hoverOn = 0;
+        hoverOff = setTimeout(function () { root.classList.remove("is-ask-hover"); }, 450);
+      }
     }
     document.addEventListener("pointerover", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
