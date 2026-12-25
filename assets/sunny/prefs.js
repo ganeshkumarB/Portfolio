@@ -63,7 +63,7 @@
   };
   /* tiny faces for the companion choice */
   var ART_SUN = '<img src="/assets/sunny/3d/sunny-face.webp" alt="" width="34" height="34" decoding="async">';
-  var ART_PUP = '<svg viewBox="0 0 40 40" width="30" height="30"><path d="M8 22 L5 5 L18 14 Z M32 22 L35 5 L22 14 Z" fill="#2b2d33" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="23" r="14" fill="#2b2d33" stroke="#111" stroke-width="2"/><path d="M20.5 11 l2.6 -4 l-.8 2.8 h2.2 l-3.6 4.8 l1 -3.1 h-2.2 z" fill="#8cc0ff" stroke="#4d8dff" stroke-width=".6"/><ellipse cx="14.8" cy="23" rx="3.2" ry="3.8" fill="#e8a03a" stroke="#111" stroke-width="1.2"/><ellipse cx="25.2" cy="23" rx="3.2" ry="3.8" fill="#e8a03a" stroke="#111" stroke-width="1.2"/><ellipse cx="15.2" cy="23.3" rx="1.9" ry="2.5" fill="#111"/><ellipse cx="25.6" cy="23.3" rx="1.9" ry="2.5" fill="#111"/><circle cx="16" cy="21.8" r=".8" fill="#fff"/><circle cx="26.4" cy="21.8" r=".8" fill="#fff"/><path d="M18 28.5 q2 -1.5 4 0 q-.6 2.2 -2 2.4 q-1.4 -.2 -2 -2.4z" fill="#111"/></svg>';
+  var ART_PUP = '<img src="/assets/sunny/3d/puppy/puppy-face.webp" alt="" width="34" height="34" decoding="async">';
 
   function build() {
     var nav = doc.querySelector(".nav"); if (!nav || doc.getElementById("prefs")) return;

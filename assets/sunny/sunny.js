@@ -1352,8 +1352,35 @@
   /* mount after the page has loaded, in an idle slot, so the first paint is not waiting on the mascot */
   function whenIdle(fn) { if (global.requestIdleCallback) global.requestIdleCallback(fn, { timeout: 1200 }); else setTimeout(fn, 120); }
   /* Sunny in 3D (assets/sunny/3d): loaded last, in an idle slot, so it never holds the page back. It draws over the SVG above
-     and follows the same acts and faces; without WebGL, with data saver on, or with ?sunny=2d, the SVG stays as it is. */
-  function load3d() { if (SITE.flat) return; import(new URL("3d/sunny-3d.js", new URL(SELF, location.href)).href).catch(function () { /* the drawn Sunny stays */ }); }
+     and follows the same acts and faces; without WebGL, with data saver on, or with ?sunny=2d, the 3D pictures (standIn, below) stay. */
+  function load3d() { if (SITE.flat) return; import(new URL("3d/sunny-3d.js", new URL(SELF, location.href)).href).catch(function () { /* the 3D picture stays */ }); }
+  /* Until the live 3D is drawing, and wherever it cannot run (no WebGL, data saver, a lost graphics context), a picture of the 3D
+     Sunny or Puppy in the same face or act stands in. The drawn art stays in the page only as the shape that takes the clicks. */
+  var STILLS = {
+    sunny: { dir: "3d/stills/", names: "act-beer act-bloom act-cycle act-dance act-drink act-drunk act-fish act-football act-guitar act-hero act-hop act-joker act-peek act-read act-selfie act-sing act-skate act-skip act-sleep act-smoke act-stretch act-swim act-walk act-wave act-yoga face-angry face-blush face-bored face-confused face-cool face-curious face-default face-dizzy face-excited face-focused face-happy face-laugh face-love face-proud face-relaxed face-sad face-shy face-sleepy face-surprised face-whoa face-wink" },
+    puppy: { dir: "3d/puppy/stills/", names: "act-attention act-blink2 act-bounce act-butterfly act-groom act-hop act-howl act-lick act-lie act-listen act-lookup act-nudge act-oops act-paw act-pawcheck act-peek act-perk act-run act-scratch act-shake act-sit act-sleep act-sneeze act-sniff act-spin act-stretch act-tailchase act-tilt act-twitch act-wag act-wakeup act-yawn act-zoomies face-confused face-curious face-default face-dizzy face-excited face-happy face-love face-mischievous face-proud face-sad face-scared face-shy face-sleepy face-surprised" }
+  };
+  function standIn(svg) {
+    if (svg._still || SITE.flat) return;
+    var who = svg.classList.contains("puppy__svg") ? "puppy" : "sunny", set = STILLS[who], top = svg.closest("." + who);
+    if (!top) return;
+    var img = svg._still = new Image(), now = "";
+    img.className = who + "__standin"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.draggable = false; img.decoding = "async";
+    if (svg.closest("button.sy-tile")) img.loading = "lazy";
+    function has(n) { return n && (" " + set.names + " ").indexOf(" " + n + " ") > -1; }
+    function draw() {
+      var act = "act-" + top.getAttribute("data-act"), face = "face-" + top.getAttribute("data-emotion");
+      var n = has(act) ? act : has(face) ? face : "face-default";
+      if (n !== now && !(now && svg.classList.contains("is-3d"))) { now = n; img.src = new URL(set.dir + n + ".webp", new URL(SELF, location.href)).href; }
+    }
+    img.onerror = function () { if (now !== "face-default") { now = "face-default"; img.src = new URL(set.dir + now + ".webp", new URL(SELF, location.href)).href; } };
+    draw(); svg.classList.add("has-still"); svg.parentNode.insertBefore(img, svg.nextSibling);
+    new MutationObserver(draw).observe(top, { attributes: true, attributeFilter: ["data-act", "data-emotion"] });
+    new MutationObserver(draw).observe(svg, { attributes: true, attributeFilter: ["class"] });
+  }
+  function standIns(n) { if (n.nodeType !== 1) return; if (n.matches(".sunny__svg, .puppy__svg")) standIn(n); else n.querySelectorAll(".sunny__svg, .puppy__svg").forEach(standIn); }
+  standIns(document.documentElement);
+  new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(standIns); }); }).observe(document.documentElement, { childList: true, subtree: true });
   function start3d() { setTimeout(function () { whenIdle(load3d); }, 400); }
   if (document.readyState === "complete") start3d(); else global.addEventListener("load", start3d);
   if (document.readyState === "complete") whenIdle(init); else global.addEventListener("load", function () { whenIdle(init); });
