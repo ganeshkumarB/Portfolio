@@ -1,0 +1,1 @@
+for n in $@; do d=$(mktemp -d); (perl -e 'alarm 25;exec @ARGV' "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir=$d --no-first-run --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=${SC:-1} --window-size=1440,900 --screenshot=$PWD/o-$n.png file://$PWD/$n.html >/dev/null 2>&1; ls o-$n.png) & done; wait

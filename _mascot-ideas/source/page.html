@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><script type="importmap">{"imports":{"three":"/lib/three.module.min.js","three/addons/":"/lib/"}}</script><script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {MeshoptDecoder} from 'three/addons/meshopt_decoder.module.js'; import {RoomEnvironment} from 'three/addons/RoomEnvironment.js'; import {GLTFExporter} from '/GLTFExporter.js';
+const L=new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const q=new URLSearchParams(location.search); const jobs=await (await fetch('/jobs.json?'+Math.random())).json();
+const save=(n,b)=>fetch('/save/'+n,{method:'POST',body:b});
+const _f=fetch;window.fetch=async(...a)=>{try{return await _f(...a)}catch(e){console.log('FETCHFAIL',a[0]?.url||a[0],e.message);await new Promise(r=>setTimeout(r,300));return _f(...a)}};
+const load=async id=>{console.log('load',id);const g=await L.loadAsync(`/glb/${id}_web_v2.0.glb`);return g};
+function pose(g,list){const m=new T.AnimationMixer(g.scene);for(const [c,f] of list){const cl=g.animations.find(a=>a.name===c);const a=m.clipAction(cl);a.play();a.paused=true;a.time=cl.duration*f;if(c.startsWith('expr'))a.setEffectiveWeight(1)}m.update(0);g.scene.updateMatrixWorld(true);return m}
+if(q.has('sheet')){const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});const w=150;r.setSize(w,w);const s=new T.Scene();s.background=new T.Color('#eee');s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;const cam=new T.PerspectiveCamera(28,1,.1,50);cam.position.set(0,1,5);cam.lookAt(0,.85,0);
+ const P=jobs.sheet,ids=jobs.ids,cv=document.createElement('canvas');cv.width=w*ids.length/2;cv.height=w*P.length*2;const x=cv.getContext('2d');
+ for(let i=0;i<ids.length;i++){const g=await load(ids[i]);s.add(g.scene);P.forEach((p,k)=>{const m=pose(g,p);r.render(s,cam);x.drawImage(r.domElement,(i%10)*w,(k+(i>9?P.length:0))*w);m.stopAllAction()});s.remove(g.scene)}
+ await save('sheet.jpg',await new Promise(k=>cv.toBlob(k,'image/jpeg',.85)))}
+else for(const [name,id,list] of jobs.poses){const g=await load(id);pose(g,list);const out=new T.Scene();const v=new T.Vector3();
+ g.scene.traverse(o=>{if(!o.isMesh)return;let e=o,vis=true;while(e){vis&&=e.visible;e=e.parent}if(!vis)return;const s=new T.Vector3().setFromMatrixScale(o.matrixWorld);const n=o.geometry.attributes.position.count,a=new Float32Array(n*3);const bb=new T.Box3();for(let i=0;i<n;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);v.toArray(a,i*3);bb.expandByPoint(v)}if(bb.getSize(v).length()<.004)return;
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(a,3));for(const k of ['uv','color']){const t=o.geometry.attributes[k];if(t){const z=t.itemSize,b=new Float32Array(n*z);for(let i=0;i<n;i++)for(let c=0;c<z;c++)b[i*z+c]=t.getComponent(i,c);if(k==='uv'&&o.material.map?.matrix){o.material.map.updateMatrix();}G.setAttribute(k,new T.BufferAttribute(b,z))}}
+  if(o.geometry.index)G.setIndex(new T.BufferAttribute(new Uint32Array(o.geometry.index.array),1));const M=new T.Mesh(G,o.material);M.name=o.name||'m';out.add(M)});
+ const b=await new GLTFExporter().parseAsync(out,{binary:true});await save('posed/'+name+'.glb',b)}
+await save('done','1');document.title='done'
+</script>

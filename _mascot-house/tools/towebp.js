@@ -1,0 +1,2 @@
+const sh=require(require('os').homedir()+'/Documents/GitHub/prompt-gallery/node_modules/sharp'),fs=require('fs');const D=process.argv[2];
+Promise.all(fs.readdirSync('hb').filter(f=>f.endsWith('.png')&&fs.existsSync('hb/'+f.replace('png','glb'))).map(async f=>{const n=f.slice(0,-4);const o=await sh('hb/'+f).webp({quality:88}).toFile(`${D}/${n}.webp`);fs.copyFileSync(`hb/${n}.glb`,`${D}/${n}.glb`);console.log(n,o.size)})).then(()=>fs.copyFileSync('hb/places.json',D+'/places.json'));
