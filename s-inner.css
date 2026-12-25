@@ -318,10 +318,9 @@ html:not(.js) .mv__t { display: none; }
 .dsy-docs[data-platform="mobile"] .dsy-docs__grid { grid-template-columns: 1fr; }
 .dsy-docs[data-platform="mobile"] .dsy-docs__links { display: none; }
 /* design switch: the palette tilts on hover */
-@media (prefers-reduced-motion: no-preference) { .nav .dsi .ico { transition: transform .35s var(--ease); } .nav .dsi:hover .ico, .nav .dsi:focus-visible .ico { transform: rotate(-20deg); } }
 
 /* touch: Apple's 44pt default control size for the nav controls (same as the home page) */
-@media (pointer: coarse) { .theme, .nav .dsi { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }
+@media (pointer: coarse) { .theme { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }
 
 /* reduced motion: the menu icon swaps without animating */
 @media (prefers-reduced-motion: reduce) { .nav__menu span { transition: none; } }
@@ -329,3 +328,11 @@ html.reduce-motion .nav__menu span { transition: none; }
 
 /* UI Gallery top-bar link (from the home nav): no room below 760px; the footer still links to the gallery */
 @media (max-width: 759px) { .nav .nav__ext { display: none; } }
+
+/* the case study's clay object, the same one the visitor saw on the Portfolio world */
+.s-inner .c2-clay { width: 88px; height: 88px; margin: 0 0 -8px -8px; }
+@media (min-width: 1000px) {
+  .s-inner .c2-hero__grid--clay { position: relative; padding-right: 280px; }
+  .s-inner .c2-hero__grid--clay .c2-clay { position: absolute; right: 0; top: 50%; width: 236px; height: 236px; margin: -118px 0 0; }
+}
+@media (max-width: 759px) { .nav .nav__w { display: none; } .nav .nav__rail a.l--out { display: flex; } }
