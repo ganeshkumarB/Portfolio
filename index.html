@@ -2,9 +2,6 @@
 <html lang="en" data-prefs-skip="keys story">
 <head>
 <meta charset="utf-8">
-<script>try { if (sessionStorage.getItem("design") === "classic") location.replace("/classic" + location.pathname + location.search + location.hash); } catch (e) {}</script>
-<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html.is-dsw::view-transition-old(root) { animation: none; } html.is-dsw::view-transition-new(root) { animation: dsw-paint .75s cubic-bezier(.7, 0, .25, 1) both; } @keyframes dsw-paint { from { clip-path: circle(0 at var(--dsx) var(--dsy)); } to { clip-path: circle(var(--dsr) at var(--dsx) var(--dsy)); } }</style>
-<script>(function () { var K = "dsw:from"; function rm() { try { return localStorage.getItem("pref:motion") === "reduce"; } catch (x) { return false; } } addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-design]"); if (!a) return; try { var r = a.getBoundingClientRect(); sessionStorage.setItem(K, JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now() })); sessionStorage.setItem("sunny:loader", "1"); } catch (x) {} }, true); addEventListener("pageswap", function (e) { var v = e.viewTransition; if (!v) return; v.ready.catch(function () {}); var s = null; try { s = sessionStorage.getItem(K); } catch (x) {} if (!s || rm()) v.skipTransition(); }); addEventListener("pagereveal", function (e) { var d = null; try { d = JSON.parse(sessionStorage.getItem(K)); sessionStorage.removeItem(K); } catch (x) {} var v = e.viewTransition; if (!v) return; v.ready.catch(function () {}); if (!d || rm() || Date.now() - d.t > 4000) { v.skipTransition(); return; } var h = document.documentElement, W = innerWidth, H = innerHeight; h.style.setProperty("--dsx", d.x + "px"); h.style.setProperty("--dsy", d.y + "px"); h.style.setProperty("--dsr", Math.ceil(Math.hypot(Math.max(d.x, W - d.x), Math.max(d.y, H - d.y))) + "px"); h.classList.add("is-dsw"); v.finished.finally(function () { h.classList.remove("is-dsw"); }); }); })();</script>
 <title>Ganeshkumar B · Senior Product Designer, design systems</title>
 <meta name="description" content="Senior Product Designer on Zoho SalesIQ: 8+ years on one enterprise B2B SaaS product, intern to senior. End-to-end product design and a 26+ component design system, from Figma variables to code." />
 <meta name="color-scheme" content="light dark" />
@@ -31,7 +28,7 @@
   /* the live site's stored theme ("theme": light | dark | system), applied before first paint, so the choice carries across the site */
   (function () { var r = document.documentElement, t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) r.dataset.theme = "dark"; r.classList.add("js"); })();
 </script>
-<script src="/assets/sunny/prefs.js?v=1796920893"></script>
+<script src="/assets/sunny/prefs.js?v=1798180741"></script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/sunny/sunny.css">
 <style>
@@ -94,8 +91,10 @@
   .nav .pill { height: 42px; padding: 0 18px; font-size: 14px; margin-left: 4px; } .nav .nav__cv { gap: 8px; padding: 0 16px 0 13px; } .nav .nav__cv .ico { width: 15px; height: 15px; }
   .nav .nav__ext { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 12px 0 4px; color: var(--ink); font: 500 14px/1 var(--sans); text-decoration: none; white-space: nowrap; } .nav .nav__ext + .ucl { margin-left: 0; } .nav .nav__ext .ico { width: 15px; height: 15px; color: var(--muted); transition: transform .2s var(--ease), color .2s; } .nav .nav__ext:hover { color: var(--acc); } .nav .nav__ext:hover .ico { color: var(--acc); transform: translate(1px, -1px); }   /* the UI Gallery, a separate site: plain text link with an out-arrow, before the icon cluster */
   @media (max-width: 759px) { .nav .nav__ext { display: none; } }   /* no room beside the icons + Resume + menu; phones reach the gallery from the AI card and the footer */
-  .nav .ucl { display: inline-flex; align-items: center; gap: 4px; padding-right: 14px; border-right: 1px solid var(--line); } .nav .ucl .theme { margin: 0; color: var(--ink); } .nav .ucl .theme:hover { background: var(--soft); } .nav .dsi { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--body); transition: background-color .2s, color .2s; } .nav .dsi:hover, .nav .dsi:focus-visible { background: var(--soft); color: var(--ink); } .nav .ucl .theme[aria-expanded="true"] { background: var(--soft); color: var(--ink); box-shadow: 0 0 0 1px var(--line); } .nav .dsi { color: var(--ink); }
-  @media (prefers-reduced-motion: no-preference) { .nav .dsi .ico { transition: transform .35s var(--ease); } .nav .dsi:hover .ico, .nav .dsi:focus-visible .ico { transform: rotate(-20deg); } }
+  .nav .nav__w { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 16px; color: var(--ink); font: 500 14px/1 var(--sans); text-decoration: none; white-space: nowrap; } .nav .nav__w img { width: 44px; height: 44px; } .nav .nav__w:hover { color: var(--acc); } .nav .nav__w + .nav__ext { margin-left: 0; }   /* the clay world: the way back out to all four worlds */
+  .nav__rail a.l--out { display: none; }
+  @media (max-width: 759px) { .nav .nav__w { display: none; } .nav .nav__rail a.l--out { display: flex; } }   /* phones: "All worlds" is in the menu instead */
+  .nav .ucl { display: inline-flex; align-items: center; gap: 4px; padding-right: 14px; border-right: 1px solid var(--line); } .nav .ucl .theme { margin: 0; color: var(--ink); } .nav .ucl .theme:hover { background: var(--soft); } .nav .ucl .theme[aria-expanded="true"] { background: var(--soft); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
   .theme { display: grid; place-items: center; width: 38px; height: 38px; margin-left: 4px; border: 0; border-radius: 50%; background: transparent; color: var(--body); cursor: pointer; transition: background-color .2s, color .2s; }
   .theme:hover { background: var(--soft); color: var(--ink); }
   .theme .moon { display: none; } :root[data-theme="dark"] .theme .moon { display: block; } :root[data-theme="dark"] .theme .sun { display: none; }
@@ -180,6 +179,7 @@
   .num { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
   .num i { width: 22px; height: 1px; background: var(--dim); }
   .h3 { margin-top: 16px; font: 600 clamp(26px, 2.6vw, 38px)/1.1 var(--sans); letter-spacing: -.045em; }
+  .feat__clay { width: 60px; height: 60px; margin: 0 2px 0 -4px; } .num .feat__clay + i { display: none; }
   .feat__txt p { margin-top: 14px; color: var(--body); font-size: 18px; }
   .feat__txt .meta { margin-top: 18px; color: var(--muted); text-transform: none; letter-spacing: 0; font-size: 12px; }
   .feat__txt .pill { margin-top: 26px; }
@@ -202,19 +202,20 @@
   .more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: calc(var(--group) + var(--head-gap)) 0 20px; }
   .more-head .mono { color: var(--muted); }
   .more > :not(.more__art):not(.go), .step > :not(.step__art) { padding-inline: 14px; } .more__art { border-radius: 14px; }
-  /* more case studies: one row each, as on Classic (pill number, name, one line, arrow; the art peeks on hover) */
+  /* more case studies: one row each (pill number, name, one line, arrow; the art peeks on hover) */
   .crows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .crows li:hover { position: relative; z-index: 2; }
-  .crow { position: relative; display: grid; grid-template-columns: 76px minmax(0, 300px) minmax(0, 1fr) 24px; align-items: center; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .crow { position: relative; display: grid; grid-template-columns: 76px minmax(0, 300px) minmax(0, 1fr) 24px; align-items: center; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .crow:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 8px; }
   .crow__n { display: inline-flex; align-items: center; gap: 8px; justify-self: start; height: 30px; padding: 0 12px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 12px; color: var(--ink); }
   .crow__n i { width: 7px; height: 7px; border-radius: 50%; background: #ffd54a; }
+  .crow__clay { width: 60px; height: 60px; }
   .crow__name { font: 600 24px/1.2 var(--disp); letter-spacing: -.03em; }
   .crow__sum { color: var(--body); font-size: 16px; }
   .crow__go { justify-self: end; width: 20px; height: 20px; color: var(--muted); transition: transform .25s var(--ease), color .2s; } .crow:hover .crow__go { transform: translateX(4px); color: var(--ink); }
   .crow__peek { position: absolute; right: 64px; top: 50%; width: 260px; padding: 8px; container-type: inline-size; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 30px 50px -30px rgba(15, 16, 19, .45); opacity: 0; transform: translateY(-50%) rotate(-2deg) scale(.94); transition: opacity .25s, transform .35s var(--ease); pointer-events: none; }
   @media (hover: hover) and (pointer: fine) { .crow:hover .crow__peek, .crow:focus-visible .crow__peek { opacity: 1; transform: translateY(-50%) rotate(-2deg) scale(1); } }
-  @media (max-width: 760px) { .crow { grid-template-columns: 60px minmax(0, 1fr) 20px; row-gap: 4px; column-gap: 16px; padding: 20px 0; } .crow__sum { grid-column: 2; grid-row: 2; font-size: 15px; } .crow__go { grid-row: 1; grid-column: 3; } .crow__name { font-size: 20px; } .crow__peek { display: none; } }
+  @media (max-width: 760px) { .crow { grid-template-columns: 60px minmax(0, 1fr) 20px; row-gap: 4px; column-gap: 16px; padding: 16px 0; } .crow__clay { grid-row: 1 / span 2; width: 56px; height: 56px; } .crow__sum { grid-column: 2; grid-row: 2; font-size: 15px; } .crow__go { grid-row: 1; grid-column: 3; } .crow__name { font-size: 20px; } .crow__peek { display: none; } }
   @media (prefers-reduced-motion: reduce) { .crow__go, .crow__peek { transition: none; } }
   .mores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .more { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 10px 10px 26px; border-radius: 22px; background: var(--card); box-shadow: var(--sh); text-decoration: none; transition: transform .5s var(--ease), box-shadow .3s; }
@@ -251,7 +252,7 @@
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: var(--group); }
   .principles li { display: flex; align-items: baseline; gap: 16px; padding: 22px 0 0; border-top: 1px solid var(--line); font: 600 clamp(20px, 1.8vw, 24px)/1.2 var(--sans); letter-spacing: -.03em; }
   .principles .mono { color: var(--acc); font-size: 12px; }
-  @media (pointer: coarse) { .theme, .nav .dsi { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }   /* touch: Apple's 44pt default control size */
+  @media (pointer: coarse) { .theme { width: 44px; height: 44px; } .nav__cv { min-height: 44px; } }   /* touch: Apple's 44pt default control size */
 
   /* about */
   .about__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
@@ -288,7 +289,7 @@
   .ai__list i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
   .ai__list a:hover i { transform: translateX(4px); color: var(--ink); } .ai__list a:hover b { color: var(--acc); }
   .askcard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 26px; border-radius: 28px; background: linear-gradient(180deg, #fff6d6, #fffdf6); box-shadow: inset 0 0 0 1px #f3e3a6; text-decoration: none; overflow: hidden; }
-  .askcard__sun { position: absolute; right: 26px; top: 26px; width: 92px; height: 92px; border-radius: 50%; background: var(--sun); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .07), 0 0 0 14px rgba(255, 213, 74, .25), 0 0 0 30px rgba(255, 213, 74, .12); animation: bob 6s ease-in-out infinite; }
+  .askcard__sun { position: absolute; right: 26px; top: 14px; width: 200px; height: auto; animation: bob 6s ease-in-out infinite; }   /* the real Sunny and Puppy, in clay */
   :root[data-theme="dark"] .askcard { background: linear-gradient(180deg, #2a2412, #161b2a); box-shadow: inset 0 0 0 1px #4a3f1c; }
   :root[data-theme="dark"] .askcard .mono { color: #f0c94a; }
   .askcard .mono { color: #8a6800; } .askcard b { margin-top: 8px; font-size: 24px; letter-spacing: -.03em; } .askcard p { margin-top: 6px; color: var(--body); }
@@ -297,6 +298,7 @@
      live: columns drift past while the section is on screen, hover holds them, toggles and boxes flip. Decoration only (aria-hidden). */
   .prod__card { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); align-items: center; padding-left: clamp(28px, 4vw, 56px); border-radius: 32px; background: var(--card); box-shadow: var(--sh); overflow: hidden; }
   .prod__copy { display: flex; flex-direction: column; align-items: flex-start; padding: 48px 0; }
+  .prod__clay { width: 132px; height: 132px; margin: -20px 0 14px -6px; }
   .prod__live { display: inline-flex; align-items: center; gap: 8px; color: var(--acc); }
   .prod__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2bb673; box-shadow: 0 0 0 4px rgba(43, 182, 115, .18); }
   .prod__copy .h3 { margin-top: 14px; }
@@ -390,6 +392,18 @@
   .copied { display: block; height: 20px; margin-top: 10px; color: #1b8a4f; font-size: 14px; }
   .qa { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); max-width: 980px; margin: var(--group) auto 0; text-align: left; }
   .qa div { padding: 24px 26px; border-radius: 22px; background: var(--card); box-shadow: var(--sh); animation: bob 7s ease-in-out infinite; } .qa div:nth-child(2) { animation-delay: -2.3s; } .qa div:nth-child(3) { animation-delay: -4.6s; } .qa dt { color: var(--muted); } .qa dd { margin-top: 6px; font-size: 16px; }
+  /* Four worlds before the footer: the site's other doors. Portfolio is where the visitor already is, so it is marked, not linked. */
+  .worlds { padding: clamp(48px, 7vw, 88px) 0 clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+  .worlds h2 { font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -.03em; line-height: 1.2; }
+  .worlds ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 28px 0 0; padding: 0; list-style: none; }
+  .worlds a, .worlds li > span { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 8px 14px; border-radius: 20px; color: var(--ink); font-weight: 500; text-align: center; text-decoration: none; }
+  .worlds img { width: min(220px, 100%); height: auto; }
+  .worlds small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 400; }
+  .worlds a:hover { color: var(--acc); }
+  .worlds a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { .worlds a img, .nav .nav__w img, .crow__clay { transition: transform .35s var(--ease); } .worlds a:hover img { transform: translateY(-6px); } .nav .nav__w:hover img, .crow:hover .crow__clay { transform: translateY(-2px) rotate(-3deg); } }
+  .reduce-motion .worlds a:hover img, .reduce-motion .nav .nav__w:hover img, .reduce-motion .crow:hover .crow__clay { transform: none; }
+  @media (max-width: 760px) { .worlds ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .worlds img { width: min(150px, 100%); } }
   .foot { --f: var(--now); --f-ink: var(--now-ink); --f-body: var(--now-body); --f-mute: var(--now-mute); --f-acc: var(--now-acc); --f-line: rgba(255, 255, 255, .12); padding: clamp(56px, 8vw, 96px) 0 calc(28px + env(safe-area-inset-bottom)); background: var(--f); color: var(--f-body); }
   :root[data-theme="dark"] .foot { --f: #060912; --f-ink: var(--ink); --f-body: var(--body); --f-mute: var(--muted); --f-acc: var(--acc); --f-line: var(--line); box-shadow: inset 0 1px 0 var(--line); }
   .foot a { color: inherit; text-decoration: none; } .foot ul { list-style: none; margin: 0; padding: 0; }
@@ -408,7 +422,7 @@
   .foot__up { padding: 6px 0; border: 0; background: none; color: var(--f-ink); font: inherit; cursor: pointer; } .foot__up:hover { color: var(--f-acc); }
   .foot :focus-visible { outline-color: var(--f-acc); }
 
-  /* wide screens: the sections become a rail on the left, as on the classic site; the top bar keeps the brand, tools and resume */
+  /* wide screens: the sections become a rail on the left; the top bar keeps the brand, tools and resume */
   @media (min-width: 1400px) {
     .nav__menu { display: none; }
     .nav__rail { position: fixed; top: 50%; left: 20px; right: auto; z-index: 31; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: translateY(-50%); transition: opacity .3s, visibility 0s linear 0s; }
@@ -416,7 +430,7 @@
     .nav__rail a.l::before { content: ""; display: block; flex: none; width: 14px; height: 2px; border-radius: 2px; background: var(--dim); transition: width .25s var(--ease), background-color .25s; }
     .nav__rail a.l:hover, .nav__rail a.l[aria-current] { background: none; color: var(--ink); }
     .nav__rail a.l:hover::before { width: 22px; background: var(--muted); }
-    .nav__rail a.l[aria-current]::before { width: 28px; background: #ffd54a; }   /* the lamp's yellow, as on the classic rail */
+    .nav__rail a.l[aria-current]::before { width: 28px; background: #ffd54a; }   /* the lamp's yellow */
     .nav__rail a.l span { opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--ease); }
     .nav__rail a.l[aria-current] span, .nav__rail a.l:focus-visible span, .nav__rail:hover a.l span, .nav__rail:focus-within a.l span { opacity: 1; transform: none; }
     html.at-foot .nav__rail { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
@@ -447,7 +461,7 @@
   /* tablet and phone: the spacing scale itself is in the --sec-y / --head-gap / --group tokens at the top */
   @media (max-width: 900px) {
     .feat, .feat:nth-child(even) { gap: 24px; }
-    .ai__list a { grid-template-columns: 36px 1fr auto; gap: 4px 12px; padding: 20px 0; }
+    .ai__list a { gap: 4px 12px; padding: 20px 0; }
   }
   @media (min-width: 561px) and (max-width: 900px) {
     .about__top { display: grid; grid-template-columns: 5fr 7fr; gap: 0 36px; align-items: start; }
@@ -462,10 +476,10 @@
     .about__txt { display: contents; }
     .about__top { gap: 28px; }
     .about__txt .head { order: 0; } .portrait { order: 1; width: min(300px, 86%); } .stats { order: 2; margin-top: 0; }
-    .ai__list a { grid-template-columns: 28px 1fr auto; padding: 18px 0; }
+    .ai__list a { padding: 18px 0; }
     .ai__list b, .more > b, .step > b, .story b { font-size: 18px; }
     .askcard { min-height: 0; padding: 112px 22px 22px; }
-    .askcard__sun { right: 22px; top: 22px; width: 60px; height: 60px; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .07), 0 0 0 10px rgba(255, 213, 74, .25), 0 0 0 20px rgba(255, 213, 74, .12); }
+    .askcard__sun { right: 22px; top: 14px; width: 116px; }
     .askcard b { font-size: 22px; }
     /* Contact: primary on its own row, two short actions side by side, the long one last */
     .contact__act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -503,7 +517,7 @@
   .onb__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   a.onb__t:hover .onb__go { transform: rotate(-45deg); }
   .onb__hi { grid-column: span 5; grid-row: span 2; justify-content: space-between; } .onb__work { grid-column: span 7; } .onb__sun { grid-column: span 4; } .onb__prod { grid-column: span 3; }
-  .onb__prefs { grid-column: span 5; } .onb__ed { grid-column: span 4; } .onb__cv { grid-column: span 3; }
+  .onb__prefs { grid-column: span 7; } .onb__cv { grid-column: span 5; }
   .onb__hi h3 { font-size: clamp(34px, 3.6vw, 52px); line-height: .98; letter-spacing: -.045em; }
   .onb__me { display: flex; align-items: center; gap: 14px; }
   .onb__me img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
@@ -527,12 +541,6 @@
   .onb__sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s var(--ease); }
   .onb__sw[aria-checked="true"] { background: var(--btn); } .onb__sw[aria-checked="true"]::after { transform: translateX(20px); }
   .onb__note { color: var(--muted) !important; font-size: 13px !important; }
-  .onb__eds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
-  .onb__eds > * { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); font: 600 13px/1.2 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
-  .onb__eds [aria-current] { box-shadow: inset 0 0 0 2px var(--acc); }
-  .onb__eds i { display: block; width: 100%; height: 38px; border-radius: 8px; }
-  .onb__st i { background: radial-gradient(circle, var(--dotc) 1px, transparent 1.4px) 0 0 / 8px 8px, var(--card); box-shadow: inset 0 0 0 1px var(--line); }
-  .onb__cl i { background: linear-gradient(#ffe8a3 0 55%, #7fb2d9 55%); }
   .onb__links { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
   .onb__links a { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--soft); font-size: 13.5px; font-weight: 500; text-decoration: none; }
   .onb__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
@@ -544,8 +552,8 @@
   @media (prefers-reduced-motion: reduce) { .onb__t { animation: none; } }
   @media (max-width: 900px) {
     .onb__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .onb__hi, .onb__work, .onb__prefs { grid-column: span 2; } .onb__hi { grid-row: auto; min-height: 280px; }
-    .onb__sun, .onb__prod, .onb__ed, .onb__cv { grid-column: span 1; }
+    .onb__hi, .onb__work, .onb__prefs, .onb__cv { grid-column: span 2; } .onb__hi { grid-row: auto; min-height: 280px; }
+    .onb__sun, .onb__prod { grid-column: span 1; }
   }
   @media (max-width: 560px) {
     .onb { place-items: start center; padding: calc(20px + env(safe-area-inset-top)) 14px 0; }
@@ -658,11 +666,11 @@ html.no-sunny .sunny { display: none !important; }
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="ganeshuxcraft.in, top of page"><svg class="pendant" viewBox="0 0 260 300" width="28" height="32" aria-hidden="true" focusable="false"><defs><linearGradient id="pendantCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc6e"/><stop offset="1" stop-color="#ffeaa8"/></linearGradient></defs><g class="pendant__lamp"><polygon class="pendant__cone" points="92,86 168,86 260,275 0,275" fill="url(#pendantCone)"/><circle class="pendant__bulb" cx="130" cy="86" r="13" fill="#ffd54a"/><path class="pendant__ink" d="M78 84A52 40 0 0 1 182 84Z" fill="#15161a"/><rect class="pendant__ink" x="76" y="82" width="108" height="5" rx="2.5" fill="#15161a"/><path class="pendant__cord" d="M130 2V46" stroke="#15161a" stroke-width="4" stroke-linecap="round"/></g><ellipse class="pendant__pool" cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path class="pendant__g pendant__ink" d="M 142.5 234.6 Q 130.1 230.9 124.1 228.5 Q 118.0 226.0 116.1 224.0 Q 114.1 222.0 114.1 219.6 Q 114.1 217.2 116.0 215.3 Q 117.8 213.5 120.5 212.4 L 120.7 211.6 Q 113.0 213.3 108.4 215.7 Q 103.9 218.0 102.0 221.1 Q 100.0 224.1 100.0 227.9 Q 100.0 232.1 102.9 235.3 Q 105.8 238.4 112.8 241.2 Q 119.8 244.0 132.3 247.4 Q 142.6 250.0 148.2 252.6 Q 153.8 255.3 155.9 258.4 Q 158.1 261.6 158.1 265.4 Q 158.1 271.1 155.0 275.0 Q 151.9 278.9 145.7 281.0 Q 139.5 283.0 130.3 283.0 Q 112.9 283.0 104.6 276.0 Q 96.3 269.0 96.3 257.6 Q 96.3 251.6 101.5 247.1 Q 106.6 242.6 116.6 240.9 L 116.4 239.8 Q 98.9 242.4 91.4 248.1 Q 84.0 253.9 84.0 262.1 Q 84.0 268.5 88.8 273.7 Q 93.6 278.8 103.7 281.7 Q 113.7 284.6 129.3 284.6 Q 149.7 284.6 160.9 277.2 Q 172.1 269.7 172.1 258.0 Q 172.1 252.2 169.6 248.0 Q 167.1 243.8 160.7 240.6 Q 154.3 237.4 142.5 234.6Z M 143.3 151.9 144.6 151.9 Q 146.9 148.2 149.3 145.9 Q 151.6 143.6 154.3 143.6 Q 156.3 143.6 157.8 145.2 Q 159.3 146.9 160.8 149.0 Q 162.3 151.2 164.1 152.8 Q 165.9 154.4 168.5 154.4 Q 172.2 154.4 174.1 152.2 Q 176.0 150.0 176.0 146.3 Q 176.0 141.4 172.6 138.2 Q 169.2 135.0 163.6 135.0 Q 157.2 135.0 152.6 139.3 Q 148.0 143.6 144.1 150.4Z M 165.2 179.3 Q 165.2 170.3 160.6 162.8 Q 155.9 155.3 147.6 150.9 Q 139.2 146.4 127.9 146.4 Q 115.8 146.4 107.0 151.0 Q 98.2 155.6 93.4 163.4 Q 88.7 171.3 88.7 181.2 Q 88.7 190.1 93.5 197.4 Q 98.3 204.7 106.9 209.1 Q 115.5 213.4 126.7 213.4 Q 137.6 213.4 146.3 209.0 Q 155.0 204.6 160.1 196.9 Q 165.2 189.2 165.2 179.3Z M 123.5 148.3 Q 133.5 148.1 139.9 157.2 Q 146.3 166.3 147.2 181.4 Q 148.1 194.8 143.2 202.9 Q 138.2 211.1 129.8 211.4 Q 123.5 211.5 118.4 207.4 Q 113.2 203.2 110.0 195.7 Q 106.8 188.2 106.2 178.4 Q 105.7 169.6 107.8 162.9 Q 109.9 156.2 114.0 152.3 Q 118.1 148.5 123.5 148.3Z" fill="#15161a"/></svg><span>ganeshuxcraft.in</span></a>
-  <div class="nav__rail" id="navRail"><a class="l" href="#top"><span>Hey</span></a><a class="l" href="#work"><span>Work</span></a><a class="l" href="#process"><span>Process</span></a><a class="l" href="#products"><span>Products</span></a><a class="l" href="#about"><span>About</span></a><a class="l" href="#ai"><span>AI</span></a><a class="l" href="#gallery"><span>Playground</span></a><a class="l" href="#contact"><span>Contact</span></a></div>
+  <div class="nav__rail" id="navRail"><a class="l" href="#top"><span>Hey</span></a><a class="l" href="#work"><span>Work</span></a><a class="l" href="#process"><span>Process</span></a><a class="l" href="#products"><span>Products</span></a><a class="l" href="#about"><span>About</span></a><a class="l" href="#ai"><span>AI</span></a><a class="l" href="#gallery"><span>Playground</span></a><a class="l" href="#contact"><span>Contact</span></a><a class="l l--out" href="/worlds/"><span>All worlds</span></a></div>
+  <a class="nav__w" href="/worlds/"><img src="/assets/clay/world-nav.webp" alt="" width="104" height="104">All worlds</a>
   <a class="nav__ext" href="https://gallery.ganeshuxcraft.in/">UI Gallery<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4"/></svg></a>
   <span class="ucl">
     <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="ico sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></button>
-    <a class="dsi" href="/classic/" data-design="classic" aria-label="See this page in the classic design" data-tip="Classic design"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9a6.1 6.1 0 1 0 0 12.2c.9 0 1.4-.6 1.4-1.3 0-1-.9-1.3-.9-2.1 0-.8.6-1.3 1.4-1.3h1.6a2.6 2.6 0 0 0 2.6-2.6A6.1 6.1 0 0 0 8 1.9Z"/><circle cx="5" cy="7.2" r=".5"/><circle cx="7.4" cy="4.9" r=".5"/><circle cx="10.5" cy="5.4" r=".5"/></svg></a>
     <button class="theme" id="prefsToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility and preferences" data-tip="Accessibility &amp; preferences"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.3"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.3" r="1.4" fill="currentColor" stroke="none"/><path d="M7 10.2c3.3.9 6.7.9 10 0"/><path d="M12 10.8v3.4l-2.1 4.2M12 14.2l2.1 4.2"/></svg></button>
   </span>
   <a class="pill nav__cv" href="/assets/Ganeshkumar-B-Resume.pdf" download="Ganeshkumar-B-Resume.pdf" aria-label="Download resume (PDF)" data-tip="Download PDF"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Resume</span></a>
@@ -694,7 +702,7 @@ html.no-sunny .sunny { display: none !important; }
       <div class="feats">
     <article class="feat" aria-labelledby="ft01">
       <div class="feat__txt">
-        <span class="num mono"><i></i> Zobot</span>
+        <span class="num mono"><img class="feat__clay" src="/assets/clay/zobot-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><i></i> Zobot</span>
         <h3 id="ft01" class="h3">Building conversations, visually.</h3>
         <p>A visual canvas for creating complex chatbot experiences.</p>
         <p class="meta mono">Sole designer, 2018 · Refined to 2024 · Web app</p>
@@ -704,7 +712,7 @@ html.no-sunny .sunny { display: none !important; }
     </article>
     <article class="feat" aria-labelledby="ft02">
       <div class="feat__txt">
-        <span class="num mono"><i></i> Operator Console</span>
+        <span class="num mono"><img class="feat__clay" src="/assets/clay/console-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><i></i> Operator Console</span>
         <h3 id="ft02" class="h3">From chaos to clarity.</h3>
         <p>Conversations, queues, and visitor context in one focused workspace.</p>
         <p class="meta mono">Product designer · Experience redesign · Web</p>
@@ -715,11 +723,11 @@ html.no-sunny .sunny { display: none !important; }
       </div>
       <div class="more-head"><span class="mono">More case studies</span></div>
       <ul class="crows">
-        <li><a class="crow" href="case-design-system.html"><span class="crow__n mono"><i></i>03</span><b class="crow__name">Design system</b><span class="crow__sum">A shared foundation connecting components, tokens and code.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--ds"><div class="pc card" style="left:5%;top:7%;width:33%"><b class="aa hd">Aa</b><span class="mut"><i class="sk" style="width:8.5em"></i></span></div><div class="pc card" style="left:42%;top:7%;width:28%"><i class="sw"></i><span class="mut"><i class="sk" style="width:4.5em"></i></span></div><div class="pc bare" style="left:75%;top:11%"><span class="btnp">Primary</span></div><div class="pc card row3" style="left:5%;top:43%;width:90%"><span><em><i class="sk" style="width:4.5em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.0em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.5em"></i></em><b class="btnp sm">Start chat</b></span></div><div class="pc card nums" style="left:5%;top:72%;width:90%"><span><b>147</b><i class="sk" style="width:4.5em"></i></span><span><b>26</b><i class="sk" style="width:5.0em"></i></span><span><b>359</b><i class="sk" style="width:4.0em"></i></span><span><b>3</b><i class="sk" style="width:4.5em"></i></span><span><b>2</b><i class="sk" style="width:3.0em"></i></span></div></span></span></a></li>
-        <li><a class="crow" href="case-reports.html"><span class="crow__n mono"><i></i>04</span><b class="crow__name">Reports and analytics</b><span class="crow__sum">Seven report groups in one place, each answering one question.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--chart"><div class="pc card" style="left:7%;top:12%;width:56%;height:76%"><span class="lbl"><i class="sk" style="width:5.5em"></i></span><b class="big">12K</b><span class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:46%"></i><i class="on" style="height:88%"></i><i style="height:64%"></i></span></div><div class="pc card" style="left:68%;top:20%;width:26%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="big">86%</b></div></span></span></a></li>
-        <li><a class="crow" href="case-brand-configuration.html"><span class="crow__n mono"><i></i>05</span><b class="crow__name">Brand configuration</b><span class="crow__sum">Admins set up web, SDK and WhatsApp themselves, no developer needed.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--brand"><div class="pc card ch" style="left:8%;top:12%;width:60%"><b class="hd">Website</b><span class="tg on"></span></div><div class="pc card ch" style="left:24%;top:40%;width:60%"><b class="hd">Mobile SDK</b><span class="tg on"></span></div><div class="pc card ch" style="left:8%;top:68%;width:60%"><b class="hd">WhatsApp</b><span class="tg"></span></div></span></span></a></li>
-        <li><a class="crow" href="case-outbound.html"><span class="crow__n mono"><i></i>06</span><b class="crow__name">Outbound campaigns</b><span class="crow__sum">Campaigns on WhatsApp, web and mobile, with results in one dashboard.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--send"><div class="pc card" style="left:7%;top:12%;width:54%"><span class="lbl"><i class="sk" style="width:4.5em"></i></span><b class="hd">Festival offer</b><span class="mut"><i class="sk" style="width:9.0em"></i></span></div><div class="pc bare" style="left:34%;top:62%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span></a></li>
-        <li><a class="crow" href="case-feedback.html"><span class="crow__n mono"><i></i>07</span><b class="crow__name">Rating and Feedback</b><span class="crow__sum">Rating, follow-up replies and surveys in one loop, inside the chat.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--rate"><div class="pc card" style="left:7%;top:10%;width:70%"><b class="hd">How was the chat?</b><span class="stars">★★★★<span class="stars off">★</span></span></div><div class="pc bare" style="left:34%;top:68%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span></a></li>
+        <li><a class="crow" href="case-design-system.html"><img class="crow__clay" src="/assets/clay/dsys-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><b class="crow__name">Design system</b><span class="crow__sum">A shared foundation connecting components, tokens and code.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--ds"><div class="pc card" style="left:5%;top:7%;width:33%"><b class="aa hd">Aa</b><span class="mut"><i class="sk" style="width:8.5em"></i></span></div><div class="pc card" style="left:42%;top:7%;width:28%"><i class="sw"></i><span class="mut"><i class="sk" style="width:4.5em"></i></span></div><div class="pc bare" style="left:75%;top:11%"><span class="btnp">Primary</span></div><div class="pc card row3" style="left:5%;top:43%;width:90%"><span><em><i class="sk" style="width:4.5em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.0em"></i></em><b><i class="dot"></i><i class="sk" style="width:4.0em"></i></b></span><span class="ar">→</span><span><em><i class="sk" style="width:4.5em"></i></em><b class="btnp sm">Start chat</b></span></div><div class="pc card nums" style="left:5%;top:72%;width:90%"><span><b>147</b><i class="sk" style="width:4.5em"></i></span><span><b>26</b><i class="sk" style="width:5.0em"></i></span><span><b>359</b><i class="sk" style="width:4.0em"></i></span><span><b>3</b><i class="sk" style="width:4.5em"></i></span><span><b>2</b><i class="sk" style="width:3.0em"></i></span></div></span></span></a></li>
+        <li><a class="crow" href="case-reports.html"><img class="crow__clay" src="/assets/clay/reports-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><b class="crow__name">Reports and analytics</b><span class="crow__sum">Seven report groups in one place, each answering one question.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--chart"><div class="pc card" style="left:7%;top:12%;width:56%;height:76%"><span class="lbl"><i class="sk" style="width:5.5em"></i></span><b class="big">12K</b><span class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:46%"></i><i class="on" style="height:88%"></i><i style="height:64%"></i></span></div><div class="pc card" style="left:68%;top:20%;width:26%"><span class="lbl"><i class="sk" style="width:4.0em"></i></span><b class="big">86%</b></div></span></span></a></li>
+        <li><a class="crow" href="case-brand-configuration.html"><img class="crow__clay" src="/assets/clay/brand-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><b class="crow__name">Brand configuration</b><span class="crow__sum">Admins set up web, SDK and WhatsApp themselves, no developer needed.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--brand"><div class="pc card ch" style="left:8%;top:12%;width:60%"><b class="hd">Website</b><span class="tg on"></span></div><div class="pc card ch" style="left:24%;top:40%;width:60%"><b class="hd">Mobile SDK</b><span class="tg on"></span></div><div class="pc card ch" style="left:8%;top:68%;width:60%"><b class="hd">WhatsApp</b><span class="tg"></span></div></span></span></a></li>
+        <li><a class="crow" href="case-outbound.html"><img class="crow__clay" src="/assets/clay/outbound-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><b class="crow__name">Outbound campaigns</b><span class="crow__sum">Campaigns on WhatsApp, web and mobile, with results in one dashboard.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--send"><div class="pc card" style="left:7%;top:12%;width:54%"><span class="lbl"><i class="sk" style="width:4.5em"></i></span><b class="hd">Festival offer</b><span class="mut"><i class="sk" style="width:9.0em"></i></span></div><div class="pc bare" style="left:34%;top:62%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span></a></li>
+        <li><a class="crow" href="case-feedback.html"><img class="crow__clay" src="/assets/clay/feedback-s.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><b class="crow__name">Rating and Feedback</b><span class="crow__sum">Rating, follow-up replies and surveys in one loop, inside the chat.</span><svg class="ico crow__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="crow__peek" aria-hidden="true"><span class="canvas canvas--sm canvas--rate"><div class="pc card" style="left:7%;top:10%;width:70%"><b class="hd">How was the chat?</b><span class="stars">★★★★<span class="stars off">★</span></span></div><div class="pc bare" style="left:34%;top:68%"><span class="bub bub--me"><span class="sks"><i class="sk" style="width:12em"></i><i class="sk" style="width:7.5em"></i></span></span></div></span></span></a></li>
       </ul>
     </div>
   </section>
@@ -752,10 +760,11 @@ html.no-sunny .sunny { display: none !important; }
       </div>
       <article class="prod__card">
         <div class="prod__copy">
+          <img class="prod__clay" src="/assets/clay/world-ui-gallery-s.webp" alt="" width="280" height="280" loading="lazy" decoding="async">
           <span class="mono prod__live">Live · Built with AI</span>
           <h3 class="h3">UI Gallery</h3>
           <p>Copy-paste UI styles in plain HTML and CSS. Light and dark, accessible by default, with the tokens and a Figma kit.</p>
-          <div class="prod__stat"><div><b>645</b><span>styles</span></div><div><b>51</b><span>components</span></div></div>
+          <div class="prod__stat"><div><b>865</b><span>styles</span></div><div><b>87</b><span>components</span></div></div>
           <a class="pill" href="https://gallery.ganeshuxcraft.in/">Open UI Gallery <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
         <div class="prod__wall" aria-hidden="true"><div class="prod__col"><span class="prod__tile"><span class="g-tab v-box"><b>Styles</b><span>States</span><span>Code</span></span></span><span class="prod__tile"><span class="g-t v-square"><i></i></span></span><span class="prod__tile"><span class="g-b v-solid">Publish</span></span><span class="prod__tile"><span class="g-c v-brutal on"><i></i>Remember me</span></span><span class="prod__tile"><span class="g-i v-line">acme-design</span></span><span class="prod__tile"><span class="g-ba v-soft">New</span></span><span class="prod__tile"><span class="g-c v-round on"><i></i>Remember me</span></span><span class="prod__tile"><span class="g-b v-brutal">Publish</span></span><span class="prod__tile"><span class="g-b v-outline">Publish</span></span><span class="prod__tile"><span class="g-b v-ghost">Publish</span></span><span class="prod__tile"><span class="g-tab v-box"><b>Styles</b><span>States</span><span>Code</span></span></span><span class="prod__tile"><span class="g-t v-square"><i></i></span></span><span class="prod__tile"><span class="g-b v-solid">Publish</span></span><span class="prod__tile"><span class="g-c v-brutal on"><i></i>Remember me</span></span><span class="prod__tile"><span class="g-i v-line">acme-design</span></span><span class="prod__tile"><span class="g-ba v-soft">New</span></span><span class="prod__tile"><span class="g-c v-round on"><i></i>Remember me</span></span><span class="prod__tile"><span class="g-b v-brutal">Publish</span></span><span class="prod__tile"><span class="g-b v-outline">Publish</span></span><span class="prod__tile"><span class="g-b v-ghost">Publish</span></span></div><div class="prod__col"><span class="prod__tile"><span class="g-b v-dark">Publish</span></span><span class="prod__tile"><span class="g-b v-glass">Publish</span></span><span class="prod__tile"><span class="g-tab v-under"><b>Styles</b><span>States</span><span>Code</span></span></span><span class="prod__tile"><span class="g-ba v-brutal">New</span></span><span class="prod__tile"><span class="g-ba v-outline">New</span></span><span class="prod__tile"><span class="g-b v-neo">Publish</span></span><span class="prod__tile"><span class="g-ba v-solid">New</span></span><span class="prod__tile"><span class="g-i v-pill">acme-design</span></span><span class="prod__tile"><span class="g-ba v-dot">New</span></span><span class="prod__tile"><span class="g-t v-brutal on"><i></i></span></span><span class="prod__tile"><span class="g-b v-dark">Publish</span></span><span class="prod__tile"><span class="g-b v-glass">Publish</span></span><span class="prod__tile"><span class="g-tab v-under"><b>Styles</b><span>States</span><span>Code</span></span></span><span class="prod__tile"><span class="g-ba v-brutal">New</span></span><span class="prod__tile"><span class="g-ba v-outline">New</span></span><span class="prod__tile"><span class="g-b v-neo">Publish</span></span><span class="prod__tile"><span class="g-ba v-solid">New</span></span><span class="prod__tile"><span class="g-i v-pill">acme-design</span></span><span class="prod__tile"><span class="g-ba v-dot">New</span></span><span class="prod__tile"><span class="g-t v-brutal on"><i></i></span></span></div><div class="prod__col"><span class="prod__tile"><span class="g-c v-solid on"><i></i>Remember me</span></span><span class="prod__tile"><span class="g-tab v-pill"><b>Styles</b><span>States</span><span>Code</span></span></span><span class="prod__tile"><span class="g-t v-solid on"><i></i></span></span><span class="prod__tile"><span class="g-i v-under">acme-design</span></span><span class="prod__tile"><span class="g-i v-filled">acme-design</span></span><span class="prod__tile"><span class="g-i v-brutal">acme-design</span></span><span class="prod__tile"><span class="g-t v-ios on"><i></i></span></span><span class="prod__tile"><span class="g-b v-soft">Publish</span></span><span class="prod__tile"><span class="g-t v-line on"><i></i></span></span><span class="prod__tile"><span class="g-c v-solid on"><i></i>Remember me</span></span><span class="prod__tile"><span class="g-tab v-pill"><b>Styles</b><span>States</span><span>Code</span></span></span><span class="prod__tile"><span class="g-t v-solid on"><i></i></span></span><span class="prod__tile"><span class="g-i v-under">acme-design</span></span><span class="prod__tile"><span class="g-i v-filled">acme-design</span></span><span class="prod__tile"><span class="g-i v-brutal">acme-design</span></span><span class="prod__tile"><span class="g-t v-ios on"><i></i></span></span><span class="prod__tile"><span class="g-b v-soft">Publish</span></span><span class="prod__tile"><span class="g-t v-line on"><i></i></span></span></div></div>
@@ -806,7 +815,7 @@ html.no-sunny .sunny { display: none !important; }
       <li><a href="meet-sunny.html"><b>Meet Sunny, the mascot</b><span>How a little sun with a sprout got 20 emotions, 25 acts and a dog.</span><i aria-hidden="true">→</i></a></li>
         </ul>
         <div class="askcard">
-          <span class="askcard__sun" aria-hidden="true"></span>
+          <img class="askcard__sun" src="/assets/clay/sunny-puppy.webp" alt="" width="440" height="337" loading="lazy" decoding="async">
           <span class="mono">Meet Sunny</span>
           <b>Curious about my work?</b>
           <p>Sunny knows a little about my process, projects, and design decisions.</p>
@@ -874,6 +883,13 @@ html.no-sunny .sunny { display: none !important; }
     </div>
   </section>
 </main>
+
+<section class="worlds" aria-labelledby="worldsTitle">
+  <div class="wrap">
+    <h2 id="worldsTitle">Step back out to the worlds</h2>
+    <ul><li><span aria-current="true"><img src="/assets/clay/world-portfolio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Portfolio<small>You are here</small></span></span></li><li><a href="https://gallery.ganeshuxcraft.in/"><img src="/assets/clay/world-ui-gallery.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>UI Gallery</span></a></li><li><a href="meet-sunny.html"><img src="/assets/clay/world-mascot-gallery.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Mascot Gallery</span></a></li><li><a href="https://prompts.ganeshuxcraft.in/"><img src="/assets/clay/world-prompt-gallery.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Prompt Gallery</span></a></li></ul>
+  </div>
+</section>
 
 <footer class="foot">
   <div class="wrap">
@@ -943,11 +959,7 @@ html.no-sunny .sunny { display: none !important; }
         </div>
         <p class="onb__note">Change these any time from the accessibility button.</p>
       </div>
-      <div class="onb__t onb__ed" style="--i:5">
-        <span class="mono">Two designs</span><h3>Same site, your pick.</h3>
-        <div class="onb__eds"><button type="button" class="onb__st" aria-current="true" data-onb-close><i></i>Studio</button><a class="onb__cl" href="/classic/"><i></i>Classic</a></div>
-      </div>
-      <div class="onb__t onb__cv" style="--i:6">
+      <div class="onb__t onb__cv" style="--i:5">
         <span class="mono">Hiring?</span><h3>The short version.</h3>
         <div class="onb__links"><a href="/assets/Ganeshkumar-B-Resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a><a href="hire.html">Quick answers <span aria-hidden="true">→</span></a></div>
       </div>
