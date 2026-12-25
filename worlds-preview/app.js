@@ -39,12 +39,37 @@ const skyM = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniform
   }`.replace(';#include', ';\n#include') });
 const skyMesh = new T.Mesh(new T.PlaneGeometry(2, 2), skyM); skyMesh.frustumCulled = false; skyMesh.renderOrder = -10; scene.add(skyMesh);
 
+const seaM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { lo: { value: new T.Color() }, hi: { value: new T.Color() }, sh: { value: new T.Color() }, t: { value: 0 }, x: { value: 0 }, sky: { value: new T.Color() }, rf: { value: null }, rm: { value: new T.Matrix4() }, ro: { value: 0 }, w: { value: Array.from({ length: 5 }, () => new T.Vector2(0, 99)) } },
+  vertexShader: 'varying vec3 p;varying vec4 ru;uniform mat4 rm;void main(){vec4 q=modelMatrix*vec4(position,1.);p=q.xyz;ru=rm*q;gl_Position=projectionMatrix*viewMatrix*q;}',
+  fragmentShader: `varying vec3 p;varying vec4 ru;uniform vec3 lo,hi,sh,sky;uniform float t,x,ro;uniform sampler2D rf;uniform vec2 w[5];vec2 h(vec2 q){return fract(sin(vec2(dot(q,vec2(127.1,311.7)),dot(q,vec2(269.5,183.3))))*43758.5453);}
+  float puff(vec2 q){vec2 i=floor(q),f=fract(q);float s=0.;for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){vec2 g=vec2(a,b),o=h(i+g)*.8+.1;vec2 d=g+o-f;s+=exp(-7.*dot(d,d));}return s;}
+  void main(){vec2 q=p.xz+vec2(t*.22-x,0.);float a=puff(q*.21),b=puff(q*.5+vec2(t*.03,7.)),k=smoothstep(.15,1.15,a*.72+b*.36);vec2 m=(p.xz-w[0]-vec2(0.,1.))/vec2(1.,1.);
+  float clear=0.;for(int i=0;i<5;i++){vec2 d=(p.xz-w[i])/vec2(13.,8.);clear+=exp(-dot(d,d));}k*=1.-.62*min(clear,1.);float wet=smoothstep(.62,.18,k);
+  float rip=sin(p.z*2.3+t*.9+sin(p.x*.7+t*.4)*1.4);vec3 wa=mix(lo,sky,.62)+rip*.012;vec4 rr=texture2D(rf,ru.xy/ru.w+vec2(rip*.0035,0.));wa=mix(wa,rr.rgb/max(rr.a,.01),rr.a*ro);vec3 c=mix(mix(lo,hi,smoothstep(.1,.8,k)),wa,wet);float s=0.;for(int i=0;i<5;i++){vec2 d=(p.xz-w[i])/vec2(4.6,3.4);s+=exp(-dot(d,d));}c=mix(c,sh,min(s,1.)*.34);
+  float far=smoothstep(-46.,-14.,p.z),side=smoothstep(34.,18.,abs(p.x));gl_FragColor=vec4(c,mix(.30+.62*k,.86,wet)*far*side);
+  #include <colorspace_fragment>
+  }` });
+const sea = new T.Mesh(new T.PlaneGeometry(80, 120), seaM); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -6.3, 8); sea.renderOrder = -5; scene.add(sea);
+
+const REFLECT = !matchMedia('(pointer: coarse)').matches && innerWidth >= 720, mir = REFLECT && new T.WebGLRenderTarget(720, 480, { type: T.HalfFloatType }), mcam = new T.PerspectiveCamera(70, 1.5, 1, 90), BIAS = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), mA = new T.Vector3(), mB = new T.Vector3(); let mt0 = 0;
+if (mir) seaM.uniforms.rf.value = mir.texture;
+function mirror() {   // every second frame, small, and only the worlds: skipped on phones and on slow machines
+  if (!mir || dpr <= 1 && slow > .024) { seaM.uniforms.ro.value = 0; return; } if (mt0++ % 2) return; const h = sea.position.y * 2; cam.getWorldDirection(mB); mcam.position.set(cam.position.x, h - cam.position.y, cam.position.z); mA.set(cam.position.x + mB.x, h - cam.position.y - mB.y, cam.position.z + mB.z); mcam.up.set(0, 1, 0); mcam.lookAt(mA); mcam.updateMatrixWorld(); seaM.uniforms.rm.value.copy(BIAS).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse); seaM.uniforms.ro.value = .5;
+  const off = scene.children.filter(o => o !== ring && !o.isLight && o.visible); off.forEach(o => { o.visible = false; }); gl.setRenderTarget(mir); gl.setClearColor(0, 0); gl.clear(); gl.render(scene, mcam); gl.setRenderTarget(null); off.forEach(o => { o.visible = true; });
+}
+
 const gltf = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('lib/draco/')).setMeshoptDecoder(MeshoptDecoder), tl = new T.TextureLoader();
 const load = f => gltf.loadAsync(`models/${f}.glb`); const again = async f => { try { return await load(f); } catch { await new Promise(r => setTimeout(r, 500)); return load(f); } };
 async function bake(i) { const [g, m] = await Promise.all([again('w' + i), tl.loadAsync(`models/w${i}.webp`).catch(() => tl.loadAsync(`models/w${i}.webp?1`))]); m.flipY = false; m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; return [g, m]; }
 // haze that reaches the worlds beside you early but never wipes out the far ones
 const haze = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', 'float hz = .84 * pow(clamp((vFogDepth - fogNear) / (fogFar - fogNear), 0., 1.), .7); gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, hz);'); };
-const clayMat = m => { const c = new T.MeshStandardMaterial({ color: '#050505', emissive: '#ffffff', emissiveMap: m, emissiveIntensity: 1.5, roughness: .52, metalness: 0, envMapIntensity: .55 }); c.onBeforeCompile = haze; return c; };
+// faint finger marks pressed into the clay: ridged ovals, here and there, fading out when too small to draw
+const prints = sh => { haze(sh); sh.vertexShader = 'varying vec3 vPp, vPn;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPp = position * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz)); vPn = normal;');
+  sh.fragmentShader = `varying vec3 vPp, vPn;
+  float ph(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5453);}
+  float thumb(vec2 p){p/=.74;vec2 c=floor(p),f=fract(p)-.5;float k=ph(c);if(k>.42)return 0.;float a=k*15.,s=sin(a),o=cos(a);f=mat2(o,-s,s,o)*f;f.x*=1.38;float e=length(f+vec2(0.,.07)),m=smoothstep(.40,.20,length(f)),w=fwidth(e)*52.;return m*(sin(e*52.)*.62*smoothstep(2.4,.9,w)-.55);}
+  ` + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nvec3 pw = pow(abs(normalize(vPn)), vec3(6.)); pw /= pw.x + pw.y + pw.z; totalEmissiveRadiance *= 1. + .075 * (thumb(vPp.zy) * pw.x + thumb(vPp.xz) * pw.y + thumb(vPp.xy) * pw.z);'); };
+const clayMat = (m, hand) => { const c = new T.MeshStandardMaterial({ color: '#050505', emissive: '#ffffff', emissiveMap: m, emissiveIntensity: 1.5, roughness: .52, metalness: 0, envMapIntensity: .55 }); c.onBeforeCompile = hand ? prints : haze; c.customProgramCacheKey = () => hand ? 'prints' : 'haze'; return c; };
 
 // ---------- ring ----------
 const ring = new T.Group(); ring.position.z = -RING; scene.add(ring);
@@ -73,9 +98,9 @@ function shadow(r) { const m = new T.Mesh(new T.PlaneGeometry(r * 2, r * 1.7), n
 let glowMat = new T.SpriteMaterial({ map: softTex, color: '#ffd27a', transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending });
 const TIP = { console: 1, zobot: 1, dsys: 1, reports: 1, brand: 1, outbound: 1, feedback: 1 };
 async function world(i) {
-  const [g, m] = await bake(i === 4 ? 6 : i), w = W[i], mat = clayMat(m); w.mats.push(mat); g.scene.updateMatrixWorld(true); const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); });
-  for (const o of ms) { const n = o.name; o.material = mat; { const mw = o.matrixWorld.clone(); w.f.add(o); mw.decompose(o.position, o.quaternion, o.scale); } w.parts[n] = o; o.userData.h = new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).max.y; if (n === 'base') continue; const r = springy(o, { part: n, w: i }); r.p0 = o.position.clone(); r.q0 = o.quaternion.clone(); if (CASES[n]) { r.name = CASES[n][0]; r.href = ROOT + CASES[n][1]; } if (/^(tog|sw)/.test(n)) r.on = /1$|R$/.test(n) ? 0 : 1; }
-  for (const l of w.lamps) { const s = new T.Sprite(glowMat); s.position.copy(V(l[0], l[1], l[2] + .95)); s.scale.setScalar(1.7); w.f.add(s); }
+  const [g, m] = await bake(i === 4 ? 6 : i), w = W[i], mat = clayMat(m, 1); w.mats.push(mat); g.scene.updateMatrixWorld(true); const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); });
+  for (const o of ms) { const n = o.name; o.material = mat; { const mw = o.matrixWorld.clone(); w.f.add(o); mw.decompose(o.position, o.quaternion, o.scale); } w.parts[n] = o; o.userData.h = new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).max.y; if (n === 'base') continue; const r = springy(o, { part: n, w: i }); r.p0 = o.position.clone(); r.q0 = o.quaternion.clone(); if (CASES[n]) { r.name = CASES[n][0]; r.href = ROOT + CASES[n][1]; } if (!/^tree|flag/.test(n)) { o.material = r.mat = clayMat(m, 1); w.mats.push(r.mat); } if (/^(tog|sw)/.test(n)) r.on = /1$|R$/.test(n) ? 0 : 1; }
+  for (const l of w.lamps) { const s = new T.Sprite(glowMat); s.position.copy(V(l[0], l[1], l[2] + .95)); s.scale.setScalar(1.7); w.f.add(s); (w.glows ||= []).push(s); }
   if (i === 0) water(w.f); dress(i);
   if (i === 1) for (const n in w.parts) if (w.parts[n].userData.r) w.parts[n].userData.r.toy = 1;
 }
@@ -124,7 +149,7 @@ function panel(i) {
 const ray = new T.Raycaster(); let over = null, down = null;
 function hit() { if (!ready || drag?.moved) return null; ray.setFromCamera(mouse, cam); const w = W[mod(Math.round(pos), N)], list = [...pick, ...Object.values(w.parts).filter(o => o.name !== 'base'), ...hitClouds]; if (balloon) list.push(balloon); const h = ray.intersectObjects(list, false).find(h => { const r = h.object.userData.r; return r && (r.w === undefined || r.w === mod(Math.round(pos), N)); }); return h ? h.object.userData.r : null; }
 function hop(r, k = 1) { if (r.actor) r.actor.sv += 2.2 * k; else r.v += 2.6 * k; }
-function hover(r) { if (r === over) return; if (over && !over.actor) over.hov = 0; document.querySelector('.cases a.on')?.classList.remove('on'); over = r; cv.classList.toggle('hit', !!r); if (!r) return; if (!r.actor) r.hov = 1; hop(r, r.cloud ? .7 : 1);
+function hover(r) { if (r === over) return; if (over && !over.actor) over.hov = 0; document.querySelector('.cases a.on')?.classList.remove('on'); over = r; cv.classList.toggle('hit', !!r); $('ball').classList.toggle('big', !!r); if (!r) return; if (!r.actor) r.hov = 1; hop(r, r.cloud ? .7 : 1);
   if (r.who === 'sunny' && !sunny.busy) sunny.play('STATE_WINKING', .15, true); if (r.who === 'pup' && !pup.busy) pup.play('Idle_Head_Tilt', .2, true); if (r.who === 'host' && !r.actor.busy) r.actor.play('happy', .2, true); if (r.href) document.querySelector(`.cases a[data-k="${r.part}"]`)?.classList.add('on'); }
 const SUN = ['SUNNY_JUMP', 'SUNNY_LAUGH', 'SUNNY_HELLO', 'SUNNY_EXCITED'], PUP = ['Happy_Bounce', 'Paw_Wave', 'Bark', 'Play_Bow'], HOST = ['power', 'jump', 'celebrate']; let nS = 0, nP = 0, nH = 0;
 function press(r) {
@@ -170,9 +195,10 @@ function air(dt, i) {   // wind and birds, soft clicks, birds, a typewriter, a c
 function pop(h) { if (!on) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(h, t); o.frequency.exponentialRampToValueAtTime(h * 1.7, t + .07); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .16); o.connect(g).connect(ac.destination); o.start(); o.stop(t + .18); }
 
 // ---------- weather: the visitor's own, by rough place; sunny if anything fails ----------
-const wx = { grey: 0, night: 0, rain: 0, snow: 0, fog: 0, wind: .3, storm: 0 }, aimWx = { ...wx };
+const wx = { grey: 0, night: 0, rain: 0, snow: 0, fog: 0, wind: .3, storm: 0, rose: 0, dusk: 0 }, aimWx = { ...wx };
 const KIND = { clear: {}, partly: { grey: .15 }, cloudy: { grey: .55 }, rain: { grey: .75, rain: .7, wind: .6 }, storm: { grey: .95, rain: 1, wind: 1, storm: 1 }, snow: { grey: .45, snow: 1 }, fog: { grey: .5, fog: 1 }, night: { night: 1 } };
-const setWx = (k, night) => Object.assign(aimWx, { grey: 0, night: night ? 1 : 0, rain: 0, snow: 0, fog: 0, wind: .3, storm: 0 }, KIND[k]);
+const setWx = (k, night) => Object.assign(aimWx, { grey: 0, night: night ? 1 : 0, rain: 0, snow: 0, fog: 0, wind: .3, storm: 0, rose: 0, dusk: 0 }, KIND[k]);
+const HR = q.has('hr') ? +q.get('hr') : new Date().getHours() + new Date().getMinutes() / 60, LATE = HR < 5.5 || HR >= 18.75, clockSky = () => { if (!aimWx.night) { aimWx.rose = HR >= 5 && HR < 8.5 ? 1 : 0; aimWx.dusk = HR >= 16.5 && HR < 19.5 ? 1 : 0; } };   // pink mornings, golden evenings, on top of the weather
 const get = async (u, ms = 3500) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { signal: c.signal, referrerPolicy: 'no-referrer', credentials: 'omit' }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } };
 let liveWx = null;
 async function readWx() {
@@ -186,10 +212,17 @@ async function readWx() {
   const r = { t: Date.now(), kind, night: !j.current.is_day, temp: Math.round(j.current.temperature_2m), city }; try { sessionStorage.setItem('worlds:wx', JSON.stringify(r)); } catch { /* storage off */ } return r;
 }
 const SAY = { clear: 'clear', partly: 'some cloud', cloudy: 'cloudy', rain: 'rain', storm: 'storm', snow: 'snow', fog: 'fog' };
-const sel = $('wx'); async function liveWeather() { try { liveWx ||= await readWx(); if (sel.value !== 'live') return; setWx(liveWx.kind, liveWx.night); sel.options[0].textContent = `${liveWx.city || 'Your weather'}, ${liveWx.temp}°, ${SAY[liveWx.kind]}`; } catch { if (sel.value === 'live') { setWx('clear'); sel.options[0].textContent = 'Your weather (not available)'; } } }
+const sel = $('wx'); async function liveWeather() { try { liveWx ||= await readWx(); if (sel.value !== 'live') return; setWx(liveWx.kind, liveWx.night); clockSky(); sel.options[0].textContent = `${liveWx.city || 'Your weather'}, ${liveWx.temp}°, ${SAY[liveWx.kind]}`; } catch { if (sel.value === 'live') { setWx('clear', LATE); clockSky(); sel.options[0].textContent = 'Your weather (not available)'; } } }
 sel.onchange = () => sel.value === 'live' ? liveWeather() : setWx(sel.value); if (q.get('wx')) { sel.value = q.get('wx'); setWx(sel.value); Object.assign(wx, aimWx); } else liveWeather();
 const RN = 520, rnd = Array.from({ length: RN * 4 }, () => Math.random()), rainG = new T.BufferGeometry(), rainA = new Float32Array(RN * 6), rainM = new T.LineBasicMaterial({ color: '#dcecff', transparent: true, opacity: 0, fog: false }), rain = new T.LineSegments(rainG, rainM); rainG.setAttribute('position', new T.BufferAttribute(rainA, 3)); rain.frustumCulled = false; scene.add(rain);
 const SN = 170, snowG = new T.BufferGeometry(), snowA = new Float32Array(SN * 3), snowM = new T.PointsMaterial({ map: softTex, color: '#ffffff', size: .30, transparent: true, opacity: 0, depthWrite: false, fog: false }), snow = new T.Points(snowG, snowM); snowG.setAttribute('position', new T.BufferAttribute(snowA, 3)); snow.frustumCulled = false; scene.add(snow);
+
+const FN = 26, flyA = new Float32Array(FN * 3), flyC = new Float32Array(FN * 3), flyG = new T.BufferGeometry(), flyM = new T.PointsMaterial({ map: softTex, size: .34, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: T.AdditiveBlending }), flies = new T.Points(flyG, flyM); flyG.setAttribute('position', new T.BufferAttribute(flyA, 3)); flyG.setAttribute('color', new T.BufferAttribute(flyC, 3)); flies.frustumCulled = false; scene.add(flies);
+function fireflies(t, dark, calm) {   // only after dark: they wander round the world and blink slowly
+  flyM.opacity = clamp((dark - .35) * 2.5) * (1 - wx.rain); flies.visible = flyM.opacity > .01; if (!flies.visible) return; const tt = calm ? 3 : t;
+  for (let k = 0; k < FN; k++) { const a = rnd[k * 4] * TAU + tt * .07 * (k % 2 ? 1 : -1), R = 2.6 + rnd[k * 4 + 1] * 3, b = Math.max(0, Math.sin(tt * (.7 + rnd[k * 4 + 3] * .6) + k * 2.1)); flyA.set([Math.cos(a) * R + Math.sin(tt * .6 + k) * .4, .5 + rnd[k * 4 + 2] * 2.8 + Math.sin(tt * .8 + k * 1.7) * .3, Math.sin(a) * R * .8 + .6], k * 3); flyC.set([b, b * .84, b * .42], k * 3); }
+  flyG.attributes.position.needsUpdate = flyG.attributes.color.needsUpdate = true;
+}
 
 // ---------- the season: small things on every world, and what Sunny says ----------
 const DAY = new Date(), md = (DAY.getMonth() + 1) * 100 + DAY.getDate(), DIWALI = { 2026: 1108, 2027: 1029, 2028: 1017, 2029: 1105, 2030: 1026 }[DAY.getFullYear()];
@@ -203,7 +236,7 @@ const MADE = {
   pongal(g) { const pot = [[0, 0], [.22, .02], [.36, .16], [.38, .32], [.28, .48], [.24, .54], [.31, .60]].map(p => new T.Vector2(...p)); bit(g, new T.LatheGeometry(pot, 28), mt('#d99a7c', 0, { side: T.DoubleSide }), 0, .06, 0); [[0, .66, 0, .22], [.16, .62, .1, .15], [-.17, .62, .08, .14], [.27, .5, .16, .09]].forEach(([x, y, z, r]) => bit(g, new T.SphereGeometry(r, 16, 12), mt('#fffaf0'), x, y, z)); const band = bit(g, new T.TorusGeometry(.375, .03, 8, 28), mt('#ffc83a'), 0, .36, 0); band.rotation.x = Math.PI / 2; [-1, 1].forEach(s => { const c = bit(g, new T.CylinderGeometry(.045, .055, 1.5, 10), mt('#7a4a7a'), s * .58, .75, -.1); c.rotation.z = -s * .10; for (let k = 0; k < 3; k++) { const l = bit(g, new T.SphereGeometry(.22, 12, 8), mt('#5fb556'), s * .5 + (k - 1) * .16, 1.55 - Math.abs(k - 1) * .06, -.1); l.scale.set(1.2, .16, .3); l.rotation.z = (1 - k) * .8; } }); }
 };
 function dress(i) { if (!MADE[FEST]) return; const [x, y, s] = FAT[i], g = new T.Group(); MADE[FEST](g); g.position.copy(V(x, y, FLOOR)); g.scale.setScalar(s); W[i].f.add(g); springy(g, { w: i, name: WISH }); pick.push(proxy(g, .55, .6, g.userData.r)); const sh = shadow(.62 * s); sh.position.copy(V(x, y, FLOOR + .01)); W[i].f.add(sh); }
-if (FEST === 'christmas' && !q.get('wx')) { const o = new Option('Christmas snow', 'xmas'); sel.add(o, 0); sel.value = 'xmas'; setWx('snow'); aimWx.grey = .12; }
+if (FEST === 'christmas' && !q.get('wx')) { const o = new Option('Christmas snow', 'xmas'); sel.add(o, 0); sel.value = 'xmas'; const eve = () => { setWx('snow', LATE); aimWx.grey = .12; clockSky(); if (LATE) aimWx.snow = .7; }; eve(); sel.addEventListener('change', () => { if (sel.value === 'xmas') eve(); }); }
 const hr = DAY.getHours(), HELLO = WISH || (hr >= 5 && hr < 12 ? 'Good morning' : hr >= 12 && hr < 17 ? 'Good afternoon' : hr >= 17 && hr < 21 ? 'Good evening' : 'Good night'); let say = '', sayT = 0; const talk = (s, sec = 5) => { say = s; sayT = sec; $('live').textContent = 'Sunny says: ' + s; };
 // Puppy brings the résumé, Sunny throws a paper plane before the contact page opens
 let fetchT = 0, flyT = 0, flown = null, letter = null; const from = new T.Vector3(), PDF = $('cv');
@@ -218,16 +251,34 @@ function errands(dt, t) {
   if (!still.matches) twinkle.forEach((m, k) => { m.material.emissiveIntensity = .5 + .6 * (.5 + .5 * Math.sin(t * 2.6 + k * 1.9)); });
 }
 
+// ---------- small rewards: a puff and footprints where Sunny lands, a rainbow when rain stops ----------
+const puffM = new T.MeshStandardMaterial({ color: '#fff3df', roughness: .9, emissive: '#fff3df', emissiveIntensity: .35 }), dust = Array.from({ length: 9 }, () => { const m = new T.Mesh(new T.SphereGeometry(.16, 14, 10), puffM); m.visible = false; scene.add(m); return m; }), dustAt = new T.Vector3(); let dustT = 9;
+const feet = []; const footG = new T.CircleGeometry(.15, 20);
+function land(i) { if (still.matches) return; dustT = 0; spotAt(i, W[i].sunny, dustAt); const g = new T.Group(); for (const s of [-1, 1]) { const m = new T.Mesh(footG, new T.MeshBasicMaterial({ color: '#4b5a2c', transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.x = -Math.PI / 2; m.rotation.z = -s * .18; m.scale.set(.85, 1.25, 1); m.position.set(s * .27, 0, 0); g.add(m); } g.position.copy(V(W[i].sunny[0], W[i].sunny[1] - .5, FLOOR + .02)); W[i].f.add(g); feet.push({ g, t: 0 }); }
+const bowM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { o: { value: 0 } }, vertexShader: 'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec2 v;uniform float o;void main(){float r=(length(v)-15.)/3.2;if(r<0.||r>1.)discard;vec3 c=mix(vec3(.80,.70,.98),vec3(.66,.84,1.),smoothstep(.05,.28,r));c=mix(c,vec3(.72,.93,.76),smoothstep(.28,.48,r));c=mix(c,vec3(1.,.93,.66),smoothstep(.48,.68,r));c=mix(c,vec3(1.,.70,.66),smoothstep(.70,.92,r));gl_FragColor=vec4(c,o*smoothstep(0.,.14,r)*smoothstep(1.,.86,r)*smoothstep(-4.,5.,v.y));
+  #include <colorspace_fragment>
+  }` }), bow = new T.Mesh(new T.PlaneGeometry(40, 40), bowM); bow.position.set(2, -7, -36); bow.renderOrder = -7; scene.add(bow); let wetFor = 0, bowT = q.has('bow') ? 45 : 0;
+function extras(dt, t, dark, calm) {
+  if (wx.rain > .3) wetFor = 1; else if (wetFor && aimWx.rain === 0 && wx.rain < .25) { wetFor = 0; bowT = 45; } bowT = Math.max(0, bowT - dt); bowM.uniforms.o.value = damp(bowM.uniforms.o.value, bowT > 2 && aimWx.rain === 0 ? .62 * (1 - clamp(dark * 1.6)) : 0, 1.1, dt); bow.visible = bowM.uniforms.o.value > .01;
+  dustT += dt; dust.forEach((m, k) => { const u = dustT / .75; m.visible = u < 1; if (!m.visible) return; const a = k / 9 * TAU + .3, R = .55 + (1 - (1 - u) ** 3) * (.75 + (k % 3) * .16); m.position.set(dustAt.x + Math.cos(a) * R, dustAt.y + .10 + Math.sin(u * Math.PI) * (.16 + (k % 2) * .12), dustAt.z + Math.sin(a) * R * .7); m.scale.setScalar((1 - u) * (.8 + (k % 3) * .3)); });
+  for (let k = feet.length; k--;) { const f = feet[k]; f.t += dt; const o = .26 * clamp(f.t * 4) * clamp((9 - f.t) / 3); f.g.children.forEach(m => { m.material.opacity = o; }); if (f.t > 9) { f.g.removeFromParent(); f.g.children.forEach(m => m.material.dispose()); feet.splice(k, 1); } }
+}
+// the pointer over the 3D scene is a small clay ball; everywhere else it stays the normal one
+const ball = $('ball'); if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still.matches) {
+  document.body.classList.add('clayball'); addEventListener('pointermove', e => { ball.classList.toggle('on', e.pointerType === 'mouse' && (e.target === cv || !!drag)); ball.style.translate = `${e.clientX}px ${e.clientY}px`; }); document.documentElement.addEventListener('pointerleave', () => ball.classList.remove('on')); addEventListener('pointerdown', () => ball.classList.add('press')); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => ball.classList.remove('press'));
+}
+
 // ---------- frame ----------
-const cA = new T.Color(), cB = new T.Color(), c1 = new T.Color(), c2 = new T.Color(), tint = new T.Color(), GREY1 = new T.Color('#7f93ad'), GREY2 = new T.Color('#d5dbe2'), NT1 = new T.Color('#0d1440'), NT2 = new T.Color('#5a5fb0'), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), tag = $('tag');
+const cA = new T.Color(), cB = new T.Color(), c1 = new T.Color(), c2 = new T.Color(), tint = new T.Color(), GREY1 = new T.Color('#7f93ad'), GREY2 = new T.Color('#d5dbe2'), NT1 = new T.Color('#121a5e'), NT2 = new T.Color('#3f4590'), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), tag = $('tag');
 function size() { const w = innerWidth, h = innerHeight; gl.setPixelRatio(dpr); gl.setSize(w, h, false); cam.aspect = w / h; const tall = w < 900 && h > w; dist = Math.max(21.5, 25 * 5.15 / (6.93 * cam.aspect) * (w < 720 ? .94 : .98));   /* closer = the middle world is bigger */ const up = tall ? h * (w < 720 ? .185 : .118) : w < 900 ? 0 : h * (w <= 1180 ? -.015 : h < 800 ? .035 : .02); cam.setViewOffset(w, h, !tall && w <= 1180 && h > 560 ? -w * .1 : 0, up, w, h); cam.updateProjectionMatrix(); skyM.uniforms.r.value = w / h; scene.fog.near = 29.5 + dist - 25; scene.fog.far = 52 + (dist - 25) * 1.2; } addEventListener('resize', size); size();
 const nearTo = i => { const d = mod(pos - i, N); return clamp(1 - Math.min(d, N - d)); };
 const spotAt = (k, a, out) => { const w = W[mod(k, N)]; return out.copy(V(a[0], a[1], FLOOR)).applyMatrix4(w.f.matrixWorld); };
 function ride(A, key2, p, dt, lift, t) {   // stands on a world, or is in the air between two
   const k = Math.floor(p + 1e-4), u = clamp(p - k), e = ease(clamp((u - .12) / .76)), air = Math.sin(Math.PI * clamp((u - .12) / .76)); spotAt(k, W[mod(k, N)][key2], v1); spotAt(k + 1, W[mod(k + 1, N)][key2], v2); A.root.position.lerpVectors(v1, v2, e); A.root.position.y += air * lift; A.sh.position.lerpVectors(v1, v2, e).y += .015; A.sh.material.opacity = .42 * clamp(1 - air * 3); A.sh.scale.setScalar(1 - air * .5);
-  const flying = air > .02; if (A.fly && !flying) { A.sv = -3.4; A.landed = t; pop(210); } if (!A.fly && flying) A.sv = 2.6; A.fly = flying; A.dir = damp(A.dir || 0, flying ? Math.sign(vel || 1) * .75 : 0, 7, dt); A.root.rotation.y = A.dir; A.root.rotation.z = flying ? -Math.sign(vel || 1) * .16 * air : 0; return flying;
+  const flying = air > .02; if (A.fly && !flying) { if (A === sunny) land(mod(Math.round(p), N)); A.sv = -3.4; A.landed = t; pop(210); } if (!A.fly && flying) A.sv = 2.6; A.fly = flying; A.dir = damp(A.dir || 0, flying ? Math.sign(vel || 1) * .75 : 0, 7, dt); A.root.rotation.y = A.dir; A.root.rotation.z = flying ? -Math.sign(vel || 1) * .16 * air : 0; return flying;
 }
-const fp = new T.Vector3(); let last = 0, T0 = 0, slow = 0, frames = 0, bolt = 0, blink = 2;
+const fp = new T.Vector3(); let sway = 0, arcNow = 0, last = 0, T0 = 0, slow = 0, frames = 0, bolt = 0, blink = 2;
 function frame(now) {
   requestAnimationFrame(frame); if (document.hidden) { last = now; return; } draw(now);
 }
@@ -237,26 +288,27 @@ function draw(now) {
   // travel: a critically damped spring, so it starts and stops softly
   if (calm) { pos = to; vel = 0; } else { const o = drag?.moved ? 13 : 4.3; vel += (o * o * (to - pos) - 2 * o * vel) * dt; pos += vel * dt; if (!drag && Math.abs(to - pos) < 5e-4 && Math.abs(vel) < 5e-4) { pos = to; vel = 0; } }
   ring.rotation.y = -pos * TAU / N; const i0 = mod(Math.floor(pos), N), i1 = (i0 + 1) % N, f = ease(pos - Math.floor(pos)), front = mod(Math.round(pos), N); if (ready) panel(mod(Math.round(to), N)); if (on) air(dt, front);
-  spots.forEach((s, i) => { s.position.y = calm ? 0 : Math.sin(t * .75 + i * 1.9) * .13; s.rotation.z = calm ? 0 : Math.sin(t * .5 + i) * .010; s.rotation.x = calm ? 0 : Math.cos(t * .43 + i * 2) * .008; }); ring.updateMatrixWorld(true);
+  spots.forEach((s, i) => { s.position.y = calm ? 0 : Math.sin(t * .75 + i * 1.9) * .13; s.rotation.z = calm ? 0 : Math.sin(t * .5 + i) * .010; s.rotation.x = calm ? 0 : Math.cos(t * .43 + i * 2) * .008 - look.y * .035 * nearTo(i); s.rotation.y = calm ? 0 : look.x * .085 * nearTo(i); }); ring.updateMatrixWorld(true);
   // sky, weather, light
   for (const k in wx) wx[k] = calm ? aimWx[k] : damp(wx[k], aimWx[k], 1.6, dt); const camp = N === 5 ? nearTo(4) : 0, dark = Math.max(wx.night, camp * .6);
-  c1.set(W[i0].sky[0]); c2.set(W[i1].sky[0]); cA.lerpColors(c1, c2, f); c1.set(W[i0].sky[1]); c2.set(W[i1].sky[1]); cB.lerpColors(c1, c2, f); cA.lerp(GREY1, wx.grey * (1 - camp * .7)).lerp(NT1, wx.night * .9); cB.lerp(GREY2, wx.grey * .8 * (1 - camp * .92)).lerp(NT2, wx.night * .8);
+  c1.set(W[i0].sky[0]); c2.set(W[i1].sky[0]); cA.lerpColors(c1, c2, f); c1.set(W[i0].sky[1]); c2.set(W[i1].sky[1]); cB.lerpColors(c1, c2, f); cA.lerp(c1.set('#f6b9cf'), wx.rose * .62 * (1 - camp)).lerp(c1.set('#f8b98f'), wx.dusk * .55 * (1 - camp)); cB.lerp(c1.set('#ffe9d2'), wx.rose * .7 * (1 - camp)).lerp(c1.set('#ffe0ae'), wx.dusk * .7 * (1 - camp)); cA.lerp(GREY1, wx.grey * (1 - camp * .7)).lerp(NT1, wx.night * .9 * (1 - camp * .7)); cB.lerp(GREY2, wx.grey * .8 * (1 - camp * .92)).lerp(NT2, wx.night * .88 * (1 - camp * .7));
   if (wx.storm > .6 && !calm) { if (Math.random() < dt * .14 && bolt < .01) bolt = 1; } bolt = damp(bolt, 0, 3.2, dt); if (bolt > .01) { cA.lerp(c1.set('#dfe8ff'), bolt * .35); cB.lerp(c1, bolt * .35); }
   const U = skyM.uniforms; U.a.value.copy(cA); U.b.value.copy(cB); U.st.value = Math.max(camp, wx.night) * (1 - wx.grey * .8); U.t.value = calm ? 0 : t; U.sun.value = (1 - wx.grey) * clamp(1 - dark * 1.4); U.off.value.set(pos * .35 + look.x * .02, look.y * .02); scene.fog.color.copy(cB).lerp(cA, .36); scene.fog.near = 29.5 + dist - 25 - wx.fog * 7; scene.fog.far = 52 + (dist - 25) * 1.2 - wx.fog * 14;
-  tint.setRGB(1, 1, 1).lerp(c1.set('#c3ccd8'), wx.grey * .75).lerp(c1.set('#6673c8'), wx.night * .92); W.forEach(w => w.mats.forEach(m => m.emissive.copy(tint))); if (W.skyMat) { W.skyMat.emissive.copy(tint); cloudMat.emissive.copy(tint).multiply(c1.set('#ffffff').lerp(c2.set('#5a57a8'), camp * .9)); } if (W[0].water) W[0].water.emissive.set('#79cbff').multiply(tint);
-  key.intensity = 2.3 * (1 - wx.grey * .5) * (1 - dark * .55); key.color.set('#ffe9c8').lerp(c1.set('#c4d0ff'), dark); hemi.intensity = 1.0 * (1 - wx.night * .35); hemi.groundColor.copy(cB); glowMat.opacity = dark * .85;
-  const ink = wx.night > .5 ? '#ffffff' : W[mod(Math.round(to), N)].ink; if (document.body.dataset.ink !== ink) { document.body.dataset.ink = ink; document.body.style.setProperty('--ink', ink); document.body.style.setProperty('--on', ink === '#ffffff' ? '#10264f' : '#fff'); }
+  tint.set('#fff9ee').lerp(c1.set('#ffe6d6'), wx.rose * .7).lerp(c1.set('#ffdcae'), wx.dusk * .7).lerp(c1.set('#c3ccd8'), wx.grey * .75).lerp(c1.set('#6673c8'), wx.night * .92 * (1 - camp * .8)); W.forEach(w => w.mats.forEach(m => m.emissive.copy(tint))); { const fire = W[4]?.parts.fire?.userData.r.mat; if (fire) fire.emissive.set('#ffe2b0'); } if (W.skyMat) { W.skyMat.emissive.copy(tint); cloudMat.emissive.copy(tint).lerp(c1.set('#ffffff'), .75 * (1 - wx.night) * (1 - wx.grey)).multiply(c1.set('#ffffff').lerp(c2.set('#5a57a8'), Math.max(camp * .9, wx.night * .55))); } if (W[0].water) W[0].water.emissive.set('#79cbff').multiply(tint);
+  key.intensity = 2.3 * (1 - wx.grey * .5) * (1 - dark * .55); key.color.set('#ffe9c8').lerp(c1.set('#c4d0ff'), dark); hemi.intensity = 1.0 * (1 - wx.night * .35); hemi.groundColor.copy(cB); glowMat.opacity = (.16 + dark * .42) * (calm ? 1 : .94 + .06 * Math.sin(t * 1.7)); W.forEach((w, i) => w.glows?.forEach(s => s.scale.setScalar(.01 + 1.7 * nearTo(i)))); fireflies(t, dark, calm);
+  { const u = seaM.uniforms, dk = Math.max(wx.night, camp); u.lo.value.copy(scene.fog.color); u.sky.value.copy(cA).lerp(c1.set('#8fd0e8'), .25 * (1 - dk)); u.hi.value.copy(tint).lerp(c1.set('#ffffff'), .5).lerp(c1.set('#4d5099'), dk).lerp(cB, .18 + wx.grey * .3); u.sh.value.copy(cA).lerp(c1.set('#26305e'), .34); u.t.value = calm ? 0 : t; u.x.value = pos * 9; for (let i = 0; i < N; i++) { const a = (i - pos) * TAU / N; u.w.value[i].set(RING * Math.sin(a) + .8, -RING + RING * Math.cos(a) - 6.5); } }
+  const ink = wx.night > .5 ? '#ffffff' : W[mod(Math.round(to), N)].ink; if (document.body.dataset.ink !== ink) { document.body.dataset.ink = ink; document.body.style.setProperty('--ink', ink); document.body.classList.toggle('dim', ink === '#ffffff'); document.body.style.setProperty('--on', ink === '#ffffff' ? '#10264f' : '#fff'); }
   // camera
   look.x = damp(look.x, calm ? 0 : ptr.x, 3, dt); look.y = damp(look.y, calm ? 0 : ptr.y, 3, dt);
   bookNow = calm ? +!!focusOn : damp(bookNow, focusOn ? 1 : 0, 4, dt); if (focusOn) focusOn.o.getWorldPosition(fp).add(v2.set(0, .5, 0)); const lean = 31 - 12 * bookNow; if (Math.abs(cam.fov - lean) > .002) { cam.fov = lean; cam.updateProjectionMatrix(); }
-  cam.position.set(look.x * .85, 5.2 + look.y * .45, dist); v1.set(look.x * .15, (innerWidth >= 720 && cam.aspect < 1 ? .8 : .35) + look.y * .1, 0); v1.lerp(fp, bookNow * .8); cam.lookAt(v1); cam.updateMatrixWorld();
+  const arc = calm || drag?.moved ? 0 : Math.sin(Math.PI * (pos - Math.floor(pos))) ** 2; sway = calm ? 0 : damp(sway, drag?.moved ? 0 : clamp(vel, -1.4, 1.4), 5, dt); arcNow = calm ? 0 : damp(arcNow, arc, 8, dt); cam.position.set(look.x * 1.35 - sway * 1.5, 5.2 + look.y * .45 + arcNow * 1.5, dist + arcNow * 1.8); v1.set(look.x * .15, (innerWidth >= 720 && cam.aspect < 1 ? .8 : .35) + look.y * .1, 0); v1.lerp(fp, bookNow * .8); cam.lookAt(v1); if (sway) cam.rotateZ(sway * .022); cam.updateMatrixWorld();
   // clouds: drift, parallax, and the curtain
   open = ready ? (calm ? 1 : clamp(open + (shut ? -dt / .8 : dt / 1.9))) : 0; if (shut && open <= 0) { const f = shut; shut = null; f(); } const o2 = 1 - Math.pow(1 - open, 3), rush = clamp(Math.abs(vel) * .62) * (drag?.moved ? .5 : 1), hh = Math.tan(cam.fov * Math.PI / 360);
   for (const c of clouds) { if (c.front) { const [ax, ay, az, s] = c.a, H = hh * -az, WW = H * cam.aspect, out = o2 * (1.25 + s * 1.9 / WW) - rush * .34 * (c.ph % 3 > 1 ? 1 : .5); c.m.visible = (open < 1 || rush > .02); c.m.position.set((ax + c.side * Math.max(0, out)) * WW - Math.sign(vel) * rush * .3 + look.x * -.25, (ay + Math.sin(t * .5 + c.ph) * .015) * H + (cam.view?.offsetY ? 0 : 0), az); c.m.scale.set((c.m.scale.x < 0 ? -1 : 1) * s * Math.max(.75, WW / 4), s, s); }
     else { c.m.position.x = c.x + (calm ? 0 : Math.sin(t * .16 * (1 + wx.wind) + c.ph) * (.45 + wx.wind * .5)) - look.x * .35 * (c.z > 0 ? 1 : -.5); c.m.position.y = c.y + (calm ? 0 : Math.sin(t * .5 + c.ph) * .1) + look.y * -.1; } }
   // squash and stretch
   if (ready && !drag) hover(hit());
-  for (const r of live) { const tg = r.hold ? -.17 : r.hov ? .055 : 0; r.v += ((tg - r.s) * 210 - r.v * 11) * dt; r.s = clamp(r.s + r.v * dt, -.32, .32); if (calm) r.s = tg; const b = r.base; r.o.scale.set(b.x * (1 - r.s * .5), b.y * (1 + r.s), b.z * (1 - r.s * .5)); if (r.part && r.w === front) part(r, t, dt, calm); }
+  for (const r of live) { const tg = r.hold ? -.17 : r.hov ? .055 : 0; r.v += ((tg - r.s) * 210 - r.v * 11) * dt; r.s = clamp(r.s + r.v * dt, -.32, .32); if (calm) r.s = tg; if (r.mat && r.w === front) { r.lit = calm ? r.hov : damp(r.lit || 0, r.hov || r.o === focusOn?.o ? 1 : 0, 9, dt); r.mat.emissiveIntensity = 1.5 + .42 * r.lit; } const b = r.base; r.o.scale.set(b.x * (1 - r.s * .5), b.y * (1 + r.s), b.z * (1 - r.s * .5)); if (r.part && r.w === front) part(r, t, dt, calm); }
   foam.forEach((m, k) => { m.scale.setScalar(.30 + Math.sin(t * 5 + k * 2) * .03); }); if (waterTex && !calm) waterTex.offset.x = -t * .55;
   // the cast
   if (sunny) { sunny.p = pos; const fl = ride(sunny, 'sunny', sunny.p, dt, 3.1, t); if (sunny.landed && t - sunny.landed > .12) { sunny.landed = 0; if (!drag) { sunny.play('SUNNY_HELLO', .2, true); hosts[front]?.play('happy', .2, true); } } sunny.tick(dt); if (sunny.follow && !fl) { sunny.fx = damp(sunny.fx || 0, calm ? 0 : look.x * .5 + .1, 5, dt); sunny.fy = damp(sunny.fy || 0, calm ? 0 : -look.y * .16, 5, dt); sunny.bend(sunny.follow, sunny.fy, sunny.fx); } sunny.sprout.rotation.z = sunny.sp0 + (calm ? 0 : Math.sin(t * 2.1) * .05 - vel * .25 + sunny.sq * 1.2); if ((blink -= dt) < 0) { blink = 3 + Math.random() * 3; if (!sunny.busy && !fl && !calm) sunny.play('SUNNY_BLINK', .08, true); } }
@@ -273,7 +325,7 @@ function draw(now) {
   snowM.opacity = wx.snow * .95; snow.visible = snowM.opacity > .01; if (snow.visible) { const tt = calm ? 0 : t; for (let k = 0; k < SN; k++) { const y = 9 - mod(rnd[k * 4 + 2] * 18 + tt * (.9 + rnd[k * 4 + 3] * .8), 18); snowA.set([(rnd[k * 4] - .5) * 30 + Math.sin(tt * .7 + k) * .5, y, rnd[k * 4 + 1] * 22 - 10], k * 3); } snowG.attributes.position.needsUpdate = true; }
   // name tag
   if (sayT > 0 && open > .7) sayT -= dt; const r = over?.name ? over : sayT > 0 && open > .7 && sunny && !sunny.fly ? { actor: sunny, who: 'sunny', name: say } : null; tag.hidden = !r; if (r) { const o = r.actor ? r.actor.root : r.o; v1.set(0, r.who === 'sunny' ? 2.85 : r.actor ? 2.35 : o.userData.h + .25, 0).applyMatrix4(o.matrixWorld).project(cam); if (tag.textContent !== r.name) tag.textContent = r.name; const w = tag.offsetWidth; tag.style.transform = `translate(${clamp((v1.x + 1) / 2 * innerWidth - w / 2, 8, innerWidth - w - 8)}px,${Math.max(64, (1 - v1.y) / 2 * innerHeight - 40)}px)`; }
-  gl.render(scene, cam);
+  extras(dt, t, dark, calm); mirror(); gl.render(scene, cam);
 }
 const qy = new T.Quaternion(), ax = new T.Vector3(0, 1, 0), dv = new T.Vector3();
 function part(r, t, dt, calm) {   // small habits: trees sway, bubbles float, switches slide
