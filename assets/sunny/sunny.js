@@ -742,7 +742,7 @@
     if (SITE.page) { ctx.page = SITE.page; return; }
     var p = location.pathname, m = p.match(/case-([a-z-]+)\.html/);
     if (m) { ctx.page = "case"; ctx.project = m[1]; return; }
-    if (/\/(index\.html)?$/.test(p)) { ctx.page = "home"; return; }
+    if (/\/(portfolio(\.html)?|index\.html)?$/.test(p)) { ctx.page = "home"; return; }
     var s = p.match(/([a-z0-9-]+)\.html$/);
     ctx.page = s ? s[1] : "page";
   }
