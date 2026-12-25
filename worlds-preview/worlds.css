@@ -47,3 +47,19 @@ nav{width:auto;left:12px;right:12px;max-width:520px;bottom:max(12px,env(safe-are
 /* phones: the Portfolio world says how many case studies there are; the names stay on wider screens */
 .panel .slim{display:none}@media (max-width:719px),(max-height:560px){.panel .wide,.panel .cases{display:none}.panel span.slim{display:flex}.panel a.go.slim{display:inline-flex}}
 .seven{align-items:center;gap:12px;font-weight:600;font-size:23px;line-height:1.08;letter-spacing:-.01em}.seven b{font-size:92px;line-height:.8;font-weight:700;letter-spacing:-.05em;padding:6px 0 8px}
+/* the nav has no box: five small islands float on the sky; the open one is larger, higher and underlined */
+nav{background:none;box-shadow:none;padding:0;gap:0;align-items:flex-end;overflow:visible}
+nav button{position:relative;background:none;color:var(--ink);border-radius:16px;font-weight:600;gap:4px;padding-bottom:12px;transition:color .4s,scale .15s}
+nav button:hover,nav button[aria-current=true]{background:none}
+nav img{filter:drop-shadow(0 7px 5px rgb(16 38 79/.2));animation:nav-float 4.6s ease-in-out infinite}
+nav button:nth-child(2) img{animation-delay:-1.1s}nav button:nth-child(3) img{animation-delay:-2.3s}nav button:nth-child(4) img{animation-delay:-3.2s}nav button:nth-child(5) img{animation-delay:-4s}
+@keyframes nav-float{50%{translate:0 -3px}}
+nav button:hover img{transform:translateY(-6px) scale(1.22)}nav button:has(+button:hover) img,nav button:hover+button img{transform:translateY(-2px) scale(1.08)}
+nav button[aria-current=true] img,nav button[aria-current=true]:hover img{transform:translateY(-8px) scale(1.62)}
+nav button::before{content:"";position:absolute;left:50%;bottom:3px;width:22px;height:4px;margin-left:-11px;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+nav button[aria-current=true]::before{transform:none}
+nav :focus-visible{outline-color:var(--ink);outline-offset:0}nav .new::after{box-shadow:0 0 0 2px #fff}
+@media(max-height:560px){nav button{padding:0 12px}nav button::before{bottom:6px}}
+@media(prefers-reduced-motion:reduce){nav img{animation:none}}
+nav .new::after{left:calc(50% + 16px);right:auto;top:auto;bottom:62px}@media(min-width:721px) and (orientation:portrait){nav .new::after{bottom:74px;left:calc(50% + 20px)}}
+@media(max-width:720px) and (orientation:portrait){.panel{bottom:calc(130px + env(safe-area-inset-bottom))}}
