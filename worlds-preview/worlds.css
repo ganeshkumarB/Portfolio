@@ -44,3 +44,6 @@ nav{width:auto;left:12px;right:12px;max-width:520px;bottom:max(12px,env(safe-are
 .mist{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 82% at 50% 44%,#fff0 62%,#fff6ea8c 100%)}.dim .mist{background:radial-gradient(ellipse 78% 82% at 50% 44%,#14184800 58%,#1418488c 100%)}.isflat .mist,.isflat .ball{display:none}
 .ball{position:fixed;left:0;top:0;z-index:5;pointer-events:none;opacity:0}.ball.on{opacity:1}.ball i{display:block;width:24px;height:24px;margin:-12px;border-radius:50%;background:#f58d6b;border:2px solid #fff;box-shadow:inset 4px 4px 6px #ffffff80,inset -4px -5px 7px #a8432459,0 3px 8px #10264f40;transition:transform .18s cubic-bezier(.3,1.6,.6,1)}.ball.big i{transform:scale(1.5)}.ball.press i{transform:scale(1.25,.8)}
 .clayball #gl,.clayball #gl.hit,.clayball #gl.drag{cursor:none}
+/* phones: the Portfolio world says how many case studies there are; the names stay on wider screens */
+.panel .slim{display:none}@media (max-width:719px),(max-height:560px){.panel .wide,.panel .cases{display:none}.panel span.slim{display:flex}.panel a.go.slim{display:inline-flex}}
+.seven{align-items:center;gap:12px;font-weight:600;font-size:23px;line-height:1.08;letter-spacing:-.01em}.seven b{font-size:92px;line-height:.8;font-weight:700;letter-spacing:-.05em;padding:6px 0 8px}
