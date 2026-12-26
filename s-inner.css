@@ -326,7 +326,7 @@ html:not(.js) .mv__t { display: none; }
 @media (prefers-reduced-motion: reduce) { .nav__menu span { transition: none; } }
 html.reduce-motion .nav__menu span { transition: none; }
 
-/* UI Gallery top-bar link (from the home nav): no room below 760px; the footer still links to the gallery */
+/* Kalai Kit top-bar link (from the home nav): no room below 760px; the footer still links to the gallery */
 @media (max-width: 759px) { .nav .nav__ext { display: none; } }
 
 /* the case study's clay object, the same one the visitor saw on the Portfolio world */
