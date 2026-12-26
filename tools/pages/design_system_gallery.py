@@ -382,7 +382,7 @@ def dg_sec(num, title, sub, body):
     return sec(num, title, sub, body, head_mod="c2-sec__head--right").replace('class="c2-sec cs-section"', 'class="c2-sec cs-section dg"', 1)
 
 # Kalai Kit: the separate product with many styles per component (github.com/ganeshkumarB/Component-gallery)
-UG = dict(url="https://ganeshkumarb.github.io/Component-gallery/", styles="360+", components="18")
+UG = dict(url="https://gallery.ganeshuxcraft.in/", styles="850+", components="80+")
 UG_CTA = ('<div class="cs-section dg dg-cta"><div class="c2-cta dsy2-cta"><div><h3>One system is one answer. Kalai Kit has ' + UG["styles"] + '.</h3>'
           '<p>A separate product: ' + UG["styles"] + ' copy-paste styles across ' + UG["components"] + ' components, in plain HTML and CSS, light and dark, accessible by default.</p></div>'
           '<a class="c2-cta__btn" href="' + UG["url"] + '" rel="noopener">Open Kalai Kit <span class="c2-cta__ico" aria-hidden="true">' + ICON["arrow"] + '</span></a></div></div>')
