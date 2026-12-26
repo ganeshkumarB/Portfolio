@@ -336,3 +336,22 @@ html.reduce-motion .nav__menu span { transition: none; }
   .s-inner .c2-hero__grid--clay .c2-clay { position: absolute; right: 0; top: 50%; width: 236px; height: 236px; margin: -118px 0 0; }
 }
 @media (max-width: 759px) { .nav .nav__w { display: none; } .nav .nav__rail a.l--out { display: flex; } }
+
+/* ---------- How I built this portfolio: five versions, each a picture, a few words and its dated changes ---------- */
+.bvs, .bv__log, .bo { list-style: none; margin: 0; padding: 0; }
+.bvs { display: grid; gap: clamp(72px, 9vw, 128px); }
+.bv { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(28px, 4.5vw, 64px); align-items: center; }
+.bv__shot { overflow: hidden; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px -36px rgba(15, 16, 19, .35); }
+.bv__shot img { display: block; width: 100%; height: auto; }
+.bv__txt { display: flex; flex-direction: column; gap: 14px; }
+.bv__d { margin: 0; font: 500 13px/1.4 var(--mono); color: var(--acc); }
+.bv h3 { margin: 0; font: 600 clamp(26px, 2.6vw, 36px)/1.1 var(--sans); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+.s-inner .bv .c2-p, .bv__keep { max-width: 38ch; font: 400 17px/1.55 var(--sans); color: var(--body); text-wrap: pretty; }
+.bv__keep { margin: 6px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+.bv__keep b { display: block; margin-bottom: 2px; font-weight: 600; color: var(--ink); }
+.bv__log { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px clamp(24px, 3vw, 44px); }
+.bv__log li { font: 400 15px/1.5 var(--sans); color: var(--body); text-wrap: pretty; }
+.bv__log span { display: block; margin-bottom: 4px; font: 500 12px/1.5 var(--mono); color: var(--muted); }
+.bo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 36px clamp(28px, 4vw, 56px); }
+.bo h3 { margin: 0 0 6px; font: 600 18px/1.35 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+@media (max-width: 860px) { .bv { grid-template-columns: minmax(0, 1fr); gap: 24px; } .bv__shot { border-radius: 14px; } .bv__log { gap: 16px; } .bv__log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); } .bv__log span { margin: 2px 0 0; } }

@@ -260,6 +260,7 @@
   .portrait { position: relative; grid-column: 1 / span 4; }
   .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; box-shadow: var(--sh); }
   .hero__field { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+  @media (hover: none), (max-width: 559px) { .hero__field { display: none; } }   /* the dots answer a mouse; on a phone they only sat behind the words */
   .portrait .tagf { z-index: 1; }
   .portrait .tagf { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: var(--card); box-shadow: var(--sh); font-size: 14px; font-weight: 500; animation: bob 6s ease-in-out infinite; }
   .portrait .t1 { left: -18px; top: 14%; } .portrait .t2 { right: -20px; bottom: 16%; animation-delay: -3s; }
@@ -289,7 +290,7 @@
   .ai__list .num { grid-row: span 2; color: var(--acc); } .ai__list b { font-size: 20px; letter-spacing: -.02em; } .ai__list span { grid-column: 1; color: var(--body); }
   .ai__list i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
   .ai__list a:hover i { transform: translateX(4px); color: var(--ink); } .ai__list a:hover b { color: var(--acc); }
-  .askcard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 26px; border-radius: 28px; background: linear-gradient(180deg, #fff6d6, #fffdf6); box-shadow: inset 0 0 0 1px #f3e3a6; text-decoration: none; overflow: hidden; }
+  .askcard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 400px; padding: 26px; border-radius: 28px; background: linear-gradient(180deg, #fff6d6, #fffdf6); box-shadow: inset 0 0 0 1px #f3e3a6; text-decoration: none; overflow: hidden; }
   .askcard__sun { position: absolute; right: 26px; top: 14px; width: 200px; height: auto; animation: bob 6s ease-in-out infinite; }   /* the real Sunny and Puppy, in clay */
   :root[data-theme="dark"] .askcard { background: linear-gradient(180deg, #2a2412, #161b2a); box-shadow: inset 0 0 0 1px #4a3f1c; }
   :root[data-theme="dark"] .askcard .mono { color: #f0c94a; }
@@ -811,8 +812,7 @@ html.no-sunny .sunny { display: none !important; }
       <div class="ai__grid">
         <ul class="ai__list">
       <li><a href="how-i-use-ai.html"><b>How I work with AI</b><span>Where AI helps, where I take over, and how I make the decisions.</span><i aria-hidden="true">→</i></a></li>
-      <li><a href="prompts.html"><b>My prompt library</b><span>Prompts I actually use for design exploration, systems, and critique.</span><i aria-hidden="true">→</i></a></li>
-      <li><a href="how-this-site-was-built.html"><b>How I built this portfolio</b><span>From Figma to AI-assisted code, and everything I changed along the way.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="how-this-site-was-built.html"><b>How I built this portfolio</b><span>Five versions in six weeks: what changed, what stayed and what I threw away.</span><i aria-hidden="true">→</i></a></li>
       <li><a href="meet-sunny.html"><b>Meet Sunny, the mascot</b><span>How a little sun with a sprout got 20 emotions, 25 acts and a dog.</span><i aria-hidden="true">→</i></a></li>
         </ul>
         <div class="askcard">
@@ -1129,7 +1129,7 @@ html.no-sunny .sunny { display: none !important; }
       return live || rings.length || down;
     }
     function loop(now) { if (!run) return; paint(now); requestAnimationFrame(loop); }
-    function start() { if (run || reduce) return; run = true; requestAnimationFrame(loop); }
+    function start() { if (run || reduce || !cv.offsetWidth) return; run = true; requestAnimationFrame(loop); }
     function stop() { run = false; }
     hero.addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; last = performance.now(); if (down) { down.x = px; down.y = py; } }, { passive: true });
     hero.addEventListener("pointerleave", function () { px = py = -1e4; last = performance.now() - 2000; });

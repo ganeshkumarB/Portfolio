@@ -244,8 +244,7 @@
       { path: "hire.html", name: "Hiring me? Quick answers", what: "Roles that fit, where he works, the FAQ, questions he would love to be asked." },
       { path: "/assets/Ganeshkumar-B-Resume.pdf", name: "Resume (PDF)", what: "The resume as a PDF download, from the Resume button in the header of every page." },
       { path: "how-i-use-ai.html", name: "How I use AI", what: "What AI does, what he decides, where it sits in the workflow, and six times it got it wrong." },
-      { path: "prompts.html", name: "Prompt library", what: "Seven prompts for tokens, components, Code Connect and critique, free to copy or download as Markdown." },
-      { path: "how-this-site-was-built.html", name: "How this site was built", what: "The setup, the timeline, and AI drafts beside the finals." },
+      { path: "how-this-site-was-built.html", name: "How I built this portfolio", what: "Five versions in six weeks, with pictures: what changed, what stayed and what was thrown away." },
       { path: "design-system.html", name: "Design system & components", what: "The SalesIQ system’s tokens and every component rendered live from its own CSS, in light and dark, from desktop to mobile, plus the smaller system this site runs on." },
       { path: "meet-sunny.html", name: "Meet Sunny, the mascot", what: "Why the mascot exists, every emotion and act drawn live, what it notices, Puppy, the synthesised sounds and the design decisions." }
     ],
@@ -256,7 +255,7 @@
       { id: "gallery", name: "Playground", what: "18 pieces: illustrations, 3D renders and app concepts." },
       { id: "writing", name: "Writing", what: "Short LinkedIn posts on UI fundamentals, UX and design systems. Spacing is 80% of good UI, apparently." },
       { id: "skills", name: "Capabilities", what: "Skills grouped as tokens: product, system, ai, visual." },
-      { id: "ai", name: "AI", what: "How he works with AI, the prompt library, how the site was built, and Sunny." },
+      { id: "ai", name: "AI", what: "How he works with AI, how the site was built, and Sunny." },
       { id: "contact", name: "Contact", what: "Email, location, reply time, elsewhere." }
     ],
     shortcuts: "? shows the shortcuts, I toggles the component inspector on the home page, G the grid, T the theme, A opens Ask Sunny. All switchable in the Accessibility and preferences panel."
@@ -275,7 +274,7 @@
     overview: "Ganeshkumar B is a Senior Product Designer at Zoho SalesIQ with 8+ years on one enterprise B2B SaaS product, from intern to senior. He leads end-to-end product design across web, mobile SDK and WhatsApp, and owns the 26+ component design system: Figma variables, Code Connect and an AI-assisted Figma-MCP workflow that keeps the library and the shipped code in step. Headline work: Zobot, the no-code chatbot builder whose original canvas and block system he designed solo in 2018 and refined through 2024; the design system; and the Operator Console redesign. He is looking for a lead, staff or senior role with design system ownership. Chennai, remote or relocation, 30-day notice.",
     strengths: "Design systems and the design-to-code bridge (tokens, Figma variables, Code Connect, Figma MCP); turning dense enterprise workflows into clear experiences (Zobot, Operator Console, Reports); and AI-assisted workflows with Claude, with a review discipline behind them.",
     products: "One enterprise product, deeply: Zoho SalesIQ, a customer engagement platform with live chat, chatbots, messaging, mobile SDKs and WhatsApp. He designed 10+ product areas end to end, including the chatbot builder, the operator console, analytics, brand configuration, outbound campaigns and feedback.",
-    ai: "Yes. He introduced Figma MCP and Code Connect on SalesIQ, uses Claude for variant matrices, dark-mode values, code mappings and critique, keeps a prompt library, and documents where AI got it wrong. Rule: AI drafts, he decides.",
+    ai: "Yes. He introduced Figma MCP and Code Connect on SalesIQ, uses Claude for variant matrices, dark-mode values, code mappings and critique, and documents where AI got it wrong. Rule: AI drafts, he decides.",
     relevant: ["design-system", "zobot", "operator-console"]
   };
 
@@ -310,7 +309,7 @@
   var upcoming = true;
 
   /* every path Sunny may link to; anything else is dropped */
-  var routes = ["portfolio.html", "hire.html", "/assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "prompts.html", "how-this-site-was-built.html", "meet-sunny.html", "design-system.html"].concat(projects.map(function (p) { return p.path; }));
+  var routes = ["portfolio.html", "hire.html", "/assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "how-this-site-was-built.html", "meet-sunny.html", "design-system.html"].concat(projects.map(function (p) { return p.path; }));
 
   g.SUNNY_KNOWLEDGE = { mail: MAIL, profile: profile, projects: projects, practice: practice, portfolio: portfolio, sunny: sunny, recruiter: recruiter, gallery: gallery, worlds: worlds, mascots: mascots, promptGallery: promptGallery, urls: urls, upcoming: upcoming, routes: routes };
 })(typeof globalThis !== "undefined" ? globalThis : window);
