@@ -1,2 +1,6 @@
 .claude/
 .reanimate/
+
+# Native app (Capacitor)
+node_modules/
+www/
