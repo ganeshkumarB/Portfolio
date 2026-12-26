@@ -64,7 +64,12 @@
   }
   function A(href, label) { return { href: href, label: label }; }
   var MAIL_LINK = "mailto:" + MAIL + "?subject=Hello%20from%20the%20portfolio";
-  function reply(text, actions, suggest, topic) { return { text: text, actions: actions || [], suggest: suggest || null, topic: topic || null }; }
+  /* while the three side sites are closed to visitors, an answer about them says so and offers no way in */
+  var SHUT = K.upcoming && !/(^|\.)gallery\.ganeshuxcraft\.in$/.test(location.hostname) ? /^https:\/\/(gallery|prompts)\.ganeshuxcraft\.in\/|ganeshuxcraft\.in\/mascots\/|github\.com\/ganeshkumarB\/Component-gallery/i : null;
+  function reply(text, actions, suggest, topic) {
+    if (SHUT && actions) { var open = actions.filter(function (a) { return !SHUT.test(a.href); }); if (open.length < actions.length) { text += " Kalai Kit, Mascot Gallery and Prompt Gallery are upcoming, so they aren't open to visitors yet."; actions = open; } }
+    return { text: text, actions: actions || [], suggest: suggest || null, topic: topic || null };
+  }
 
   /* ---------- scripted answers: what Sunny can work out from the knowledge ---------- */
   var last = { project: null, field: null, list: null, topic: null };
@@ -128,7 +133,7 @@
      once per tab, when the Ask panel first opens, so a new gallery release reaches Sunny on the portfolio without a
      portfolio deploy. Nothing is sent; a failed fetch keeps the snapshot. The gallery's own build writes its current
      facts into its copy of knowledge.js, so it sets SUNNY_SITE.factsUrl = null and never fetches. */
-  var GALLERY_URL = "https://gallery.ganeshuxcraft.in/", FACTS_URL = "factsUrl" in SITE ? SITE.factsUrl : GALLERY_URL + "sunny.json", factsAsked = false;
+  var GALLERY_URL = "https://gallery.ganeshuxcraft.in/", FACTS_URL = "factsUrl" in SITE ? SITE.factsUrl : SHUT ? null : GALLERY_URL + "sunny.json", factsAsked = false;
   function useFacts(d) { if (d && d.schema === 1 && d.counts && d.version && d.groups) { K.gallery = d; return true; } return false; }
   try { var cached = sessionStorage.getItem("sunny:gallery"); if (cached) useFacts(JSON.parse(cached)); } catch (e) { /* ignore */ }
   function refreshGallery() {

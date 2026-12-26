@@ -288,8 +288,8 @@
   /* The first page and the other places Ganesh made. `urls` are the only full addresses Sunny may link to besides Kalai Kit. */
   var worlds = {
     url: "https://ganeshuxcraft.in/",
-    what: "The first page of the site is four small floating worlds in 3D: Portfolio, Kalai Kit, Mascot Gallery and Prompt Gallery. Each one is the way into a real site, and every site has an All worlds link that brings you back to the same world.",
-    move: "Drag or swipe to turn from world to world, or use the left and right arrow keys, 1 to 4 for a world, and Enter to go in. Rest the mouse on a world for a small card with the first screen of that site.",
+    what: "The first page of the site is four small floating worlds in 3D: Portfolio, Kalai Kit, Mascot Gallery and Prompt Gallery. Portfolio is open now. The other three are upcoming: you can look around them, but not go in yet.",
+    move: "Drag or swipe to turn from world to world, or use the left and right arrow keys, 1 to 4 for a world, and Enter to go into an open one. Rest the mouse on a world for a small card with the first screen of that site.",
     play: "Click Sunny, Puppy or the mascots and they react: Puppy barks and wags. You can pick Sunny up and throw it, change hats, catch a shooting star and write your name in the sky, or press the letter Sunny holds to write to Ganesh. Sunny hops over clouds to follow you to the next world.",
     sky: "The sky follows the visitor's own weather and time of day, guessed only from the browser's time zone, with no location prompt. You can also pick the weather from the menu at the top.",
     festivals: "On a festival day the worlds dress up, with a new sky, decorations on every island and something for Sunny and Puppy to wear. There are fourteen: New Year, Pongal, Republic and Independence Day, Lunar New Year, Holi, Eid, Easter, Tamil New Year, Ganesh Chaturthi, Onam, Navaratri, Halloween, Diwali and Christmas. You can also try any of them, any day, from the weather menu on the worlds page.",
@@ -306,9 +306,11 @@
     what: "Prompt Gallery is a free collection of AI prompts for UI and UX designers, each shown with the real result it gave: rewriting an error message, naming a colour scale, writing an empty state, turning interview notes into themes and more. Fill in the blanks and copy."
   };
   var urls = [worlds.url, mascots.url, promptGallery.url];
+  /* true while Kalai Kit, Mascot Gallery and Prompt Gallery are closed to visitors: Sunny still says what they are, but never links to them */
+  var upcoming = true;
 
   /* every path Sunny may link to; anything else is dropped */
   var routes = ["portfolio.html", "hire.html", "/assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "prompts.html", "how-this-site-was-built.html", "meet-sunny.html", "design-system.html"].concat(projects.map(function (p) { return p.path; }));
 
-  g.SUNNY_KNOWLEDGE = { mail: MAIL, profile: profile, projects: projects, practice: practice, portfolio: portfolio, sunny: sunny, recruiter: recruiter, gallery: gallery, worlds: worlds, mascots: mascots, promptGallery: promptGallery, urls: urls, routes: routes };
+  g.SUNNY_KNOWLEDGE = { mail: MAIL, profile: profile, projects: projects, practice: practice, portfolio: portfolio, sunny: sunny, recruiter: recruiter, gallery: gallery, worlds: worlds, mascots: mascots, promptGallery: promptGallery, urls: urls, upcoming: upcoming, routes: routes };
 })(typeof globalThis !== "undefined" ? globalThis : window);
