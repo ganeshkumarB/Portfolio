@@ -65,9 +65,9 @@
   function A(href, label) { return { href: href, label: label }; }
   var MAIL_LINK = "mailto:" + MAIL + "?subject=Hello%20from%20the%20portfolio";
   /* while the three side sites are closed to visitors, an answer about them says so and offers no way in */
-  var SHUT = K.upcoming && !/(^|\.)gallery\.ganeshuxcraft\.in$/.test(location.hostname) ? /^https:\/\/prompts\.ganeshuxcraft\.in\/|ganeshuxcraft\.in\/mascots\//i : null;
+  var SHUT = K.upcoming && !/(^|\.)gallery\.ganeshuxcraft\.in$/.test(location.hostname) ? /^https:\/\/prompts\.ganeshuxcraft\.in\//i : null;
   function reply(text, actions, suggest, topic) {
-    if (SHUT && actions) { var open = actions.filter(function (a) { return !SHUT.test(a.href); }); if (open.length < actions.length) { text += " Mascot Gallery and Prompt Gallery are upcoming, so they aren't open to visitors yet."; actions = open; } }
+    if (SHUT && actions) { var open = actions.filter(function (a) { return !SHUT.test(a.href); }); if (open.length < actions.length) { text += " Prompt Gallery is upcoming, so it isn't open to visitors yet."; actions = open; } }
     return { text: text, actions: actions || [], suggest: suggest || null, topic: topic || null };
   }
 
